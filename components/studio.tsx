@@ -5,12 +5,13 @@ import library from "../packages/bluekit/src/library.json";
 import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/bluekit/src/styles.ts";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { itemById, itemsOf, type Tone, type Words } from "../registry";
+import { applyParts, elementOf, isMoment, partsOf, selectorsOf, type Part, type PartStyles } from "../registry/parts";
 import { isSwap, kinds, type KindId, type SwapId } from "../registry/kinds";
 import { Code } from "./code";
 import { useSite } from "./site-code";
 
 const RULES = PROPERTIES;
-type Slot = { id: string; styles: Record<string, string>; words: Words };
+type Slot = { id: string; styles: Record<string, string>; parts?: PartStyles; words: Words };
 const start = (id: string, words?: Words): Slot => ({ id, styles: {}, words: words ?? itemById(id).sample });
 const TONES: [Tone, string][] = [["info", "Info"], ["success", "Success"], ["warning", "Warning"], ["error", "Error"]];
 const STATES: [Words["state"], string][] = [[undefined, "Normal"], ["error", "Error"], ["off", "Turned off"]];
@@ -27,7 +28,11 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
     input: start("basic-input", kind ? undefined : { label: "Email for your ticket", body: "you@example.com" }),
   });
   const [picked, setPicked] = useState<KindId>(kind ?? "button");
-  const [pane, setPane] = useState<"swap" | "adjust">(single ? "adjust" : "swap");
+  /** General components with more than one style, such as the carousel. */
+  const several = Boolean(kind && single && itemsOf(kind).length > 1);
+  const [pane, setPane] = useState<"swap" | "adjust">(single && !several ? "adjust" : "swap");
+  /** The piece being changed, such as a card's title. Null is the whole component. */
+  const [chosen, setChosen] = useState<{ id: string; name: string } | null>(null);
   const origin = useSite();
   const stage = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -47,21 +52,44 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
 
   const edited = Object.values(slots).map((s) => {
     const own = source(s.id);
-    return Object.keys(s.styles).length ? `:where(.stage) .${own.className} {${Object.entries(withAlign(own.css, s.styles)).map(([p, v]) => `${p}: ${v};`).join(" ")}}` : "";
+    const write = (selector: string, styles: Record<string, string>, css = "") => Object.keys(styles).length ? `:where(.stage) ${selector} {${Object.entries(withAlign(css, styles)).map(([p, v]) => `${p}: ${v};`).join(" ")}}` : "";
+    return [write(`.${own.className}`, s.styles, own.css), ...Object.entries(s.parts ?? {}).flatMap(([name, styles]) => selectorsOf(partsOf(own.id)[name]).map((selector) => write(selector, styles)))].join("\n");
   }).join("\n");
+  const pieces = partsOf(slot.id);
+  const part = chosen?.id === slot.id ? chosen.name : null;
+  const setPart = (name: string | null, id = slot.id) => setChosen(name ? { id, name } : null);
+  const present = usePresent(stage, slot.id);
+  /** True for looks and parts you can't see in the preview now. */
+  const away = (name: string | null) => Boolean(name && (isMoment(name) || (present && !present.includes(name))));
+  const marked = part && pane === "adjust" && !isMoment(part) ? selectorsOf(pieces[part]).filter((s) => !/::(?!before|after)/.test(s)).map((s) => `:where(.stage) ${s} {outline: 1.5px dashed #1769E0; outline-offset: -1px;}`).join("\n") : "";
+
+  /** Clicking a piece in the preview picks it. The smallest one wins. */
+  const pickPart = (target: EventTarget, id: string) => {
+    if (!(target instanceof Element) || !stage.current) return;
+    const hits = Object.entries(partsOf(id)).flatMap(([name, value]) => {
+      const selector = selectorsOf(value)[0];
+      const node = isMoment(name) || selector.includes("::") ? null : target.closest(selector);
+      return node && stage.current!.contains(node) ? [{ name, node }] : [];
+    });
+    const best = hits.reduce<(typeof hits)[number] | null>((a, b) => (!a || a.node.contains(b.node) ? b : a), null);
+    const whole = target.closest(`.${source(id).className}`);
+    if (best && !(whole && whole !== best.node && best.node.contains(whole))) setPart(best.name, id);
+    else if (whole) setPart(null);
+  };
 
   const place = (id: KindId) => {
     const { id: style, words } = slots[id]!;
     const current = itemById(style);
     return (
-      <div className="spot" data-kind={id} data-picked={picked === id || undefined} data-name={current.name === kinds[id].title ? current.name : `${kinds[id].title}: ${current.name}`} data-modal={current.modal || undefined} style={single ? { width: current.width } : undefined} onPointerDownCapture={() => setPicked(id)} onFocusCapture={() => setPicked(id)}>
+      <div className="spot" data-kind={id} data-picked={picked === id || undefined} data-name={current.name === kinds[id].title ? current.name : `${kinds[id].title}: ${current.name}`} data-modal={current.modal || undefined} style={single ? { width: current.width } : undefined} onPointerDownCapture={(e) => { setPicked(id); if (pane === "adjust") pickPart(e.target, style); }} onFocusCapture={() => setPicked(id)}>
         <div key={current.id}>{current.render(words)}</div>
         {current.modal && <div className="still" inert>{current.still?.(words)}</div>}
       </div>
     );
   };
 
-  const query = Object.keys(slot.styles).length ? `?styles=${encodeURIComponent(JSON.stringify(slot.styles))}` : "";
+  const changes = { ...(Object.keys(slot.styles).length && { styles: slot.styles }), ...(Object.keys(slot.parts ?? {}).length && { parts: slot.parts }) };
+  const query = Object.entries(changes).map(([key, value], i) => `${i ? "&" : "?"}${key}=${encodeURIComponent(JSON.stringify(value))}`).join("");
   const install = `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"`;
   return (
     <>
@@ -73,7 +101,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
       )}
       <div className="studio" id={kind ? "try-it" : undefined}>
         <div className="stage" ref={stage} data-single={kind ? "" : undefined}>
-          <style>{edited}</style>
+          <style>{edited + marked}</style>
           {kind ? place(kind) : (
             <div className="scene">
               {place("alert")}
@@ -88,7 +116,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
 
         <aside className="tune" aria-label="Side panel" ref={panel}>
           {!kind && <p className="tune-title">{kinds[picked].title}</p>}
-          {single ? <p className="tune-title">Adjust</p> : <div className="seg" role="group" aria-label="What to change">
+          {single && !several ? <p className="tune-title">Adjust</p> : <div className="seg" role="group" aria-label="What to change">
             <button type="button" aria-pressed={pane === "swap"} onClick={() => setPane("swap")}>{kind ? "Styles" : "Replace"}</button>
             <button type="button" aria-pressed={pane === "adjust"} onClick={() => setPane("adjust")}>Adjust</button>
           </div>}
@@ -105,19 +133,30 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
                     {STATES.map(([state, label]) => <button key={label} type="button" aria-pressed={slot.words.state === state} onClick={() => update({ words: { ...slot.words, state } })}>{label}</button>)}
                   </div>
                 )}
-                <div className="tiles" data-wide={picked === "alert" || picked === "input" || undefined}>
+                <div className="tiles" data-wide={picked === "alert" || picked === "input" || undefined} data-small={several || undefined}>
                   {itemsOf(picked as SwapId).map((option) => (
                     <Tile key={option.id} name={option.name} note={option.note} on={option.id === slot.id}
-                      onPick={() => update({ id: option.id, styles: {}, words: kind === "input" ? { ...option.sample, state: slot.words.state } : { ...slot.words, label: picked === "action-button" ? option.sample.label : slot.words.label } })}>
-                      {option.render(picked === "input" ? { ...option.sample, bare: true } : picked === "alert" ? { label: slot.words.label, tone: slot.words.tone } : picked === "action-button" ? option.sample : slot.words)}
+                      onPick={() => { setPart(null); update({ id: option.id, styles: {}, parts: {}, words: several ? option.sample : kind === "input" ? { ...option.sample, state: slot.words.state } : { ...slot.words, label: picked === "action-button" ? option.sample.label : slot.words.label } }); }}>
+                      {option.render(several ? option.sample : picked === "input" ? { ...option.sample, bare: true } : picked === "alert" ? { label: slot.words.label, tone: slot.words.tone } : picked === "action-button" ? option.sample : slot.words)}
                     </Tile>
                   ))}
                 </div>
               </>
             ) : (
               <>
-                {item.tip && <p className="tip">{item.tip}</p>}
-                <Adjust key={slot.id} label={!item.sample.label ? null : kinds[picked].group === "forms" ? "Label" : "Text"} canMoveText={/display: inline-flex;/.test(css)} stage={stage} className={className} slot={slot} onChange={update} />
+                {item.tip && !part && <p className="tip">{item.tip}</p>}
+                {Object.keys(pieces).length > 0 && (
+                  <div className="pieces" role="group" aria-label="Part to change">
+                    {[null, ...Object.keys(pieces)].map((name) => <button key={name ?? ""} type="button" aria-pressed={part === name} data-away={away(name) || undefined} data-edited={(name ? slot.parts?.[name] : Object.keys(slot.styles).length) ? "" : undefined} onClick={() => setPart(name)}>{name ?? "Whole"}</button>)}
+                  </div>
+                )}
+                {part && away(part) && <p className="tip">{isMoment(part) ? "You'll see this in the preview when it happens." : "This isn't in the preview right now."} Your changes are still added to the code.</p>}
+                <Adjust key={slot.id + part} part={part} css={css} label={!item.sample.label ? null : kinds[picked].group === "forms" ? "Label" : "Text"} canMoveText={/display: inline-flex;/.test(css)} stage={stage} className={className} slot={part ? { ...slot, styles: slot.parts?.[part] ?? {} } : slot}
+                  onChange={(change) => {
+                    if (!part || !change.styles) return update(change);
+                    const { [part]: _, ...others } = slot.parts ?? {};
+                    update({ parts: Object.keys(change.styles).length ? { ...others, [part]: change.styles } : others });
+                  }} />
               </>
             )}
           </div>
@@ -133,17 +172,31 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
               { name: "Install", code: install },
               { name: `${slot.id}.tsx`, code: tsx },
               { name: `${slot.id}.jsx`, code: jsx },
-              { name: `${slot.id}.css`, code: applyStyles(css, className, slot.styles) },
+              { name: `${slot.id}.css`, code: applyParts(applyStyles(css, className, slot.styles), slot.id, slot.parts ?? {}) },
             ]} />
           </section>
           <section className="after" id="use-it">
             <h2>How to use</h2>
-            <Code tabs={[{ name: single ? item.name : `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/bluekit/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
+            <Code tabs={[{ name: single && !several ? item.name : `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/bluekit/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
           </section>
         </>
       )}
     </>
   );
+}
+/** The parts that are in the preview now. Some only show after you open a menu or cause an error. */
+function usePresent(stage: React.RefObject<HTMLDivElement | null>, id: string) {
+  const [found, setFound] = useState<string | null>(null);
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) return;
+    const look = () => setFound(Object.entries(partsOf(id)).filter(([, part]) => node.querySelector(elementOf(selectorsOf(part)[0]))).map(([name]) => name).join("|"));
+    look();
+    const watch = new MutationObserver(look);
+    watch.observe(node, { childList: true, subtree: true, attributes: true });
+    return () => watch.disconnect();
+  }, [stage, id]);
+  return found?.split("|");
 }
 const name = (id: string) => id.replace(/(^|-)(\w)/g, (_, __, letter: string) => letter.toUpperCase());
 
@@ -165,18 +218,64 @@ const toHex = (value: string) => {
   return m[4] === "0" ? "transparent" : "#" + m.slice(1, 4).map((n) => Number(n).toString(16).padStart(2, "0")).join("").toUpperCase();
 };
 
-function Adjust({ label, canMoveText, stage, className, slot, onChange }: { label: string | null; canMoveText: boolean; stage: React.RefObject<HTMLDivElement | null>; className: string; slot: Slot; onChange: (change: Partial<Slot>) => void }) {
+/** Which settings make sense for what's picked. */
+const LINES = {
+  picture: ["width", "height", "border-radius", "opacity"],
+  icon: ["color", "width", "height", "opacity"],
+  shape: ["background-color", "width", "height", "border-radius", "opacity"],
+  moment: ["background-color", "color", "border-color", "opacity"],
+  placeholder: ["color", "font-size", "font-weight", "opacity"],
+  behind: ["background-color", "opacity"],
+  words: Object.keys(RULES).filter((p) => RULES[p].main),
+};
+function linesFor(node: Element, name: string | null, selector: string) {
+  if (selector.endsWith("::placeholder")) return LINES.placeholder;
+  if (selector.endsWith("::backdrop")) return LINES.behind;
+  if (name && isMoment(name)) return LINES.moment;
+  const pseudo = selector.match(/::[\w-]+$/)?.[0];
+  const style = getComputedStyle(node, pseudo && /before|after/.test(pseudo) ? pseudo : undefined);
+  const border = parseFloat(style.borderTopWidth) || parseFloat(style.borderRightWidth) ? ["border-color", ...(style.borderWidth.includes(" ") ? [] : ["border-width"])] : [];
+  if (node.tagName === "IMG") return LINES.picture;
+  if (node.tagName === "svg") return LINES.icon;
+  if (pseudo ? !/before|after/.test(pseudo) || style.content === '""' : name && !node.textContent && !node.childElementCount && !/^(INPUT|TEXTAREA|SELECT|PROGRESS)$/.test(node.tagName)) return [...LINES.shape, ...border];
+  return [...LINES.words, ...(name ? ["height"] : []), ...(name && /flex|grid/.test(style.display) ? ["gap"] : []), ...border];
+}
+/** What the CSS file says, for things the browser won't tell us, such as a slider's handle. */
+function written(css: string, selector: string, property: string) {
+  const at = `\n${css}`.indexOf(`\n${selector} {\n`);
+  return at < 0 ? "" : css.slice(at, css.indexOf("\n}", at)).match(new RegExp(`\\n  ${property}: ([^;]*);`))?.[1] ?? "";
+}
+
+function Adjust({ part, css, label, canMoveText, stage, className, slot, onChange }: { /** The name of the piece, or null for the whole component. */ part: string | null; css: string; label: string | null; canMoveText: boolean; stage: React.RefObject<HTMLDivElement | null>; className: string; slot: Slot; onChange: (change: Partial<Slot>) => void }) {
   const [now, setNow] = useState<Record<string, string>>({});
   const [text, setText] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
-  const lines = [...new Set([...Object.keys(RULES).filter((p) => RULES[p].main), ...Object.keys(slot.styles)])];
-  const listed = lines.join();
+  const [fits, setFits] = useState<string[]>(LINES.words);
+  const lines = [...new Set([...fits, ...Object.keys(slot.styles)])];
+  const changed = Object.keys(slot.styles).join();
   useEffect(() => {
-    const node = stage.current?.querySelector(`.${className}`);
-    if (!node) return;
-    const style = getComputedStyle(node);
-    setNow(Object.fromEntries(listed.split(",").map((p) => [p, toHex(style.getPropertyValue(p))])));
-  }, [stage, className, listed, slot.styles]);
+    const pieces = partsOf(slot.id);
+    const selector = part ? selectorsOf(pieces[part])[0] : `.${className}`;
+    const moment = Boolean(part && isMoment(part));
+    const all = [...(stage.current?.querySelectorAll(elementOf(selector, moment)) ?? [])];
+    // A plain link is a better example of "Link" than the highlighted one.
+    const special = part ? Object.entries(pieces).flatMap(([name, value]: [string, Part]) => (name === part || isMoment(name) ? [] : selectorsOf(value))).filter((s) => s !== selector && s.startsWith(selector) && !s.includes("::")) : [];
+    const node = all.find((n) => !special.some((s) => n.matches(s))) ?? all[0];
+    if (!node) {
+      const fit = moment ? LINES.moment : [...LINES.words, "height"];
+      setFits(fit);
+      return setNow(Object.fromEntries([...fit, ...changed.split(",")].filter(Boolean).map((p) => [p, written(css, selector, p)])));
+    }
+    const pseudo = selector.match(/::[\w-]+$/)?.[0];
+    const hidden = Boolean(pseudo && !/before|after/.test(pseudo));
+    const style = getComputedStyle(node, pseudo && !hidden ? pseudo : undefined);
+    const fit = linesFor(node, part, selector);
+    setFits(fit);
+    setNow(Object.fromEntries([...fit, ...changed.split(",")].filter(Boolean).map((p) => {
+      const own = moment || hidden ? written(css, selector, p) : "";
+      return [p, own && own !== "inherit" && !own.startsWith("var(") ? own : hidden ? "" : toHex(style.getPropertyValue(p))];
+    })));
+  }, [stage, className, part, css, changed, slot.styles, slot.id]);
 
   const set = (property: string, value: string | null) => {
     const next = { ...slot.styles };
@@ -192,8 +291,8 @@ function Adjust({ label, canMoveText, stage, className, slot, onChange }: { labe
   }
   return (
     <>
-      {label && <label className="word"><span>{label}</span><input id="tune-text" type="text" value={slot.words.label} onChange={(e) => onChange({ words: { ...slot.words, label: e.target.value } })} /></label>}
-      {slot.words.body !== undefined && <label className="word"><span>{className.endsWith("-input") ? "Placeholder" : "Details"}</span><input id="tune-body" type="text" value={slot.words.body} onChange={(e) => onChange({ words: { ...slot.words, body: e.target.value } })} /></label>}
+      {!part && label && <label className="word"><span>{label}</span><input id="tune-text" type="text" value={slot.words.label} onChange={(e) => onChange({ words: { ...slot.words, label: e.target.value } })} /></label>}
+      {!part && slot.words.body !== undefined && <label className="word"><span>{className.endsWith("-input") ? "Placeholder" : "Details"}</span><input id="tune-body" type="text" value={slot.words.body} onChange={(e) => onChange({ words: { ...slot.words, body: e.target.value } })} /></label>}
       <div className="lines">
         {lines.map((p) => RULES[p].type === "align" ? (
           <div className="line" key={p} data-on={p in slot.styles || undefined}>
@@ -208,7 +307,7 @@ function Adjust({ label, canMoveText, stage, className, slot, onChange }: { labe
             </div>
             {p in slot.styles && !slot.styles.width && canMoveText && <p className="hint">Make the width bigger to see the text move.</p>}
           </div>
-        ) : <Line key={p} property={p} value={slot.styles[p] ?? now[p] ?? ""} edited={p in slot.styles} onSet={(v) => set(p, v)} />)}
+        ) : <Line key={p} property={p} tall={Boolean(part)} value={slot.styles[p] ?? now[p] ?? ""} edited={p in slot.styles} onSet={(v) => set(p, v)} />)}
       </div>
       <form className="add" onSubmit={add}>
         <input id="tune-add" type="text" aria-label="Add a line of CSS" placeholder="margin-left: 10px" value={text} spellCheck={false} onChange={(e) => { setText(e.target.value); setProblem(null); }} />
@@ -221,9 +320,10 @@ function Adjust({ label, canMoveText, stage, className, slot, onChange }: { labe
 const check = (property: string, value: string): string | null =>
   checkLine(property, value) ?? (CSS.supports(property, value) ? null : `"${value}" doesn't work for ${property}.`);
 
-function Line({ property, value, edited, onSet }: { property: string; value: string; edited: boolean; onSet: (value: string | null) => void }) {
+function Line({ property, tall, value, edited, onSet }: { property: string; tall: boolean; value: string; edited: boolean; onSet: (value: string | null) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
-  const { type, min = 0, max = 100 } = RULES[property];
+  const { type, min = 0, max: most = 100 } = RULES[property];
+  const max = tall && property === "height" ? 600 : most;
   const shown = draft ?? value;
   const problem = draft === null ? null : check(property, draft);
   const id = `tune-${property}`;

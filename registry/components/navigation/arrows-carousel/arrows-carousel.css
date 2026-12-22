@@ -1,0 +1,113 @@
+.bk-arrows-carousel {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  color: #18181B;
+  font-size: 13px;
+}
+
+.bk-arrows-carousel > ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.bk-arrows-carousel > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.bk-arrows-carousel > ul > li {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.bk-arrows-carousel > ul > li > * {
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.bk-arrows-carousel > ul img {
+  display: block;
+}
+
+.bk-arrows-carousel > button {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  translate: 0 -50%;
+  background-color: #FFFFFF99;
+  color: #18181B;
+  border: 1px solid #FFFFFF66;
+  border-radius: 50%;
+  backdrop-filter: blur(12px) saturate(1.5);
+  cursor: pointer;
+  transition: background-color 0.18s, opacity 0.18s;
+}
+
+.bk-arrows-carousel > button + button {
+  right: 12px;
+  left: auto;
+}
+
+.bk-arrows-carousel > button:hover {
+  background-color: #FFFFFFD9;
+}
+
+.bk-arrows-carousel > button[aria-disabled="true"] {
+  opacity: 0;
+  cursor: default;
+}
+
+.bk-arrows-carousel > button[aria-disabled="true"]:focus-visible {
+  opacity: 0.6;
+}
+
+.bk-arrows-carousel svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bk-arrows-carousel > span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 10px;
+  background-color: #FFFFFF99;
+  border-radius: 12px;
+  backdrop-filter: blur(12px) saturate(1.5);
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  pointer-events: none;
+}
+
+.bk-arrows-carousel > ul:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-arrows-carousel > button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-arrows-carousel > button {
+    transition: none;
+  }
+}

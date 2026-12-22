@@ -1,3 +1,4 @@
+import { applyParts, parts } from "../../../registry/parts.ts";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,6 +14,23 @@ test("every component has balanced CSS and one main rule", () => {
     assert.doesNotMatch(c.css, /\bInter\b|border-left:/);
   }
   assert.equal(new Set(components.map((c) => c.id)).size, components.length);
+});
+test("every part in the panel can be changed", () => {
+  assert.deepEqual(components.filter((c) => !(c.id in parts)).map((c) => c.id), []);
+  for (const [id, names] of Object.entries(parts)) {
+    const css = components.find((c) => c.id === id)?.css ?? "";
+    for (const [name, part] of Object.entries(names)) {
+      const changed = applyParts(css, id, { [name]: { "font-size": "13.5px" } });
+      for (const selector of [part].flat()) {
+        const at = `\n${changed}`.indexOf(`\n${selector} {\n`);
+        assert.ok(at >= 0, `${id}: ${name}`);
+        assert.ok(changed.slice(at, changed.indexOf("\n}", at)).includes("font-size: 13.5px;"), `${id}: ${name}`);
+        // The names in the selector have to be real.
+        for (const [, used] of selector.matchAll(/\.(bk-[\w-]+)/g)) assert.ok(components.find((c) => c.id === id)?.tsx.includes(used), `${id}: ${used}`);
+      }
+    }
+  }
+  assert.equal(applyParts("a", "card", { toString: { color: "red" } }), "a");
 });
 test("edits go into the component's own rule", () => {
   const [css] = filesFor("solid-button", { "background-color": "#0A014F", "margin-left": "10px" });

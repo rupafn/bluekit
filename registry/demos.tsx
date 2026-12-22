@@ -45,6 +45,7 @@ import { SideNav } from "./components/navigation/side-nav/side-nav";
 import { Steps } from "./components/navigation/steps/steps";
 import { Link } from "./components/navigation/link/link";
 import { CommandMenu } from "./components/navigation/command-menu/command-menu";
+import { pots } from "./pots";
 import { Carousel } from "./components/navigation/carousel/carousel";
 import { Dialog } from "./components/overlays/dialog/dialog";
 import { Drawer } from "./components/overlays/drawer/drawer";
@@ -81,7 +82,7 @@ const commands = [
   { label: "Classes", group: "Go to", onChoose: nothing, words: "courses lessons" }, { label: "Bookings", group: "Go to", onChoose: nothing }, { label: "Settings", group: "Go to", onChoose: nothing, words: "account profile" },
   { label: "Add a class", group: "Do", onChoose: nothing, hint: "N" }, { label: "Invite a teacher", group: "Do", onChoose: nothing },
 ];
-const slide = (colour: string, words: string) => <div style={{ display: "grid", placeItems: "center", height: 200, background: colour, color: "#18181B", fontSize: 18, fontWeight: 550 }}>{words}</div>;
+const photos = pots.map(({ src, alt }) => <img key={src} src={src} alt={alt} draggable={false} />);
 const settle = { position: "static", margin: 0, width: "100%", maxWidth: "100%", animation: "none" } as const;
 
 export const demos: Record<GeneralId, Demo> = {
@@ -185,7 +186,7 @@ export const demos: Record<GeneralId, Demo> = {
     still: () => <dialog open className="bk-command-menu" style={settle}><input readOnly placeholder="Where to?" aria-label="Where to?" /><div className="bk-command-menu-list"><p>Go to</p>{commands.slice(0, 3).map((c, i) => <div key={c.label} role="option" aria-selected={i === 0}>{c.label}</div>)}</div></dialog>,
     code: `<CommandMenu\n  open={open}\n  onClose={() => setOpen(false)}\n  placeholder="Where to?"\n  items={[\n    { label: "Bookings", group: "Go to", onChoose: () => router.push("/bookings") },\n    { label: "Add a class", group: "Do", hint: "N", onChoose: addClass },\n  ]}\n/>`,
   },
-  carousel: { note: "One slide at a time.", width: 420, render: () => <Carousel label="Photos of the studio">{slide("#DDE6F2", "The wheels")}{slide("#E3EBDD", "The kiln")}{slide("#EADFEA", "The garden")}</Carousel>, code: `<Carousel label="Photos of the studio">\n  {photos.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} />)}\n</Carousel>` },
+  carousel: { note: "One slide at a time, with Back and Next.", width: 420, render: () => <Carousel label="Our pots">{photos}</Carousel>, code: `<Carousel label="Our pots">\n  {photos.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} />)}\n</Carousel>` },
 
   dialog: {
     label: "Edit your booking", note: "A short task over the page.", modal: true, width: 420,

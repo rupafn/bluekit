@@ -1,0 +1,86 @@
+.bk-dots-carousel {
+  min-width: 0;
+  width: 100%;
+  color: #18181B;
+  font-size: 15px;
+}
+
+.bk-dots-carousel > ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.bk-dots-carousel > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.bk-dots-carousel > ul > li {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.bk-dots-carousel > ul > li > * {
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.bk-dots-carousel > ul img {
+  display: block;
+}
+
+.bk-dots-carousel > div {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.bk-dots-carousel > div > button {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 28px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.bk-dots-carousel i {
+  width: 8px;
+  height: 8px;
+  background-color: #8E8E99;
+  border-radius: 4px;
+  transition: width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.2s;
+}
+
+.bk-dots-carousel > div > button:hover > i {
+  background-color: #52525B;
+}
+
+.bk-dots-carousel > div > button[aria-current] > i {
+  width: 30px;
+  background-color: #2459DB;
+}
+
+.bk-dots-carousel :is(ul, button):focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-dots-carousel i {
+    transition: none;
+  }
+}

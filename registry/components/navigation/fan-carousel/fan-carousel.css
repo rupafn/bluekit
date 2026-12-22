@@ -1,0 +1,137 @@
+.bk-fan-carousel {
+  --card: clamp(130px, 38cqi, 300px);
+  --turn: 24deg;
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+  color: #18181B;
+  font-size: 14px;
+}
+
+.bk-fan-carousel > ul {
+  position: relative;
+  height: calc(var(--card) * 1.55);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.bk-fan-carousel > ul:active {
+  cursor: grabbing;
+}
+
+/* Every card turns around the same point, far below the middle one. */
+.bk-fan-carousel > ul > li {
+  position: absolute;
+  top: calc(var(--card) * 0.06);
+  left: calc(50% - var(--card) / 2);
+  width: var(--card);
+  height: calc(var(--card) * 1.38);
+  margin: 0;
+  background-color: #E4E4E8;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -10px #18181B59;
+  overflow: hidden;
+  transform-origin: 50% calc(var(--card) * 2.75);
+  transform: rotate(calc(var(--from) * var(--turn)));
+  z-index: var(--level);
+  opacity: clamp(0, calc((2.5 - var(--far)) * 4), 1);
+}
+
+.bk-fan-carousel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bk-fan-carousel p {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 64px 14px 18px;
+  background-image: linear-gradient(#0C0C1000, #0C0C10B3 60%);
+  color: #FFFFFF;
+  text-align: center;
+  opacity: clamp(0, calc(1.1 - var(--far) * 1.8), 1);
+}
+
+.bk-fan-carousel strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.bk-fan-carousel small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-fan-carousel > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.bk-fan-carousel > div > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #C4C4CC;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.bk-fan-carousel > div > button:hover {
+  border-color: #71717A;
+}
+
+.bk-fan-carousel > div > button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bk-fan-carousel > div > button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-fan-carousel > div svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bk-fan-carousel > div > span {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 420px) {
+  .bk-fan-carousel p {
+    padding: 48px 10px 12px;
+  }
+
+  .bk-fan-carousel strong {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .bk-fan-carousel small {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}

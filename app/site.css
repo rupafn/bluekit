@@ -67,6 +67,12 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .seg { display: flex; background: var(--chip); border-radius: 9px; padding: 3px; }
 .seg button { flex: 1; font: inherit; font-size: 14px; line-height: 20px; border: 0; background: none; color: var(--soft); border-radius: 7px; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
 .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); font-weight: 580; box-shadow: 0 1px 2px #0000001F; }
+.pieces { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pieces button { font: inherit; font-size: 14px; line-height: 20px; padding: 4px 10px; color: var(--soft); background: none; border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; }
+.pieces button:hover { color: var(--ink); border-color: var(--edge-2); }
+.pieces button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.pieces button[data-away]:not([aria-pressed="true"]) { border-style: dashed; }
+.pieces button[data-edited]::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; vertical-align: 2px; border-radius: 50%; background: var(--pick); }
 .tones { margin-bottom: 12px; }
 .tones button { padding-inline: 4px; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -76,7 +82,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .tile[data-on] { border-color: var(--pick); box-shadow: 0 0 0 1px var(--pick); }
 .tile-show { background: var(--paper); border-radius: 9px 9px 0 0; height: 86px; display: grid; place-items: center; padding: 8px; overflow: hidden; font-size: 14px; }
 .tile-show > :is([class$="-alert"], [class$="-input-field"]) { width: 100%; }
-.tile p { padding: 7px 11px; border-top: 1px solid var(--line); font-weight: 550; }
+.tiles[data-small] .tile-show { height: 112px; padding: 0; }
+.tiles[data-small] .tile-show > * { width: 400px; zoom: 0.33; }
+.tile > p { padding: 7px 11px; border-top: 1px solid var(--line); font-weight: 550; }
 .tile > button { position: absolute; inset: 0; border: 0; background: none; border-radius: 10px; cursor: pointer; }
 
 .word { display: grid; grid-template-columns: 124px 1fr; align-items: center; margin-bottom: 8px; }
@@ -204,7 +212,13 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .code pre { margin: 0; padding: 18px; overflow: auto; max-height: 460px; line-height: 1.6; background: var(--wash); }
 
 .links .bk-bare-button, .ask .bk-copy-action, .code-top .bk-copy-action, .install-line .bk-copy-action, .fix .bk-copy-action { color: var(--ink); border-color: var(--edge); background-color: transparent; }
-.theme { font: inherit; font-size: 15px; min-width: 64px; margin-left: auto; padding: 5px 12px; color: var(--soft); background: none; border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; }
+.theme { font: inherit; font-size: 15px; min-width: 64px; }
+.nav-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.repo, .theme { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 34px; padding: 0 13px; color: var(--soft); background: none; border: 1px solid var(--edge); border-radius: 17px; }
+.repo { font-size: 15px; font-variant-numeric: tabular-nums; }
+.repo svg { width: 18px; height: 18px; color: var(--ink); }
+.theme { cursor: pointer; }
+:is(.repo, .theme):hover { color: var(--ink); border-color: var(--edge-2); }
 .theme[data-ready="false"] { visibility: hidden; }
 .side-title { font-weight: 600; font-size: 15px; line-height: 20px; padding: 0 11px 8px; }
 

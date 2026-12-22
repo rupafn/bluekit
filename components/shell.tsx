@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { itemsOf } from "../registry";
+import { RepoButton } from "./repo-button";
 import { ThemeButton } from "./theme";
 import { ShowCurrent } from "./show-current";
 import { groupIds, groups, kinds, kindsIn, type KindId } from "../registry/kinds";
@@ -21,7 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link href="/codebase">Codebase intelligence</Link>
           <Link href="/docs">Docs</Link>
         </nav>
-        <ThemeButton />
+        <div className="nav-end"><RepoButton /><ThemeButton /></div>
       </header>
       <main id="main">{children}</main>
       <footer className="foot"><span className="brand"><Mark /> © BlueKit 2026</span><span>Components you can change in the app you already have.</span></footer>

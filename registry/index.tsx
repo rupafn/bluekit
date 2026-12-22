@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { demos } from "./demos";
+import { pots } from "./pots";
 import { general, type GeneralId } from "./general";
 import type { KindId } from "./kinds";
 import { SolidButton } from "./components/buttons/solid-button/solid-button";
@@ -22,6 +23,11 @@ import { FloatingInput } from "./components/inputs/floating-input/floating-input
 import { RevealInput } from "./components/inputs/reveal-input/reveal-input";
 import { LineInput } from "./components/inputs/line-input/line-input";
 import { PrefixInput } from "./components/inputs/prefix-input/prefix-input";
+import { DotsCarousel } from "./components/navigation/dots-carousel/dots-carousel";
+import { ArrowsCarousel } from "./components/navigation/arrows-carousel/arrows-carousel";
+import { StripCarousel } from "./components/navigation/strip-carousel/strip-carousel";
+import { FanCarousel } from "./components/navigation/fan-carousel/fan-carousel";
+import { CurvedCarousel } from "./components/navigation/curved-carousel/curved-carousel";
 
 export type Tone = "info" | "success" | "warning" | "error";
 /** body is the second line of an alert, or the placeholder of an input. */
@@ -66,11 +72,27 @@ const input = (id: string, name: string, note: string, tag: string, Input: Input
 const generalItems = (Object.keys(general) as GeneralId[]).map((id): Item => {
   const { label = "", note, code, render, still, width, modal, tip } = demos[id];
   return {
-    id, name: general[id].title, kind: id, note, width, modal, tip, sample: { label },
+    id, name: id === "carousel" ? "Simple" : general[id].title, kind: id, note, width, modal, tip, sample: { label },
     render: (w) => render(w.label),
     still: still && ((w) => still(w.label)),
     usage: (w) => code.replace(/=LABEL/g, () => `=${attr(w.label)}`).replace(/LABEL/g, () => child(w.label)),
   };
+});
+
+type SlideCarousel = typeof DotsCarousel;
+const photos = pots.map(({ src, alt }) => <img key={src} src={src} alt={alt} draggable={false} />);
+/** Dots and Arrows take any children. */
+const sliding = (id: string, name: string, note: string, tag: string, Carousel: SlideCarousel): Item => ({
+  id, name, note, kind: "carousel", width: 420, sample: { label: "" },
+  render: () => <Carousel label="Our pots">{photos}</Carousel>,
+  usage: () => `<${tag} label="Our pots">\n  {photos.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} />)}\n</${tag}>`,
+});
+type PictureCarousel = typeof FanCarousel;
+/** Strip, Fan and Curved take a list of pictures. */
+const pictures = (id: string, name: string, note: string, tag: string, Carousel: PictureCarousel): Item => ({
+  id, name, note, kind: "carousel", width: 560, sample: { label: "" },
+  render: () => <Carousel label="Our pots" slides={pots} />,
+  usage: () => `const pots = [\n  { src: "/vase.jpg", alt: "A round white vase", title: "Speckled vase", text: "Two stems are enough." },\n  …\n];\n\n<${tag} label="Our pots" slides={pots} />`,
 });
 
 export const items: Item[] = [
@@ -111,6 +133,11 @@ export const items: Item[] = [
   input("line-input", "Line", "A pill that opens into a line when you point at it.", "LineInput", LineInput, { label: "City", body: "Where do you live?" }),
   input("prefix-input", "Prefix", "Fixed text before or after what people type.", "PrefixInput", PrefixInput as InputLike, { label: "Website", body: "yoursite.com" }, { before: "https://" }),
   ...generalItems,
+  sliding("dots-carousel", "Dots", "A dot for each slide. The long one is where you are.", "DotsCarousel", DotsCarousel),
+  sliding("arrows-carousel", "Arrows", "See-through arrows sit on the picture.", "ArrowsCarousel", ArrowsCarousel),
+  pictures("strip-carousel", "Strip", "Every picture shows. The one you point at opens wide.", "StripCarousel", StripCarousel),
+  pictures("fan-carousel", "Fan", "Cards on a wheel. Drag it round.", "FanCarousel", FanCarousel),
+  pictures("curved-carousel", "Curved", "A wall of pictures that bends around you.", "CurvedCarousel", CurvedCarousel),
 ];
 
 export const itemsOf = (kind: KindId) => items.filter((item) => item.kind === kind);

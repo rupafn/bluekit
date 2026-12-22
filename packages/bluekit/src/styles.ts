@@ -37,13 +37,20 @@ export const withAlign = (css: string, styles: Styles): Styles =>
   styles["text-align"] && /display: inline-flex;/.test(css) ? { ...styles, "justify-content": JUSTIFY[styles["text-align"]] } : styles;
 
 /** Writes edits into a component's own rule, so its CSS stays plain and readable. */
-export function applyStyles(css: string, className: string, styles: Styles) {
-  const rule = new RegExp(`(^|\\n)\\.${className} \\{\\n([\\s\\S]*?)\\n\\}`);
+export const applyStyles = (css: string, className: string, styles: Styles) => applyRule(css, `.${className}`, styles);
+
+/** The same for any plain rule in the file, such as ".bk-card-foot". Adds the rule at the end if there isn't one yet. */
+export function applyRule(css: string, selector: string, styles: Styles) {
+  const rule = new RegExp(`(^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{\\n([\\s\\S]*?)\\n\\}`);
+  if (!rule.test(css)) {
+    const lines = Object.entries(styles).map(([property, value]) => `  ${property}: ${value};\n`);
+    return lines.length ? `${css.trimEnd()}\n\n${selector} {\n${lines.join("")}}\n` : css;
+  }
   for (const [property, value] of Object.entries(withAlign(css.match(rule)?.[2] ?? "", styles))) {
     css = css.replace(rule, (_, start: string, body: string) => {
       const line = new RegExp(`(^|\\n)  ${property}: [^;]*;`);
       const next = line.test(body) ? body.replace(line, (__, s: string) => `${s}  ${property}: ${value};`) : `${body}\n  ${property}: ${value};`;
-      return `${start}.${className} {\n${next}\n}`;
+      return `${start}${selector} {\n${next}\n}`;
     });
   }
   return css;

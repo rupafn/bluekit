@@ -1,6 +1,7 @@
 import { HOME } from "@/components/config";
 import library from "@/packages/bluekit/src/library.json";
 import { applyStyles, checkLine } from "@/packages/bluekit/src/styles.ts";
+import { applyParts, partsOf, type PartStyles } from "@/registry/parts";
 import { kinds, type KindId } from "@/registry/kinds";
 
 const describe = (c: (typeof library.components)[number]) => ({
@@ -18,7 +19,8 @@ const skillItem = (name: string, content: boolean) => ({
   files: library.skills.map((s) => ({ path: `skills/bluekit/${s.path}`, type: "registry:file", target: `~/${SKILL_FOLDERS[name]}/bluekit/${s.path}`, ...(content ? { content: s.content } : {}) })),
 });
 
-/** /r/registry.json, /r/bluekit-skills.json, and /r/solid-button.json?styles={"border-radius":"12px"} */
+/** /r/registry.json, /r/bluekit-skills.json, and /r/solid-button.json?styles={"border-radius":"12px"}, and
+ *  /r/card.json?parts={"Title":{"font-size":"20px"}} */
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
@@ -30,19 +32,22 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
   const component = library.components.find((c) => `${c.id}.json` === name);
   if (!component) return Response.json({ error: `There is no "${name}" here.` }, { status: 404 });
   let styles: Record<string, string> = {};
+  let parts: PartStyles = {};
   try {
     styles = JSON.parse(new URL(request.url).searchParams.get("styles") ?? "{}");
-    for (const [property, value] of Object.entries(styles)) {
+    parts = JSON.parse(new URL(request.url).searchParams.get("parts") ?? "{}");
+    for (const part of Object.keys(parts)) if (!Object.hasOwn(partsOf(component.id), part)) throw new Error(`There is no part called "${part}".`);
+    for (const [property, value] of [styles, ...Object.values(parts)].flatMap((s) => Object.entries(s))) {
       const problem = checkLine(property, value);
       if (problem) throw new Error(problem);
     }
   } catch (error) {
-    return Response.json({ error: error instanceof SyntaxError ? "styles must be JSON." : (error as Error).message }, { status: 400 });
+    return Response.json({ error: error instanceof SyntaxError ? "styles and parts must be JSON." : (error as Error).message }, { status: 400 });
   }
   const [css, tsx] = files(component);
   return Response.json({
     $schema: "https://ui.shadcn.com/schema/registry-item.json", ...describe(component),
-    files: [{ ...css, content: applyStyles(component.css, component.className, styles) }, { ...tsx, content: component.tsx }],
+    files: [{ ...css, content: applyParts(applyStyles(component.css, component.className, styles), component.id, parts) }, { ...tsx, content: component.tsx }],
     docs: component.usage,
   });
 }
