@@ -212,6 +212,9 @@ export function useInk(ref: RefObject<Element | null>, on = true) {
 /** Sharp on good screens, without making slow ones draw four times the pixels. */
 export const density = (most = 2) => Math.min(typeof devicePixelRatio === "number" ? devicePixelRatio : 1, (navigator.hardwareConcurrency ?? 4) < 4 ? 1 : most);
 
+/** Fewer particles where there are few processor cores, so they still move smoothly. */
+export const afford = (count: number) => Math.round((navigator.hardwareConcurrency ?? 4) < 4 ? count * 0.6 : count);
+
 /** The nearest box that scrolls, or null for the page. */
 const scroller = (node: Element) => {
   for (let at = node.parentElement; at && at !== document.body && at !== document.documentElement; at = at.parentElement) if (/auto|scroll/.test(getComputedStyle(at).overflowY)) return at;

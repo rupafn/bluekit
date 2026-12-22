@@ -115,8 +115,10 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | `registry/motion.ts` | The words, controls and limits of each animation |
 | `components/motion/`, `views/motion.tsx`, `app/motion/` | The Motion pages, playground and example scenes |
 | `packages/bluekit/src/intelligence/design/motion.ts` | Which animations suit which products, and when to use none |
-| `registry/demos.tsx` | A live example and the code to copy for each general component |
-| `registry/index.tsx` | The list of components, with sample words |
+| `registry/groups/` | A live example and the code to copy for each component. One file for each group, so a page loads only its own |
+| `registry/index.tsx` | Every component, for the build. Pages don't import it, because it would load them all |
+| `*-index.json`, `registry/names.json`, `previews.json`, `preview-styles.ts` | Made by `npm run library`. Light lists without source code |
+| `next.config.ts` | How long browsers and Firebase's CDN keep each kind of file |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
 | `packages/bluekit/src/cli.ts` | The MCP server |
@@ -131,19 +133,27 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | `skills/bluekit/` | The BlueKit skills: `SKILL.md`, and one file for each topic in `references/` |
 | `views/docs.tsx`, `views/connect.tsx` | The docs pages |
 
+## Keep the site light
+
+- Never import `library.json`, `motion.json`, `registry/index.tsx` or `registry/kinds.ts` into a file that starts with `"use client"`. A test checks this.
+- Use `QuietLink` from `components/link.tsx` for links in lists. It gets a page ready when you point at it, not when it's on screen.
+- In the Motion gallery, heavy animations show a picture until someone plays them. `components/motion/turns.ts` sets how many can run at once.
+
 ## Add an animation
 
 1. Make a folder in the right category, such as `registry/motion/text/my-effect/`, with `my-effect.tsx` and `my-effect.css`.
 2. Add it to `registry/motion.ts`. The options and their starting values are read from the code, so write a comment above each one.
 3. Add a scene in `components/motion/scenes/`.
+4. If it uses new pictures, add a smaller copy, about 560 pixels wide, in `public/motion/small/`.
+5. Run `node scripts/stills.mjs my-effect` for its still picture. The top of that file says what it needs.
 
 `npm run library` checks it and passes it to the website, the install links and the MCP server. Each animation has a `tier`. Only `free` ones can be in this repository, and the build stops if one isn't. Paid ones would need a private registry of their own.
 
 ## Add a component
 
-To add a new style of button, action button, alert or input, make its folder in the right group, such as `registry/components/buttons/my-button/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
+To add a new style of button, action button, alert or input, make its folder in the right group, such as `registry/components/buttons/my-button/`, then add it to `registry/groups/swap.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
 
-To add a new general component, make its folder in `actions`, `forms`, `display`, `navigation` or `overlays`. Then add its text to `registry/general.ts` and an example to `registry/demos.tsx`. It gets its own page. The in-app panel can swap only buttons, action buttons, alerts and inputs. For the rest, ask your agent or use the install command.
+To add a new general component, make its folder in `actions`, `forms`, `display`, `navigation` or `overlays`. Then add its text to `registry/general.ts` and an example to the file for its group in `registry/groups/`. It gets its own page. The in-app panel can swap only buttons, action buttons, alerts and inputs. For the rest, ask your agent or use the install command.
 
 Every component also needs an entry in `registry/design.ts`. The build stops if it names a principle or component that doesn't exist.
 

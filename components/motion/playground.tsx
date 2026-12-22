@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { MotionItem } from "@/packages/bluekit/src/types.ts";
 import { motionCode, motionImport } from "@/packages/bluekit/src/motion-code.ts";
 import { Code } from "../code";
+import { savesData } from "../device";
 import { Stage } from "./stage";
 
 export type PlayItem = Pick<MotionItem, "id" | "name" | "title" | "category" | "props" | "controls" | "demo" | "inside" | "triggers">;
@@ -20,11 +21,14 @@ export function Playground({ item }: { item: PlayItem }) {
   const first = useMemo<Values>(() => ({ ...Object.fromEntries(item.controls.map((c) => [c.prop, defaults[c.prop]])), ...item.demo }), [item, defaults]);
   const [values, setValues] = useState(first), [turn, setTurn] = useState(0), [paused, setPaused] = useState(false), [ground, setGround] = useState<string>("light");
   const [files, setFiles] = useState<Record<string, string>>({}), [problem, setProblem] = useState<string | null>(null);
+  // Someone saving data gets a picture first, and decides.
+  const [live, setLive] = useState<boolean | undefined>(undefined);
+  useEffect(() => { if (savesData()) setLive(false); }, []);
   const urls = useRef<string[]>([]), soon = useRef(0);
   // Pictures you add stay in this tab. They're let go when you leave.
   useEffect(() => () => { urls.current.forEach((url) => URL.revokeObjectURL(url)); clearTimeout(soon.current); }, []);
 
-  const replay = () => { setPaused(false); setTurn((t) => t + 1); };
+  const replay = () => { setLive(undefined); setPaused(false); setTurn((t) => t + 1); };
   const set = (prop: string, value: unknown) => {
     setValues((all) => ({ ...all, [prop]: value }));
     if (once(item) && START.has(prop)) { clearTimeout(soon.current); soon.current = window.setTimeout(replay, 260); }
@@ -49,7 +53,7 @@ export function Playground({ item }: { item: PlayItem }) {
   return (
     <div className="mo-lab">
       <div className="mo-view">
-        <Stage id={item.id} category={item.category} values={values} paused={paused} turn={turn} ground={ground} label={`${item.title}, live example`} />
+        <Stage id={item.id} category={item.category} values={values} paused={paused} turn={turn} ground={ground} label={`${item.title}, live example`} live={live} still={live === false ? `/motion/stills/${item.id}.webp` : undefined} />
         <div className="mo-bar" role="group" aria-label="Preview">
           <button type="button" onClick={replay}>Replay</button>
           <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>

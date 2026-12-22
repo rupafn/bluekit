@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { LiquidReveal } from "@/registry/motion/liquid/liquid-reveal/liquid-reveal";
+import dynamic from "next/dynamic";
+
+// The words are in the page from the start. The water arrives in its own file, so it never holds the page up.
+const LiquidReveal = dynamic(() => import("@/registry/motion/liquid/liquid-reveal/liquid-reveal").then((m) => m.LiquidReveal));
 
 /** The same LiquidReveal that people install. */
 export function MotionHero() {

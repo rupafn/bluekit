@@ -1,11 +1,13 @@
-import Link from "next/link";
+import { QuietLink as Link } from "../components/link";
 import type { ReactNode } from "react";
 import { OnThisPage } from "../components/on-this-page";
 import { Library, Shell } from "../components/shell";
-import { Studio } from "../components/studio";
+import { ComponentStudio } from "../components/component-studio";
+import { components } from "../packages/bluekit/src/catalog.ts";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { principleById } from "../packages/bluekit/src/intelligence/design/principles.ts";
 import { design } from "../registry/design";
+import { STARTS } from "../registry/item";
 import { kinds, type KindId } from "../registry/kinds";
 import { Sources } from "./design";
 
@@ -16,6 +18,7 @@ const List = ({ lines }: { lines: string[] }) => <ul>{lines.map((line) => <li ke
 
 export function Component({ kind }: { kind: KindId }) {
   const k = kinds[kind], d = design[kind];
+  const first = components.find((c) => (STARTS[kind] ? c.id === STARTS[kind] : c.kind === kind))!;
   const reasons = d.principles.map((id) => principleById(id)!);
   const Names = ({ ids }: { ids: string[] }) => <span className="inline-links">{ids.map((id) => <Link key={id} href={`/components/${id}`}>{kinds[id as KindId].title}</Link>)}</span>;
   return (
@@ -23,10 +26,10 @@ export function Component({ kind }: { kind: KindId }) {
       <Library here={kind} aside={<OnThisPage key={kind} without={[!k.keyboard.length && "keys", !k.motion.length && "movement"].filter(Boolean).join(" ")} />}>
         <h1>{k.title}</h1>
         <p className="lead">{k.about}</p>
-        <Studio key={kind} kind={kind}>
+        <ComponentStudio key={kind} kind={kind} css={{ [first.id]: first.css }}>
           <Section id="good-for" title="Good for"><List lines={k.when} /></Section>
           <Section id="not-for" title="Not for"><List lines={k.whenNot} /></Section>
-        </Studio>
+        </ComponentStudio>
         <details className="why" id="design-reasons">
           <summary>Design intelligence<span>Why it works, where it goes and common mistakes</span></summary>
           <div>

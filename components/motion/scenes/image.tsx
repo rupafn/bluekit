@@ -1,12 +1,13 @@
 "use client";
 
-import { FloatingImage } from "@/registry/motion/image/floating-image/floating-image";
-import { TiltImage } from "@/registry/motion/image/tilt-image/tilt-image";
-import { ImageReveal } from "@/registry/motion/image/image-reveal/image-reveal";
-import { ImageTrail } from "@/registry/motion/image/image-trail/image-trail";
-import { ImageDisplacement } from "@/registry/motion/image/image-displacement/image-displacement";
-import { PerspectiveImage } from "@/registry/motion/image/perspective-image/perspective-image";
-import type { Scene } from "./kit";
+import { part, type Scene } from "./kit";
+
+const FloatingImage = part(() => import("@/registry/motion/image/floating-image/floating-image").then((m) => m.FloatingImage));
+const TiltImage = part(() => import("@/registry/motion/image/tilt-image/tilt-image").then((m) => m.TiltImage));
+const ImageReveal = part(() => import("@/registry/motion/image/image-reveal/image-reveal").then((m) => m.ImageReveal));
+const ImageTrail = part(() => import("@/registry/motion/image/image-trail/image-trail").then((m) => m.ImageTrail));
+const ImageDisplacement = part(() => import("@/registry/motion/image/image-displacement/image-displacement").then((m) => m.ImageDisplacement));
+const PerspectiveImage = part(() => import("@/registry/motion/image/perspective-image/perspective-image").then((m) => m.PerspectiveImage));
 
 export const scenes: Record<string, Scene> = {
   "floating-image": ({ p }) => <div className="mo-mid mo-mint"><FloatingImage src="" alt="" {...p} className="mo-bottle" /></div>,

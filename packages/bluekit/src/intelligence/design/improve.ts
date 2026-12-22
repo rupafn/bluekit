@@ -1,4 +1,4 @@
-import { kinds } from "../../catalog.ts";
+import { kinds } from "../../catalog-index.ts";
 import { auditUi } from "./audit/audit.ts";
 import type { AuditFile, AuditResult, Finding } from "./audit/types.ts";
 import type { RuleId } from "./audit/rules.ts";

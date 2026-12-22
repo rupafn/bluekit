@@ -128,3 +128,12 @@ test("mcp: animations are part of the same server", async () => {
   assert.deepEqual(mixed.map((m: any) => [m.id, m.kind]), [["typewriter-text", "motion"]]);
   assert.match((await call("get_component", { id: "typewriter-text" })).content[0].text, /TypewriterText/);
 });
+test("mcp: lists can be short, in pages, and never hold source code", async () => {
+  const list = async (args: object) => JSON.parse((await call("search_components", args)).content[0].text);
+  assert.equal((await list({})).length, 75);
+  assert.deepEqual(await list({ detail: "names", limit: 1 }), [{ id: "solid-button", kind: "button" }]);
+  assert.deepEqual((await list({ limit: 5, offset: 5 })).map((c: any) => c.id), (await list({})).slice(5, 10).map((c: any) => c.id));
+  const page = (await call("search_motion", { limit: 10, offset: 10, detail: "names" })).structuredContent;
+  assert.equal(page.animations.length, 10); assert.equal(page.nextOffset, 20); assert.deepEqual(Object.keys(page.animations[0]), ["id", "about"]);
+  for (const name of ["search_components", "search_motion"]) assert.doesNotMatch((await call(name)).content[0].text, /export function|useEffect/);
+});

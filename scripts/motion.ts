@@ -64,5 +64,6 @@ export async function buildMotion(facts: MotionFacts[], categories: MotionLibrar
   for (const folder of folders) if (!items.some((i) => i.id === folder)) throw new Error(`registry/motion.ts has nothing for ${folder}.`);
   const library: MotionLibrary = { categories, shared, items };
   writeFileSync("packages/bluekit/src/motion.json", JSON.stringify(library, null, 1) + "\n");
+  writeFileSync("packages/bluekit/src/motion-index.json", JSON.stringify({ categories, items: items.map(({ tsx: _, jsx: __, css: ___, ...fact }) => fact) }) + "\n");
   return library;
 }

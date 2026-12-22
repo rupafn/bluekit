@@ -1,9 +1,9 @@
 "use client";
 
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Scene } from "./scenes/kit";
+import { smaller, type Scene } from "./scenes/kit";
 
-// Each group loads only when one of its animations comes near the screen.
+// These hold only the example around each animation. The animations themselves load one by one, when they run.
 const load = {
   text: () => import("./scenes/text"), image: () => import("./scenes/image"), cursor: () => import("./scenes/cursor"), liquid: () => import("./scenes/liquid"),
   scroll: () => import("./scenes/scroll"), brand: () => import("./scenes/brand"), background: () => import("./scenes/background"),
@@ -29,27 +29,49 @@ type Props = {
   turn?: number | string;
   ground?: "light" | "dark" | string;
   label: string;
+  /** Whether it runs. Leave it out to run it while it's near the screen. */
+  live?: boolean;
+  /** A picture of it, for when it isn't running. */
+  still?: string;
+  /** Milliseconds to wait before showing that picture. If the animation is ready sooner, the picture never loads. */
+  stillAfter?: number;
+  children?: ReactNode;
 };
 /** Whether light words read better on this colour, such as "#15181E". */
 const isDark = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 < 140; };
-/** Shows an animation in its scene. In the gallery it's only there while it's near the screen, so the page never runs more than a few. */
-export function Stage({ id, category, values, card = false, paused = false, turn = 0, ground, label }: Props) {
+/** Says when everything around it has loaded. */
+function Here({ onHere }: { onHere: (here: boolean) => void }) {
+  useEffect(() => { onHere(true); return () => onHere(false); }, [onHere]);
+  return null;
+}
+/** Shows an animation in its scene. Its size never depends on what has loaded, so the page doesn't move. */
+export function Stage({ id, category, values, card = false, paused = false, turn = 0, ground, label, live, still, stillAfter = 0, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
+  const [near, setNear] = useState(false), [here, setHere] = useState(false), auto = live === undefined;
+  const [late, setLate] = useState(!stillAfter);
   useEffect(() => {
-    const watcher = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: card ? "60px" : "200px" });
+    if (!auto) return;
+    const watcher = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: "200px" });
     watcher.observe(box.current!);
     return () => watcher.disconnect();
-  }, [card]);
-  const Group = Groups[category];
+  }, [auto]);
+  const Group = Groups[category], on = live ?? near;
+  const waiting = Boolean(still) && !(on && here);
+  useEffect(() => {
+    if (!stillAfter || !waiting) return setLate(!stillAfter);
+    const timer = setTimeout(() => setLate(true), stillAfter);
+    return () => clearTimeout(timer);
+  }, [stillAfter, waiting]);
   const p = useMemo(() => {
-    const { fontSize, ...rest } = values as { fontSize?: number };
+    const { fontSize, ...rest } = (card ? smaller(values) : values) as { fontSize?: number };
     return { ...rest, ...(fontSize ? { style: { fontSize: card ? Math.round(fontSize * 0.52 + 3) : `min(${fontSize}px, ${(fontSize / 6.2).toFixed(1)}cqi)` } } : {}), paused };
   }, [values, card, paused]);
   const plain = ground === "light" || ground === "dark" || !ground;
   return (
     <div ref={box} className="mo-stage" data-card={card || undefined} data-ground={plain ? ground : isDark(ground!) ? "dark" : "light"} style={plain ? undefined : { backgroundColor: ground }} role="group" aria-label={label}>
-      <Safe key={`${id}-${turn}`}><Suspense fallback={null}>{near && <Group id={id} p={p} card={card} still={paused} />}</Suspense></Safe>
+      {waiting && late && <img className="mo-still" src={still} alt="" width={700} height={496} loading="lazy" decoding="async" />}
+      <Safe key={`${id}-${turn}`}><Suspense fallback={null}>{on && <><Group id={id} p={p} card={card} still={paused} /><Here onHere={setHere} /></>}</Suspense></Safe>
+      {children}
     </div>
   );
 }

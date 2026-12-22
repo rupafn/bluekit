@@ -1,11 +1,7 @@
-import Link from "next/link";
+import { QuietLink as Link } from "../components/link";
 import { Code } from "../components/code";
-import { AuditLab } from "../components/intel/audit-lab";
 import { DEMO_IDS } from "../components/intel/demo-ids";
-import { PrincipleDemo } from "../components/intel/demos";
-import { DirectionLab } from "../components/intel/direction-lab";
-import { PrincipleList } from "../components/intel/principle-list";
-import { RecommendLab } from "../components/intel/recommend-lab";
+import { AuditLab, DirectionLab, PrincipleDemo, PrincipleList, RecommendLab } from "../components/intel/labs";
 import { auditUi } from "../packages/bluekit/src/intelligence/design/audit/audit.ts";
 import { principles, principleById } from "../packages/bluekit/src/intelligence/design/principles.ts";
 import { referenceById, references } from "../packages/bluekit/src/intelligence/design/references.ts";

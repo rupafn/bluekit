@@ -89,6 +89,11 @@ fieldset.mo-line legend { padding: 0 0 5px; }
 /* ---------- The stages ---------- */
 .mo-stage { --ink-on: #16191F; --soft-on: #5A616E; position: relative; container-type: size; height: 248px; border-radius: 14px; overflow: hidden; background: #F3F4F6; color: var(--ink-on); color-scheme: light; }
 .mo-stage[data-ground="dark"] { --ink-on: #F0F2F5; --soft-on: #A9B0BC; background: #15181E; color-scheme: dark; }
+.mo-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mo-play { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 7px; font: inherit; font-size: 15px; line-height: 20px; padding: 6px 12px 6px 10px; color: #16191F; background: #FFFFFFE6; border: 1px solid #16191F2E; border-radius: 9px; cursor: pointer; }
+.mo-play::before { content: ""; position: absolute; inset: -248px -10px -10px -640px; }
+.mo-play:hover { border-color: #16191F80; }
+.mo-play svg { width: 11px; }
 .mo-stage p { max-width: none; margin: 0; color: inherit; }
 .mo-broken { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; }
 .mo-full { position: absolute !important; inset: 0; min-height: 0 !important; height: 100%; }
@@ -145,6 +150,7 @@ fieldset.mo-line legend { padding: 0 0 5px; }
 .mo-onwater, .mo-onwater .mo-small { color: #F2F9FA !important; }
 .mo-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6% 7%; box-sizing: border-box; color: #FFFFFF; }
 .mo-poster { background: url("/motion/sea.webp") center / cover; }
+.mo-stage[data-card] .mo-poster { background-image: url("/motion/small/sea.webp"); }
 .mo-stage .mo-kestrel { font-size: clamp(56px, 18cqi, 170px); color: #1D3F8F; font-weight: 740; }
 .mo-stage[data-ground="dark"] .mo-kestrel { color: #9DBBF5; }
 .mo-stage .bk-logo-draw svg { width: min(52cqi, 300px); height: auto; }

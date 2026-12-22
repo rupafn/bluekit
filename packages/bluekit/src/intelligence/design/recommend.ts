@@ -1,4 +1,4 @@
-import { components as styles, kinds } from "../../catalog.ts";
+import { components as styles, kinds } from "../../catalog-index.ts";
 import { pageKinds, products } from "./directions.ts";
 import { score, toSet, words } from "./match.ts";
 import { principleById, principles } from "./principles.ts";

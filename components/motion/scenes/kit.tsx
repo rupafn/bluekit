@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { lazy, useEffect, useRef, type ComponentType, type ReactNode } from "react";
 
 /** Values from the playground, plus paused, ready to spread onto a component. */
 export type SceneProps = { p: Record<string, any>; card: boolean; still: boolean };
 export type Scene = (props: SceneProps) => ReactNode;
+
+/** A component that only loads when its scene is shown. */
+export const part = <P,>(load: () => Promise<ComponentType<P>>) => lazy(async () => ({ default: (await load()) as ComponentType<any> }));
+/** The size of a picture that suits the place. The gallery shows them small. */
+export const picture = (src: string, card: boolean) => (card ? src.replace(/^\/(motion|examples)\/([\w-]+\.webp)$/, "/$1/small/$2") : src);
+/** The same for every picture in an animation's settings. */
+export const smaller = <T,>(values: T): T => JSON.parse(JSON.stringify(values), (_, v) => (typeof v === "string" ? picture(v, true) : v));
 
 /** A small page inside the demo. It scrolls by itself, slowly, until someone takes over. */
 export function Page({ children, still, card, start = 0 }: { children: ReactNode; still: boolean; card: boolean; start?: number }) {

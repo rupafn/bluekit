@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { QuietLink as Link } from "../link";
 import { useState } from "react";
 import type { Evidence, PrincipleCategory } from "../../packages/bluekit/src/intelligence/design/types.ts";
 

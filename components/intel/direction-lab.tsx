@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { QuietLink as Link } from "../link";
 import { useMemo, useState } from "react";
 import { getDesignDirection, type DirectionInput } from "../../packages/bluekit/src/intelligence/design/directions.ts";
 

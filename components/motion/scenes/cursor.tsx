@@ -1,12 +1,13 @@
 "use client";
 
-import { CursorEyes } from "@/registry/motion/cursor/cursor-eyes/cursor-eyes";
-import { CursorPortrait } from "@/registry/motion/cursor/cursor-portrait/cursor-portrait";
-import { MagneticButton } from "@/registry/motion/cursor/magnetic-button/magnetic-button";
-import { CursorSpotlight } from "@/registry/motion/cursor/cursor-spotlight/cursor-spotlight";
-import { CursorFollower } from "@/registry/motion/cursor/cursor-follower/cursor-follower";
-import { TiltCard } from "@/registry/motion/cursor/tilt-card/tilt-card";
-import type { Scene } from "./kit";
+import { part, picture, type Scene } from "./kit";
+
+const CursorEyes = part(() => import("@/registry/motion/cursor/cursor-eyes/cursor-eyes").then((m) => m.CursorEyes));
+const CursorPortrait = part(() => import("@/registry/motion/cursor/cursor-portrait/cursor-portrait").then((m) => m.CursorPortrait));
+const MagneticButton = part(() => import("@/registry/motion/cursor/magnetic-button/magnetic-button").then((m) => m.MagneticButton));
+const CursorSpotlight = part(() => import("@/registry/motion/cursor/cursor-spotlight/cursor-spotlight").then((m) => m.CursorSpotlight));
+const CursorFollower = part(() => import("@/registry/motion/cursor/cursor-follower/cursor-follower").then((m) => m.CursorFollower));
+const TiltCard = part(() => import("@/registry/motion/cursor/tilt-card/tilt-card").then((m) => m.TiltCard));
 
 /** An owl without pupils. CursorEyes adds them. */
 const Owl = () => (
@@ -25,8 +26,8 @@ export const scenes: Record<string, Scene> = {
   "cursor-portrait": ({ p }) => <div className="mo-split mo-person"><CursorPortrait images={{} as never} alt="" {...p} /><div><p className="mo-name">Maya Osei</p><p className="mo-small">Designs signs, maps and other things people look at while walking.</p></div></div>,
   "magnetic-button": ({ p }) => <div className="mo-mid"><p className="mo-name">Dinner starts at seven</p><MagneticButton {...p}>Book a table</MagneticButton></div>,
   "cursor-spotlight": ({ p }) => <CursorSpotlight {...p} className="mo-full mo-museum" reveal={<div className="mo-mid"><p className="mo-title mo-lit">Night at<br />the museum</p><p className="mo-small">Bring a torch</p></div>}><div className="mo-mid"><p className="mo-title">Night at<br />the museum</p><p className="mo-small">Bring a torch</p></div></CursorSpotlight>,
-  "cursor-follower": ({ p }) => <CursorFollower follower="" {...p} className="mo-full"><div className="mo-tiles"><a href="#arches" data-cursor="View project" onClick={(e) => e.preventDefault()}><img src="/motion/arches.webp" alt="" /><span>Casa Alba</span></a><a href="#silk" data-cursor="Play film" onClick={(e) => e.preventDefault()}><img src="/motion/silk.webp" alt="" /><span>Forty metres of silk</span></a></div></CursorFollower>,
-  "tilt-card": ({ p }) => (
-    <div className="mo-mid"><TiltCard {...p} className="mo-ticket"><article><img src="/motion/sea.webp" alt="" /><h3 data-lift="44">Harbour Sessions</h3><p data-lift="24">Friday 9 May, 9pm<br />Pier 4, door B</p><b data-lift="60">0217</b></article></TiltCard></div>
+  "cursor-follower": ({ p, card }) => <CursorFollower follower="" {...p} className="mo-full"><div className="mo-tiles"><a href="#arches" data-cursor="View project" onClick={(e) => e.preventDefault()}><img loading="lazy" decoding="async" src={picture("/motion/arches.webp", card)} alt="" /><span>Casa Alba</span></a><a href="#silk" data-cursor="Play film" onClick={(e) => e.preventDefault()}><img loading="lazy" decoding="async" src={picture("/motion/silk.webp", card)} alt="" /><span>Forty metres of silk</span></a></div></CursorFollower>,
+  "tilt-card": ({ p, card }) => (
+    <div className="mo-mid"><TiltCard {...p} className="mo-ticket"><article><img loading="lazy" decoding="async" src={picture("/motion/sea.webp", card)} alt="" /><h3 data-lift="44">Harbour Sessions</h3><p data-lift="24">Friday 9 May, 9pm<br />Pier 4, door B</p><b data-lift="60">0217</b></article></TiltCard></div>
   ),
 };

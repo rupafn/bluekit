@@ -1,11 +1,12 @@
 "use client";
 
-import { InteractiveGrid } from "@/registry/motion/background/interactive-grid/interactive-grid";
-import { ParticleField } from "@/registry/motion/background/particle-field/particle-field";
-import { NoiseBackground } from "@/registry/motion/background/noise-background/noise-background";
-import { AuroraBackground } from "@/registry/motion/background/aurora-background/aurora-background";
-import { DotWave } from "@/registry/motion/background/dot-wave/dot-wave";
-import type { Scene } from "./kit";
+import { part, type Scene } from "./kit";
+
+const InteractiveGrid = part(() => import("@/registry/motion/background/interactive-grid/interactive-grid").then((m) => m.InteractiveGrid));
+const ParticleField = part(() => import("@/registry/motion/background/particle-field/particle-field").then((m) => m.ParticleField));
+const NoiseBackground = part(() => import("@/registry/motion/background/noise-background/noise-background").then((m) => m.NoiseBackground));
+const AuroraBackground = part(() => import("@/registry/motion/background/aurora-background/aurora-background").then((m) => m.AuroraBackground));
+const DotWave = part(() => import("@/registry/motion/background/dot-wave/dot-wave").then((m) => m.DotWave));
 
 export const scenes: Record<string, Scene> = {
   "interactive-grid": ({ p }) => <InteractiveGrid {...p} className="mo-full"><div className="mo-mid"><p className="mo-lead mo-center">Plan rooms<br />to the centimetre</p></div></InteractiveGrid>,

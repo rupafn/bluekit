@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { QuietLink as Link } from "../components/link";
 import type { ReactNode } from "react";
 import { Code } from "../components/code";
+import { SourceCode } from "../components/source-code";
 import { MotionHero } from "../components/motion/hero";
 import { Card, Gallery, type CardItem } from "../components/motion/gallery";
 import { Playground } from "../components/motion/playground";
@@ -10,16 +11,20 @@ import { Frame, Shell } from "../components/shell";
 import { SiteCode } from "../components/site-code";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { motionFit } from "../packages/bluekit/src/intelligence/design/motion.ts";
-import { findMotion, motion, motionCategories, motionShared } from "../packages/bluekit/src/motion.ts";
-import type { MotionItem } from "../packages/bluekit/src/types.ts";
+import { findMotion, motion, motionCategories } from "../packages/bluekit/src/motion.ts";
+import type { MotionFact, MotionItem } from "../packages/bluekit/src/types.ts";
 
 const DRAWN: Record<string, string> = { css: "CSS", dom: "CSS transforms, moved by a little code", svg: "SVG and CSS", canvas: "Canvas", webgl: "WebGL" };
 const COST: Record<string, string> = { low: "Light", medium: "Medium", high: "Heavy" };
 const ASK: Record<string, string> = { "water-ripple": "Add a subtle water ripple effect to my homepage logo.", "cursor-portrait": "Create an interactive portrait that follows my cursor.", "liquid-reveal": "Make my product image emerge from water.", "masked-text-reveal": "Add a sophisticated text reveal to my landing page.", "scroll-reveal": "Recommend subtle animations for my SaaS dashboard.", "particle-logo": "Create a particle animation using my company logo." };
 const ask = (item: MotionItem) => ASK[item.id] ?? `Add the BlueKit ${item.title.toLowerCase()} animation to my page.`;
 
-const where = (item: MotionItem) => motionCategories[item.category].title;
-const card = (item: MotionItem): CardItem => ({ id: item.id, title: item.title, about: item.about, category: item.category, also: item.also, where: where(item), tags: item.tags, demo: item.demo, usage: item.usage, featured: item.featured, plays: item.triggers.includes("view") });
+const where = (item: MotionFact) => motionCategories[item.category].title;
+/** What keeps drawing by itself is heavy. */
+const costOf = (item: MotionFact) => (item.rendering === "webgl" || (item.rendering === "canvas" && item.performance !== "low") ? "heavy" : "light");
+/** Light to run, but they need several pictures or a pointer, so they wait for one. */
+const ASKS = new Set(["perspective-image", "image-trail", "cursor-portrait"]);
+const card = (item: MotionFact): CardItem => ({ id: item.id, title: item.title, about: item.about, category: item.category, also: item.also, where: where(item), tags: item.tags, demo: item.demo, usage: item.usage, cost: costOf(item), play: costOf(item) === "heavy" || ASKS.has(item.id) ? "hover" : "view" });
 const Side = ({ here }: { here?: string }) => <MotionSide here={here} categories={motionCategories} items={motion.map(({ id, title, category, also, tags }) => ({ id, title, category, also, tags }))} />;
 const List = ({ lines }: { lines: string[] }) => <ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul>;
 
@@ -61,7 +66,7 @@ export function MotionDetail({ item }: { item: MotionItem }) {
         <div id="preview" className="mo-anchor"><Playground key={id} item={{ id, name, title, category, props, controls, demo, inside, triggers }} /></div>
         <Part id="code" title="Code">
           <p>The whole component. It&apos;s yours to change.</p>
-          <Code tabs={[{ name: `${id}.tsx`, code: item.tsx }, { name: `${id}.jsx`, code: item.jsx }, { name: `${id}.css`, code: item.css }, ...item.shared.map((file) => ({ name: `${file}.tsx`, code: motionShared[file].tsx }))]} />
+          <SourceCode first={item.tsx} files={[...(["tsx", "jsx", "css"] as const).map((part) => ({ name: `${id}.${part}`, id, part })), ...item.shared.map((file) => ({ name: `${file}.tsx`, id: file, part: "tsx" as const }))]} />
         </Part>
         <Part id="installation" title="Installation">
           <SiteCode tabs={[{ name: "Install", code: `npx shadcn@latest add "{site}/r/${id}.json"` }]} />

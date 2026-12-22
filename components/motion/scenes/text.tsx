@@ -1,13 +1,14 @@
 "use client";
 
-import { WaveText } from "@/registry/motion/text/wave-text/wave-text";
-import { TextReveal } from "@/registry/motion/text/text-reveal/text-reveal";
-import { BlurReveal } from "@/registry/motion/text/blur-reveal/blur-reveal";
-import { TextScramble } from "@/registry/motion/text/text-scramble/text-scramble";
-import { MaskedTextReveal } from "@/registry/motion/text/masked-text-reveal/masked-text-reveal";
-import { TypewriterText } from "@/registry/motion/text/typewriter-text/typewriter-text";
-import { SplitTextHover } from "@/registry/motion/text/split-text-hover/split-text-hover";
-import type { Scene } from "./kit";
+import { part, picture, type Scene } from "./kit";
+
+const WaveText = part(() => import("@/registry/motion/text/wave-text/wave-text").then((m) => m.WaveText));
+const TextReveal = part(() => import("@/registry/motion/text/text-reveal/text-reveal").then((m) => m.TextReveal));
+const BlurReveal = part(() => import("@/registry/motion/text/blur-reveal/blur-reveal").then((m) => m.BlurReveal));
+const TextScramble = part(() => import("@/registry/motion/text/text-scramble/text-scramble").then((m) => m.TextScramble));
+const MaskedTextReveal = part(() => import("@/registry/motion/text/masked-text-reveal/masked-text-reveal").then((m) => m.MaskedTextReveal));
+const TypewriterText = part(() => import("@/registry/motion/text/typewriter-text/typewriter-text").then((m) => m.TypewriterText));
+const SplitTextHover = part(() => import("@/registry/motion/text/split-text-hover/split-text-hover").then((m) => m.SplitTextHover));
 
 export const scenes: Record<string, Scene> = {
   "wave-text": ({ p }) => <div className="mo-mid"><WaveText text="" {...p} as="p" className="mo-title mo-sea" /><p className="mo-small">Beginner lessons, every Saturday at Fisher Bay</p></div>,
@@ -20,7 +21,7 @@ export const scenes: Record<string, Scene> = {
       ))}
     </div>
   ),
-  "masked-text-reveal": ({ p }) => <div className="mo-split"><div><MaskedTextReveal text="" {...p} as="p" className="mo-title mo-tight" /></div><img src="/motion/arches.webp" alt="" /></div>,
+  "masked-text-reveal": ({ p, card }) => <div className="mo-split"><div><MaskedTextReveal text="" {...p} as="p" className="mo-title mo-tight" /></div><img loading="lazy" decoding="async" src={picture("/motion/arches.webp", card)} alt="" /></div>,
   "typewriter-text": ({ p }) => <div className="mo-mid"><div className="mo-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.6 3.6" /></svg><span><TypewriterText text="" {...p} /></span></div></div>,
   "split-text-hover": ({ p }) => <div className="mo-mid"><SplitTextHover text="" {...p} as="p" className="mo-title mo-tight" /><p className="mo-small">studio@linden.example</p></div>,
 };

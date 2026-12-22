@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { itemsOf } from "../registry";
+import { kinds as facts } from "../packages/bluekit/src/catalog-index.ts";
+import { QuietLink } from "./link";
 import { RepoButton } from "./repo-button";
 import { ThemeButton } from "./theme";
 import { ShowCurrent } from "./show-current";
@@ -15,13 +15,13 @@ export function Shell({ children }: { children: ReactNode }) {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
-        <Link href="/" className="brand"><Mark /> BlueKit</Link>
+        <QuietLink href="/" className="brand"><Mark /> BlueKit</QuietLink>
         <nav aria-label="Main">
-          <Link href="/components">Components</Link>
-          <Link href="/motion">Motion</Link>
-          <Link href="/design">Design intelligence</Link>
-          <Link href="/codebase">Codebase intelligence</Link>
-          <Link href="/docs">Docs</Link>
+          <QuietLink href="/components">Components</QuietLink>
+          <QuietLink href="/motion">Motion</QuietLink>
+          <QuietLink href="/design">Design intelligence</QuietLink>
+          <QuietLink href="/codebase">Codebase intelligence</QuietLink>
+          <QuietLink href="/docs">Docs</QuietLink>
         </nav>
         <div className="nav-end"><RepoButton /><ThemeButton /></div>
       </header>
@@ -43,9 +43,9 @@ export function Frame({ label, side, aside, children }: { label: string; side: R
 export function Library({ here, aside, children }: { here?: KindId; aside?: ReactNode; children: ReactNode }) {
   const links = (
     <>
-      <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
+      <QuietLink href="/components" aria-current={here ? undefined : "page"}>All components</QuietLink>
       <div className="side-group">
-        {kindsByName.map((id) => <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} {itemsOf(id).length > 1 && <small title={`${itemsOf(id).length} styles`}>{itemsOf(id).length}</small>}</Link>)}
+        {kindsByName.map((id) => <QuietLink key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} {facts[id].variants.length > 1 && <small title={`${facts[id].variants.length} styles`}>{facts[id].variants.length}</small>}</QuietLink>)}
       </div>
     </>
   );

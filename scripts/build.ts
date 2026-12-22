@@ -16,6 +16,12 @@ const PACKAGE = "packages/bluekit";
 const CACHE = "node_modules/.cache/bluekit-registry.mjs";
 mkdirSync("node_modules/.cache", { recursive: true });
 
+// The names come first, because the examples below use them.
+const NAMES = "node_modules/.cache/bluekit-names.mjs";
+await build({ entryPoints: ["registry/kinds.ts"], bundle: true, platform: "node", format: "esm", outfile: NAMES, logLevel: "error" });
+const words: typeof import("../registry/kinds") = await import(pathToFileURL(NAMES).href);
+writeFileSync("registry/names.json", JSON.stringify(Object.fromEntries(Object.entries(words.kinds).map(([id, { title, one, group }]) => [id, { title, one, group }])), null, 1) + "\n");
+
 await build({
   stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { design } from "./registry/design"; export { motion, motionCategories } from "./registry/motion"; export { principles, principleById } from "./packages/bluekit/src/intelligence/design/principles"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
   bundle: true, platform: "node", format: "esm", outfile: CACHE, jsx: "automatic", loader: { ".css": "empty" }, logLevel: "error",
@@ -54,6 +60,21 @@ const library: Library = {
     .map((path) => ({ path, content: readFileSync(`skills/bluekit/${path}`, "utf8") })),
 };
 writeFileSync(`${PACKAGE}/src/library.json`, JSON.stringify(library, null, 2) + "\n");
+
+// What the components are, without their source. Pages and design advice only need this.
+const { components: _, skills: __, ...rest } = library;
+writeFileSync(`${PACKAGE}/src/library-index.json`, JSON.stringify({ ...rest, components: components.map(({ id, name, kind, note }) => ({ id, name, kind, note })) }) + "\n");
+
+/** The small pictures of components on the Components page. Plain markup, so the page doesn't have to load every component to show them. */
+const previews = Object.fromEntries(Object.keys(kinds).map((id) => {
+  const { sample, render, still, width } = items.find((i) => i.kind === id)!;
+  const html = renderToStaticMarkup((still ?? render)(sample), { identifierPrefix: `${id}-` });
+  return [id, { width, html: html.replaceAll("<img ", '<img loading="lazy" decoding="async" ').replaceAll('"/examples/', '"/examples/small/') }];
+}));
+writeFileSync("registry/previews.json", JSON.stringify(previews, null, 1) + "\n");
+const markup = Object.values(previews).map((p) => p.html).join("");
+const styled = items.filter(({ id }) => new RegExp(`bk-${id}(?![a-z])`).test(markup)).map(({ id, kind }) => `import "./components/${kinds[kind].folder}/${id}/${id}.css";`);
+writeFileSync("registry/preview-styles.ts", `// Made by scripts/build.ts. The CSS of the examples on the Components page.\n${styled.join("\n")}\n`);
 
 const moving = await buildMotion(motion, motionCategories, toJavaScript);
 

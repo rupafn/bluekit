@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { QuietLink as Link } from "../components/link";
 import { Code } from "../components/code";
-import { StructureLab } from "../components/intel/structure-lab";
+import { StructureLab } from "../components/intel/labs";
 import { ARCHITECTURES } from "../packages/bluekit/src/intelligence/architecture/analyze.ts";
 import { Ask, Step, Steps } from "./docs";
 import { Intel } from "./intel";

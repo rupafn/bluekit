@@ -1,0 +1,193 @@
+{
+ "button": {
+  "html": "<button type=\"button\" class=\"bk-solid-button\"><span data-label=\"true\">Continue</span></button>"
+ },
+ "action-button": {
+  "html": "<button type=\"button\" class=\"bk-status-action\" data-state=\"idle\"><span class=\"bk-words\" aria-live=\"polite\"><span data-label=\"true\" data-on=\"true\">Save changes</span><span><i class=\"bk-spin\" aria-hidden=\"true\"></i>Saving</span><span><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8.5l3.5 3.5L13 4.5\"></path></svg>Saved</span><span>Try again</span></span></button>"
+ },
+ "alert": {
+  "html": "<div role=\"status\" class=\"bk-note-alert\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8.2\"></circle><path d=\"M10 9v5M10 6.2v.1\"></path></svg><div class=\"bk-alert-words\"><span class=\"bk-alert-title\" data-label=\"true\">Two places left</span><span data-body=\"true\">Booking closes on Friday at 6pm.</span></div><button type=\"button\" class=\"bk-alert-close\" aria-label=\"Close\"><svg viewBox=\"0 0 14 14\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2.5 2.5l9 9M11.5 2.5l-9 9\"></path></svg></button></div>"
+ },
+ "input": {
+  "html": "<div class=\"bk-basic-input-field\"><label class=\"bk-basic-input-label\" id=\"_input-R_0_-label\" for=\"_input-R_0_\" data-label=\"true\">Email address</label><input class=\"bk-basic-input\" id=\"_input-R_0_\" type=\"email\" placeholder=\"you@example.com\"/></div>"
+ },
+ "toggle-button": {
+  "html": "<button type=\"button\" class=\"bk-toggle-button\" aria-pressed=\"false\"><span data-label=\"true\">Vegetarian</span></button>"
+ },
+ "segmented-control": {
+  "html": "<div class=\"bk-segmented-control\" role=\"radiogroup\" aria-label=\"Show by\"><label><input type=\"radio\" name=\"demo-view\" value=\"day\"/><span>Day</span></label><label><input type=\"radio\" name=\"demo-view\" checked=\"\" value=\"week\"/><span>Week</span></label><label><input type=\"radio\" name=\"demo-view\" value=\"month\"/><span>Month</span></label></div>"
+ },
+ "button-group": {
+  "html": "<div role=\"group\" aria-label=\"Changes\" class=\"bk-button-group\"><button type=\"button\">Undo</button><button type=\"button\">Redo</button><button type=\"button\">Reset</button></div>"
+ },
+ "split-button": {
+  "html": "<div class=\"bk-split-button-box\"><div class=\"bk-split-button\"><button type=\"button\"><span data-label=\"true\">Publish</span></button><button type=\"button\" aria-label=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"_split-button-R_0_\"><i aria-hidden=\"true\"></i></button></div><div class=\"bk-split-button-list\" id=\"_split-button-R_0_\" role=\"menu\" aria-label=\"More options\" hidden=\"\"><button type=\"button\" role=\"menuitem\" tabindex=\"-1\">Save as draft</button><button type=\"button\" role=\"menuitem\" tabindex=\"-1\">Publish later</button></div></div>"
+ },
+ "textarea": {
+  "width": 340,
+  "html": "<div class=\"bk-textarea-field\"><label class=\"bk-textarea-label\" for=\"_textarea-R_0_\" data-label=\"true\">Message</label><textarea class=\"bk-textarea\" id=\"_textarea-R_0_\" rows=\"3\" aria-describedby=\"_textarea-R_0_-note\" placeholder=\"What would you like to know?\"></textarea><p class=\"bk-textarea-note\" id=\"_textarea-R_0_-note\">We reply within a day.</p></div>"
+ },
+ "select": {
+  "width": 340,
+  "html": "<div class=\"bk-select-field\"><label class=\"bk-select-label\" for=\"_select-R_0_\" data-label=\"true\">Class size</label><div class=\"bk-select-box\"><select class=\"bk-select\" id=\"_select-R_0_\"><option value=\"\" disabled=\"\" selected=\"\">Choose one</option><option value=\"s\">Up to 4 people</option><option value=\"m\">5 to 10 people</option><option value=\"l\">More than 10</option></select></div></div>"
+ },
+ "combobox": {
+  "width": 340,
+  "html": "<div class=\"bk-combobox-field\"><label class=\"bk-combobox-label\" for=\"_combobox-R_0_\" data-label=\"true\">Nearest station</label><div class=\"bk-combobox-box\"><input class=\"bk-combobox\" id=\"_combobox-R_0_\" type=\"text\" autoComplete=\"off\" placeholder=\"Start typing\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"_combobox-R_0_-list\" value=\"\"/><ul class=\"bk-combobox-list\" id=\"_combobox-R_0_-list\" role=\"listbox\" aria-label=\"Nearest station\" hidden=\"\"><li id=\"_combobox-R_0_-0\" role=\"option\" aria-selected=\"false\" data-at=\"true\">Bedok</li><li id=\"_combobox-R_0_-1\" role=\"option\" aria-selected=\"false\">Bishan</li><li id=\"_combobox-R_0_-2\" role=\"option\" aria-selected=\"false\">Bukit Timah</li><li id=\"_combobox-R_0_-3\" role=\"option\" aria-selected=\"false\">Clementi</li><li id=\"_combobox-R_0_-4\" role=\"option\" aria-selected=\"false\">Jurong East</li><li id=\"_combobox-R_0_-5\" role=\"option\" aria-selected=\"false\">Orchard</li><li id=\"_combobox-R_0_-6\" role=\"option\" aria-selected=\"false\">Punggol</li><li id=\"_combobox-R_0_-7\" role=\"option\" aria-selected=\"false\">Tampines</li><li id=\"_combobox-R_0_-8\" role=\"option\" aria-selected=\"false\">Toa Payoh</li><li id=\"_combobox-R_0_-9\" role=\"option\" aria-selected=\"false\">Woodlands</li></ul></div></div>"
+ },
+ "checkbox": {
+  "html": "<label class=\"bk-checkbox-row\"><input class=\"bk-checkbox\" type=\"checkbox\" checked=\"\"/><span><span data-label=\"true\">Bring a friend</span><small>Your second place is half price.</small></span></label>"
+ },
+ "radio-group": {
+  "html": "<fieldset class=\"bk-radio-group\"><legend data-label=\"true\">How should we send it?</legend><label><input type=\"radio\" name=\"demo-delivery\" checked=\"\" value=\"post\"/><span>By post<small>3 to 5 days, free</small></span></label><label><input type=\"radio\" name=\"demo-delivery\" value=\"courier\"/><span>By courier<small>Tomorrow, $12</small></span></label></fieldset>"
+ },
+ "switch": {
+  "width": 340,
+  "html": "<label class=\"bk-switch-row\"><span><span data-label=\"true\">Class reminders</span><small>An email the day before.</small></span><input class=\"bk-switch\" type=\"checkbox\" role=\"switch\" checked=\"\"/></label>"
+ },
+ "slider": {
+  "width": 340,
+  "html": "<div class=\"bk-slider-field\"><div class=\"bk-slider-top\"><label for=\"_slider-R_0_\" data-label=\"true\">Highest price</label><output for=\"_slider-R_0_\">$48</output></div><input class=\"bk-slider\" id=\"_slider-R_0_\" type=\"range\" min=\"0\" max=\"120\" aria-valuetext=\"$48\" style=\"--part:0.4\" value=\"48\"/></div>"
+ },
+ "number-field": {
+  "html": "<div class=\"bk-number-field-field\"><label class=\"bk-number-field-label\" for=\"_number-field-R_0_\" data-label=\"true\">Guests</label><div class=\"bk-number-field\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Less\">−</button><input id=\"_number-field-R_0_\" type=\"number\" inputMode=\"decimal\" min=\"1\" max=\"12\" value=\"2\"/><button type=\"button\" tabindex=\"-1\" aria-label=\"More\">+</button></div></div>"
+ },
+ "password-field": {
+  "width": 340,
+  "html": "<div class=\"bk-password-field-field\"><label class=\"bk-password-field-label\" for=\"_password-field-R_0_\" data-label=\"true\">Password</label><div class=\"bk-password-field\"><input id=\"_password-field-R_0_\" type=\"password\" autoComplete=\"off\" autoCapitalize=\"off\" spellCheck=\"false\" aria-describedby=\"_password-field-R_0_-note\"/><button type=\"button\" aria-controls=\"_password-field-R_0_\" aria-pressed=\"false\" aria-label=\"Show password\">Show</button></div><p class=\"bk-password-field-note\" id=\"_password-field-R_0_-note\">At least 12 characters.</p></div>"
+ },
+ "code-field": {
+  "html": "<div class=\"bk-code-field-field\"><label class=\"bk-code-field-label\" for=\"_code-field-R_0_\" data-label=\"true\">Code from your email</label><div class=\"bk-code-field\"><input id=\"_code-field-R_0_\" inputMode=\"numeric\" autoComplete=\"one-time-code\" pattern=\"\\d{6}\" value=\"\"/><span aria-hidden=\"true\" data-at=\"true\"></span><span aria-hidden=\"true\"></span><span aria-hidden=\"true\"></span><span aria-hidden=\"true\"></span><span aria-hidden=\"true\"></span><span aria-hidden=\"true\"></span></div></div>"
+ },
+ "date-field": {
+  "width": 340,
+  "html": "<div class=\"bk-date-field-field\"><label class=\"bk-date-field-label\" for=\"_date-field-R_0_\" data-label=\"true\">Pickup date</label><input class=\"bk-date-field\" id=\"_date-field-R_0_\" type=\"date\" value=\"2027-01-16\"/></div>"
+ },
+ "calendar": {
+  "html": "<div class=\"bk-calendar\"><div class=\"bk-calendar-top\"><button type=\"button\" aria-label=\"Previous month\">‹</button><strong id=\"_calendar-R_0_\" aria-live=\"polite\">January 2027</strong><button type=\"button\" aria-label=\"Next month\">›</button></div><table role=\"grid\" aria-labelledby=\"_calendar-R_0_\"><thead><tr><th scope=\"col\" abbr=\"Monday\">Mo</th><th scope=\"col\" abbr=\"Tuesday\">Tu</th><th scope=\"col\" abbr=\"Wednesday\">We</th><th scope=\"col\" abbr=\"Thursday\">Th</th><th scope=\"col\" abbr=\"Friday\">Fr</th><th scope=\"col\" abbr=\"Saturday\">Sa</th><th scope=\"col\" abbr=\"Sunday\">Su</th></tr></thead><tbody><tr><td role=\"gridcell\" aria-selected=\"false\"></td><td role=\"gridcell\" aria-selected=\"false\"></td><td role=\"gridcell\" aria-selected=\"false\"></td><td role=\"gridcell\" aria-selected=\"false\"></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Friday, January 1, 2027\">1</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Saturday, January 2, 2027\">2</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Sunday, January 3, 2027\">3</button></td></tr><tr><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Monday, January 4, 2027\">4</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Tuesday, January 5, 2027\">5</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Wednesday, January 6, 2027\">6</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Thursday, January 7, 2027\">7</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Friday, January 8, 2027\">8</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Saturday, January 9, 2027\">9</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Sunday, January 10, 2027\">10</button></td></tr><tr><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Monday, January 11, 2027\">11</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Tuesday, January 12, 2027\">12</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Wednesday, January 13, 2027\">13</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Thursday, January 14, 2027\">14</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Friday, January 15, 2027\">15</button></td><td role=\"gridcell\" aria-selected=\"true\"><button type=\"button\" tabindex=\"0\" data-chosen=\"true\" aria-label=\"Saturday, January 16, 2027\">16</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Sunday, January 17, 2027\">17</button></td></tr><tr><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Monday, January 18, 2027\">18</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Tuesday, January 19, 2027\">19</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Wednesday, January 20, 2027\">20</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Thursday, January 21, 2027\">21</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Friday, January 22, 2027\">22</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Saturday, January 23, 2027\">23</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Sunday, January 24, 2027\">24</button></td></tr><tr><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Monday, January 25, 2027\">25</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Tuesday, January 26, 2027\">26</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Wednesday, January 27, 2027\">27</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Thursday, January 28, 2027\">28</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Friday, January 29, 2027\">29</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Saturday, January 30, 2027\">30</button></td><td role=\"gridcell\" aria-selected=\"false\"><button type=\"button\" tabindex=\"-1\" aria-label=\"Sunday, January 31, 2027\">31</button></td></tr></tbody></table></div>"
+ },
+ "file-drop": {
+  "width": 380,
+  "html": "<div class=\"bk-file-drop-field\"><label class=\"bk-file-drop\" for=\"_file-drop-R_0_\"><input id=\"_file-drop-R_0_\" type=\"file\" accept=\"image/*\" multiple=\"\"/><strong data-label=\"true\">Add photos</strong><span>Drop them here, or click to choose.</span></label></div>"
+ },
+ "rating": {
+  "html": "<fieldset class=\"bk-rating-field\"><legend data-label=\"true\">How was the class?</legend><div class=\"bk-rating\"><label><input type=\"radio\" aria-label=\"1 out of 5\" name=\"demo-rating\" value=\"1\"/><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z\"></path></svg></label><label><input type=\"radio\" aria-label=\"2 out of 5\" name=\"demo-rating\" value=\"2\"/><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z\"></path></svg></label><label><input type=\"radio\" aria-label=\"3 out of 5\" name=\"demo-rating\" value=\"3\"/><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z\"></path></svg></label><label><input type=\"radio\" aria-label=\"4 out of 5\" name=\"demo-rating\" checked=\"\" value=\"4\"/><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z\"></path></svg></label><label><input type=\"radio\" aria-label=\"5 out of 5\" name=\"demo-rating\" value=\"5\"/><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z\"></path></svg></label></div></fieldset>"
+ },
+ "tag-field": {
+  "width": 340,
+  "html": "<div class=\"bk-tag-field-field\"><label class=\"bk-tag-field-label\" for=\"_tag-field-R_0_\" data-label=\"true\">Topics</label><div class=\"bk-tag-field\"><span>Pottery<button type=\"button\" aria-label=\"Remove Pottery\">×</button></span><span>Glazing<button type=\"button\" aria-label=\"Remove Glazing\">×</button></span><input id=\"_tag-field-R_0_\" aria-describedby=\"_tag-field-R_0_-note\" value=\"\"/></div><p class=\"bk-tag-field-note\" id=\"_tag-field-R_0_-note\">Press Enter after each one.</p><span class=\"bk-tag-field-said\" role=\"status\"></span></div>"
+ },
+ "badge": {
+  "html": "<span style=\"display:flex;flex-wrap:wrap;gap:8px\"><span class=\"bk-badge\" data-tone=\"plain\"><span data-label=\"true\">Confirmed</span></span><span class=\"bk-badge\" data-tone=\"success\"><span data-label=\"true\">Paid</span></span><span class=\"bk-badge\" data-tone=\"warning\"><span data-label=\"true\">Due soon</span></span><span class=\"bk-badge\" data-tone=\"error\"><span data-label=\"true\">Failed</span></span></span>"
+ },
+ "avatar": {
+  "html": "<span class=\"bk-avatar\" role=\"img\" aria-label=\"Mei Tan\" style=\"width:56px;height:56px;font-size:21px\">MT</span>"
+ },
+ "avatar-group": {
+  "html": "<ul class=\"bk-avatar-group\"><li title=\"Mei Tan\"><span role=\"img\" aria-label=\"Mei Tan\">MT</span></li><li title=\"Omar Aziz\"><span role=\"img\" aria-label=\"Omar Aziz\">OA</span></li><li title=\"Lena Koch\"><span role=\"img\" aria-label=\"Lena Koch\">LK</span></li><li><span role=\"img\" aria-label=\"2 more\">+2</span></li></ul>"
+ },
+ "card": {
+  "width": 320,
+  "html": "<article class=\"bk-card\"><div class=\"bk-card-body\"><h3><span data-label=\"true\">Saturday pottery</span></h3><div class=\"bk-card-text\">Two hours at the wheel. Clay, glaze and firing are included.</div><div class=\"bk-card-foot\"><button type=\"button\" class=\"bk-outline-button\"><span data-label=\"true\">See the class</span></button></div></div></article>"
+ },
+ "table": {
+  "width": 460,
+  "html": "<div class=\"bk-table-box\" role=\"region\" aria-label=\"January classes\" tabindex=\"0\"><table class=\"bk-table\"><caption data-label=\"true\">January classes</caption><thead><tr><th scope=\"col\">Class</th><th scope=\"col\">Day</th><th scope=\"col\" data-number=\"true\">Price</th></tr></thead><tbody><tr><th scope=\"row\">Pottery</th><td>Saturday</td><td data-number=\"true\">$48</td></tr><tr><th scope=\"row\">Weaving</th><td>Sunday</td><td data-number=\"true\">$36</td></tr><tr><th scope=\"row\">Printmaking</th><td>Tuesday</td><td data-number=\"true\">$110</td></tr></tbody></table></div>"
+ },
+ "list": {
+  "width": 380,
+  "html": "<div><ul class=\"bk-list\"><li data-link=\"\"><span class=\"bk-avatar\" role=\"img\" aria-label=\"Mei Tan\" style=\"width:40px;height:40px;font-size:15px\">MT</span><div><a href=\"#pottery\">Pottery</a><p>Mill Lane Studio</p></div><span class=\"bk-list-after\">16 Jan</span></li><li data-link=\"\"><span class=\"bk-avatar\" role=\"img\" aria-label=\"Omar Aziz\" style=\"width:40px;height:40px;font-size:15px\">OA</span><div><a href=\"#weaving\">Weaving</a><p>The Loft</p></div><span class=\"bk-list-after\">24 Jan</span></li></ul></div>"
+ },
+ "stat": {
+  "html": "<dl class=\"bk-stat\"><dt data-label=\"true\">Bookings this week</dt><dd class=\"bk-stat-value\">248</dd><dd class=\"bk-stat-change\" data-tone=\"good\">32 more than last week</dd></dl>"
+ },
+ "key-hint": {
+  "html": "<span class=\"bk-key-hint\"><kbd>Ctrl</kbd> <kbd>K</kbd></span>"
+ },
+ "progress": {
+  "width": 340,
+  "html": "<div class=\"bk-progress-field\"><div class=\"bk-progress-top\"><label for=\"_progress-R_0_\" data-label=\"true\">Uploading photos</label><span>5 of 8</span></div><progress class=\"bk-progress\" id=\"_progress-R_0_\" max=\"8\" value=\"5\" aria-valuetext=\"5 of 8\"></progress></div>"
+ },
+ "spinner": {
+  "html": "<span class=\"bk-spinner\" role=\"status\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" opacity=\"0.2\"></circle><path d=\"M12 2a10 10 0 0 1 10 10\" stroke-linecap=\"round\"></path></svg><span class=\"bk-spinner-label\" data-label=\"true\">Finding classes</span></span>"
+ },
+ "skeleton": {
+  "width": 340,
+  "html": "<div class=\"bk-skeleton\" role=\"status\" aria-label=\"Loading\"><i data-round=\"\"></i><div><i></i><i></i><i></i></div></div>"
+ },
+ "divider": {
+  "width": 320,
+  "html": "<div class=\"bk-divider\" role=\"separator\" aria-label=\"or\"><span data-label=\"true\">or</span></div>"
+ },
+ "empty-state": {
+  "width": 400,
+  "html": "<div class=\"bk-empty-state\"><h3 data-label=\"true\">No bookings yet</h3><p>Classes you book will show up here.</p><div><button type=\"button\" class=\"bk-solid-button\"><span data-label=\"true\">Find a class</span></button></div></div>"
+ },
+ "timeline": {
+  "width": 320,
+  "html": "<ol class=\"bk-timeline\"><li data-done=\"true\"><strong>Ordered</strong><span>Monday, 9:12am</span></li><li data-done=\"true\"><strong>Sent</strong><span>Tuesday, 2:30pm</span></li><li><strong>Arriving</strong><span>Thursday, before noon</span></li></ol>"
+ },
+ "code-block": {
+  "width": 420,
+  "html": "<figure class=\"bk-code-block\"><figcaption><span data-label=\"true\">Terminal</span><button type=\"button\"><span aria-live=\"polite\">Copy</span></button></figcaption><pre tabindex=\"0\"><code>npm install\nnpm run dev</code></pre></figure>"
+ },
+ "tabs": {
+  "width": 420,
+  "html": "<div class=\"bk-tabs\"><div class=\"bk-tabs-list\" role=\"tablist\" aria-label=\"About the class\"><button type=\"button\" role=\"tab\" id=\"_tabs-R_0_-about\" aria-selected=\"true\" aria-controls=\"_tabs-R_0_-about-panel\" tabindex=\"0\">About</button><button type=\"button\" role=\"tab\" id=\"_tabs-R_0_-place\" aria-selected=\"false\" aria-controls=\"_tabs-R_0_-place-panel\" tabindex=\"-1\">Location</button><button type=\"button\" role=\"tab\" id=\"_tabs-R_0_-reviews\" aria-selected=\"false\" aria-controls=\"_tabs-R_0_-reviews-panel\" tabindex=\"-1\">Reviews</button></div><div class=\"bk-tabs-panel\" role=\"tabpanel\" id=\"_tabs-R_0_-about-panel\" aria-labelledby=\"_tabs-R_0_-about\" tabindex=\"0\"><p>Two hours at the wheel, for beginners. Wear something you don&#x27;t mind getting messy.</p></div><div class=\"bk-tabs-panel\" role=\"tabpanel\" id=\"_tabs-R_0_-place-panel\" aria-labelledby=\"_tabs-R_0_-place\" tabindex=\"0\" hidden=\"\"><p>Mill Lane Studio, next to the library.</p></div><div class=\"bk-tabs-panel\" role=\"tabpanel\" id=\"_tabs-R_0_-reviews-panel\" aria-labelledby=\"_tabs-R_0_-reviews\" tabindex=\"0\" hidden=\"\"><p>No reviews yet.</p></div></div>"
+ },
+ "accordion": {
+  "width": 440,
+  "html": "<div class=\"bk-accordion\"><details open=\"\"><summary>Do I need any experience?</summary><div><p>No. The first half hour covers the basics.</p></div></details><details><summary>Can I bring a child?</summary><div><p>Yes, from age eight, with an adult.</p></div></details><details><summary>What if I need to cancel?</summary><div><p>Tell us two days before for a full refund.</p></div></details></div>"
+ },
+ "breadcrumb": {
+  "html": "<div><nav class=\"bk-breadcrumb\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#classes\">Classes</a></li><li><a href=\"#ceramics\">Ceramics</a></li><li><span aria-current=\"page\">Saturday pottery</span></li></ol></nav></div>"
+ },
+ "pagination": {
+  "width": 520,
+  "html": "<nav class=\"bk-pagination\" aria-label=\"Pages\"><ul><li><button type=\"button\" aria-label=\"Previous page\">Previous</button></li><li data-number=\"\"><button type=\"button\" aria-label=\"Page 1\">1</button></li><li data-number=\"\"><button type=\"button\" aria-label=\"Page 2\">2</button></li><li data-number=\"\"><button type=\"button\" aria-label=\"Page 3\" aria-current=\"page\">3</button></li><li data-number=\"\"><button type=\"button\" aria-label=\"Page 4\">4</button></li><li data-number=\"\"><span aria-hidden=\"true\">…</span></li><li data-number=\"\"><button type=\"button\" aria-label=\"Page 12\">12</button></li><li class=\"bk-pagination-short\">3 of 12</li><li><button type=\"button\" aria-label=\"Next page\">Next</button></li></ul></nav>"
+ },
+ "navbar": {
+  "width": 720,
+  "html": "<div><header class=\"bk-navbar\"><div class=\"bk-navbar-row\"><a class=\"bk-navbar-brand\" href=\"/\" data-label=\"true\">Mill Lane</a><button type=\"button\" class=\"bk-navbar-toggle\" aria-expanded=\"false\" aria-controls=\"_navbar-R_0_\">Menu</button><nav id=\"_navbar-R_0_\" aria-label=\"Main\"><ul><li><a href=\"#classes\" aria-current=\"page\">Classes</a></li><li><a href=\"#teachers\">Teachers</a></li><li><a href=\"#visit\">Visit</a></li></ul><button type=\"button\" class=\"bk-solid-button\"><span data-label=\"true\">Book</span></button></nav></div></header></div>"
+ },
+ "side-nav": {
+  "html": "<div><nav class=\"bk-side-nav\" aria-label=\"Settings\"><div><p>You</p><ul><li><a href=\"#profile\" aria-current=\"page\">Profile</a></li><li><a href=\"#notifications\">Notifications</a></li></ul></div><div><p>Studio</p><ul><li><a href=\"#teachers\">Teachers</a></li><li><a href=\"#payments\">Payments</a></li></ul></div></nav></div>"
+ },
+ "steps": {
+  "width": 560,
+  "html": "<div class=\"bk-steps\"><ol><li data-state=\"done\"><span class=\"bk-steps-mark\"><svg viewBox=\"0 0 16 16\" role=\"img\" aria-label=\"Done\"><path d=\"M3.5 8.5l3 3 6-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span><div><strong>Details</strong><p>Who&#x27;s coming</p></div></li><li data-state=\"now\" aria-current=\"step\"><span class=\"bk-steps-mark\">2</span><div><strong>Payment</strong><p>Card or PayPal</p></div></li><li data-state=\"next\"><span class=\"bk-steps-mark\">3</span><div><strong>Confirm</strong><p>Check and book</p></div></li></ol></div>"
+ },
+ "link": {
+  "width": 340,
+  "html": "<div><p>You can cancel up to two days before. Read the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"#refunds\" class=\"bk-link\"><span data-label=\"true\">refund rules</span><svg viewBox=\"0 0 12 12\" role=\"img\" aria-label=\"(opens in a new tab)\"><path d=\"M4 2H2v8h8V8M6.5 1.5h4v4M10 2L5.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"></path></svg></a> first.</p></div>"
+ },
+ "command-menu": {
+  "width": 440,
+  "html": "<dialog open=\"\" class=\"bk-command-menu\" style=\"position:static;margin:0;width:100%;max-width:100%;animation:none\"><input readOnly=\"\" placeholder=\"Where to?\" aria-label=\"Where to?\"/><div class=\"bk-command-menu-list\"><p>Go to</p><div role=\"option\" aria-selected=\"true\">Classes</div><div role=\"option\" aria-selected=\"false\">Bookings</div><div role=\"option\" aria-selected=\"false\">Settings</div></div></dialog>"
+ },
+ "carousel": {
+  "width": 420,
+  "html": "<link rel=\"preload\" as=\"image\" href=\"/examples/small/vase.webp\"/><link rel=\"preload\" as=\"image\" href=\"/examples/small/jug.webp\"/><link rel=\"preload\" as=\"image\" href=\"/examples/small/bowls.webp\"/><link rel=\"preload\" as=\"image\" href=\"/examples/small/moon.webp\"/><link rel=\"preload\" as=\"image\" href=\"/examples/small/mugs.webp\"/><link rel=\"preload\" as=\"image\" href=\"/examples/small/bottles.webp\"/><section class=\"bk-carousel\" aria-roledescription=\"carousel\" aria-label=\"Our pots\"><ul tabindex=\"0\" aria-label=\"Our pots, slides\"><li aria-label=\"1 of 6\"><img loading=\"lazy\" decoding=\"async\" src=\"/examples/small/vase.webp\" alt=\"A round white vase holding two green stems, in front of a blue wall\" draggable=\"false\"/></li><li aria-label=\"2 of 6\" inert=\"\"><img loading=\"lazy\" decoding=\"async\" src=\"/examples/small/jug.webp\" alt=\"A shiny green jug next to a small white cup\" draggable=\"false\"/></li><li aria-label=\"3 of 6\" inert=\"\"><img loading=\"lazy\" decoding=\"async\" src=\"/examples/small/bowls.webp\" alt=\"Four bowls in purple, white and blue, stacked by size\" draggable=\"false\"/></li><li aria-label=\"4 of 6\" inert=\"\"><img loading=\"lazy\" decoding=\"async\" src=\"/examples/small/moon.webp\" alt=\"A large round white jar next to a small dark blue cup\" draggable=\"false\"/></li><li aria-label=\"5 of 6\" inert=\"\"><img loading=\"lazy\" decoding=\"async\" src=\"/examples/small/mugs.webp\" alt=\"Three red and pink mugs, two below and one on top\" draggable=\"false\"/></li><li aria-label=\"6 of 6\" inert=\"\"><img loading=\"lazy\" decoding=\"async\" src=\"/examples/small/bottles.webp\" alt=\"Three tall bottles in white, blue and grey against a dark wall\" draggable=\"false\"/></li></ul><div><button type=\"button\" aria-disabled=\"true\">Back</button><span aria-live=\"polite\">1 of 6</span><button type=\"button\" aria-disabled=\"false\">Next</button></div></section>"
+ },
+ "dialog": {
+  "width": 420,
+  "html": "<dialog open=\"\" class=\"bk-dialog\" style=\"position:static;margin:0;width:100%;max-width:100%;animation:none\"><div class=\"bk-dialog-box\"><h2>Edit your booking</h2><span class=\"bk-dialog-close\" style=\"text-align:center;line-height:36px\">×</span><div class=\"bk-dialog-body\">Change how many people are coming.</div><div class=\"bk-dialog-foot\"><button type=\"button\" class=\"bk-outline-button\"><span data-label=\"true\">Cancel</span></button><button type=\"button\" class=\"bk-solid-button\"><span data-label=\"true\">Save</span></button></div></div></dialog>"
+ },
+ "drawer": {
+  "width": 320,
+  "html": "<dialog open=\"\" class=\"bk-drawer\" style=\"position:static;margin:0;width:100%;max-width:100%;animation:none;height:auto\"><div class=\"bk-drawer-box\"><div class=\"bk-drawer-top\"><h2>Filters</h2></div><div class=\"bk-drawer-body\"><label class=\"bk-checkbox-row\"><input class=\"bk-checkbox\" type=\"checkbox\" checked=\"\"/><span><span data-label=\"true\">Weekends only</span></span></label></div><div class=\"bk-drawer-foot\"><button type=\"button\" class=\"bk-solid-button\"><span data-label=\"true\">Show classes</span></button></div></div></dialog>"
+ },
+ "popover": {
+  "html": "<div class=\"bk-popover\" style=\"position:static\">Anyone with the link can see this class.</div>"
+ },
+ "tooltip": {
+  "html": "<span class=\"bk-tooltip\" data-open=\"\" style=\"position:static;transform:none\">Copies the link</span>"
+ },
+ "menu": {
+  "html": "<div class=\"bk-menu\" style=\"position:static\"><button type=\"button\">Rename</button><button type=\"button\">Make a copy</button><button type=\"button\" data-danger=\"\">Delete</button></div>"
+ },
+ "confirm-dialog": {
+  "width": 400,
+  "html": "<dialog open=\"\" class=\"bk-confirm-dialog\" style=\"position:static;margin:0;width:100%;max-width:100%;animation:none\"><h2>Delete this class?</h2><div>Six people have booked. They&#x27;ll get a refund and an email.</div><footer><button type=\"button\">Cancel</button><button type=\"button\" data-main=\"\" data-danger=\"\">Delete class</button></footer></dialog>"
+ }
+}

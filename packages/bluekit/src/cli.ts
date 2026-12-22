@@ -61,15 +61,17 @@ if (process.argv[2] === "bridge") {
 
   mcp.registerTool("search_components", {
     title: "Search components",
-    description: "Find BlueKit components by words, such as date or menu, or by kind. Leave both out to list every component. Animations that fit the words come last, with the kind motion.",
-    inputSchema: { query: z.string().default(""), kind: z.enum(Object.keys(kinds) as [string, ...string[]]).optional() },
+    description: "Find BlueKit components by words, such as date or menu, or by kind. Leave both out to list every component. Animations that fit the words come last, with the kind motion. For a long list, set detail to names, or use limit and offset.",
+    inputSchema: { query: z.string().default(""), kind: z.enum(Object.keys(kinds) as [string, ...string[]]).optional(),
+      detail: z.enum(["full", "names"]).default("full").describe("names leaves out the descriptions."), limit: z.number().int().min(1).max(200).default(200), offset: z.number().int().min(0).default(0) },
     annotations: { readOnlyHint: true },
-  }, async ({ query, kind }) => {
+  }, async ({ query, kind, detail, limit, offset }) => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const moving = query.trim() && !kind ? searchMotion({ query }).slice(0, 5).map(({ item }) => ({ id: item.id, name: item.name, kind: "motion", note: item.about, about: motionCategories[item.category].about })) : [];
-    return text([...components
+    const all = [...components
       .filter((c) => (!kind || c.kind === kind) && words.every((w) => `${c.name} ${c.kind} ${c.note} ${kinds[c.kind].group} ${kinds[c.kind].about}`.toLowerCase().includes(w)))
-      .map(({ id, name, kind: k, note }) => ({ id, name, kind: k, note, about: kinds[k].about })), ...moving]);
+      .map(({ id, name, kind: k, note }) => ({ id, name, kind: k, note, about: kinds[k].about })), ...moving].slice(offset, offset + limit);
+    return text(detail === "names" ? all.map(({ id, kind: k }) => ({ id, kind: k })) : all);
   });
 
   mcp.registerTool("get_component", {

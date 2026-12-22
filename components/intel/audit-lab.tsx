@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { QuietLink as Link } from "../link";
 import { useState } from "react";
 import type { AuditResult, FindingCategory } from "../../packages/bluekit/src/intelligence/design/audit/types.ts";
 import { CopyAction } from "../../registry/components/action_buttons/copy-action/copy-action";

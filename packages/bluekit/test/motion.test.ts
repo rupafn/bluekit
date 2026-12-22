@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -107,4 +107,27 @@ test("motion: an agent gets the files once, and hears about wrong options", () =
   assert.match(all, /--- components\/bluekit\/motion-kit\.tsx/); assert.doesNotMatch(less, /--- components\/bluekit\/motion-(kit|gl)/); assert.match(less, /--- components\/bluekit\/liquid-reveal\.jsx/); assert.match(less, /intensity=\{0\.2\}/);
   for (const part of ["Install:", "Options:", "Good for:", "Not for:", "Accessibility:", "On phones:", "Speed:"]) assert.ok(all.includes(part), part);
   assert.throws(() => motionBrief(item, { values: { sparkle: 1 } }), /no option called sparkle/);
+});
+test("motion: lists and pictures are light", () => {
+  const read = (path: string) => readFileSync(join(root, path), "utf8");
+  for (const path of ["packages/bluekit/src/motion-index.json", "packages/bluekit/src/library-index.json", "registry/names.json"]) assert.doesNotMatch(read(path), /export function|useEffect\(/, path);
+  // A picture for every animation in the gallery. Make them with scripts/stills.mjs.
+  for (const m of motion) { const path = join(root, `public/motion/stills/${m.id}.webp`); assert.ok(existsSync(path), `${m.id} has no still picture.`); assert.ok(statSync(path).size < 40_000, `${m.id}'s still picture is too big.`); }
+  for (const m of motion) for (const [, folder, name] of JSON.stringify(m.demo).matchAll(/\/(motion|examples)\/([\w-]+\.webp)/g)) assert.ok(existsSync(join(root, "public", folder, "small", name)), `${folder}/small/${name}`);
+});
+test("motion: browser code never loads the source files", () => {
+  const seen = new Set<string>();
+  const walk = (file: string) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    assert.doesNotMatch(file, /(library|motion)\.json$|src\/(catalog|motion)\.ts$|registry\/(index|general|kinds)\.tsx?$/, `${file} would send every component's source or text to the browser.`);
+    if (!/\.tsx?$/.test(file)) return;
+    for (const [, from] of readFileSync(file, "utf8").matchAll(/^(?:import|export) (?!type )[^;]*?from "([^"]+)"/gm)) {
+      const base = from.startsWith("@/") ? join(root, from.slice(2)) : from.startsWith(".") ? join(file, "..", from) : null;
+      const found = base && [base, `${base}.ts`, `${base}.tsx`].find((p) => existsSync(p) && statSync(p).isFile());
+      if (found) walk(found);
+    }
+  };
+  const all = (folder: string): string[] => readdirSync(join(root, folder), { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? all(`${folder}/${f.name}`) : [join(root, folder, f.name)]));
+  for (const file of all("components")) if (/^"use client"/.test(readFileSync(file, "utf8"))) walk(file);
 });

@@ -1,12 +1,13 @@
 "use client";
 
-import { LiquidReveal } from "@/registry/motion/liquid/liquid-reveal/liquid-reveal";
-import { WaterRipple } from "@/registry/motion/liquid/water-ripple/water-ripple";
-import { LiquidText } from "@/registry/motion/liquid/liquid-text/liquid-text";
-import { LiquidDistortion } from "@/registry/motion/liquid/liquid-distortion/liquid-distortion";
-import { WaterReflection } from "@/registry/motion/liquid/water-reflection/water-reflection";
-import { FluidBackground } from "@/registry/motion/liquid/fluid-background/fluid-background";
-import type { Scene } from "./kit";
+import { part, type Scene } from "./kit";
+
+const LiquidReveal = part(() => import("@/registry/motion/liquid/liquid-reveal/liquid-reveal").then((m) => m.LiquidReveal));
+const WaterRipple = part(() => import("@/registry/motion/liquid/water-ripple/water-ripple").then((m) => m.WaterRipple));
+const LiquidText = part(() => import("@/registry/motion/liquid/liquid-text/liquid-text").then((m) => m.LiquidText));
+const LiquidDistortion = part(() => import("@/registry/motion/liquid/liquid-distortion/liquid-distortion").then((m) => m.LiquidDistortion));
+const WaterReflection = part(() => import("@/registry/motion/liquid/water-reflection/water-reflection").then((m) => m.WaterReflection));
+const FluidBackground = part(() => import("@/registry/motion/liquid/fluid-background/fluid-background").then((m) => m.FluidBackground));
 
 export const scenes: Record<string, Scene> = {
   "liquid-reveal": ({ p }) => <LiquidReveal {...p} className="mo-full mo-ode" />,

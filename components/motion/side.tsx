@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { QuietLink as Link } from "../link";
 import { useState } from "react";
 
 type Entry = { id: string; title: string; category: string; also?: string; tags: string[] };

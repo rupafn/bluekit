@@ -123,7 +123,7 @@ export function useSurface(host: RefObject<HTMLElement | null>, make: (surface: 
   const [awake, setAwake] = useState(true);
   const effect = useRef<Effect | null>(null), latest = useLatest(make);
   // Draws fewer pixels if the device can't keep up.
-  const slow = useRef({ frames: 0, time: 0, scale: 1, redo: () => {} });
+  const slow = useRef({ frames: 0, since: 0, last: 0, scale: 1, redo: () => {}, giveUp: () => {} });
   useEffect(() => {
     const node = host.current;
     if (!node || !on) return;
@@ -135,6 +135,7 @@ export function useSurface(host: RefObject<HTMLElement | null>, make: (surface: 
     const fail = () => { if (!gone) { canvas.remove(); effect.current = null; setState("failed"); } };
     const lost = (event: Event) => { event.preventDefault(); fail(); };
     canvas.addEventListener("webglcontextlost", lost);
+    slow.current.giveUp = fail;
     const start = async () => {
       try {
         surface = new Surface(canvas);
@@ -169,8 +170,16 @@ export function useSurface(host: RefObject<HTMLElement | null>, make: (surface: 
   }, [host, on, sharp, key, latest]);
   useFrame((time, step) => {
     const s = slow.current;
-    s.frames++; s.time += step;
-    if (s.frames === 45) { if (s.time / 45 > 1 / 38 && s.scale > 0.5) { s.scale *= 0.75; s.redo(); } s.frames = 0; s.time = 0; }
+    const now = performance.now();
+    if (now - s.last > 1500) { s.frames = 0; s.since = now; }
+    s.last = now; s.frames++;
+    // Judged after 45 frames, or after a second and a half when they come slowly.
+    if (s.frames > 45 || (s.frames > 2 && now - s.since > 1500)) {
+      const each = (now - s.since) / (s.frames - 1), crawls = each > 90;
+      s.frames = 0; s.since = now;
+      if (crawls && s.scale <= 0.3) { s.giveUp(); return false; }
+      if (crawls) { s.scale = Math.max(0.3, s.scale * 0.45); s.redo(); } else if (each > 1000 / 38 && s.scale > 0.5) { s.scale *= 0.75; s.redo(); }
+    }
     if (effect.current?.draw(time, step) === false) { setAwake(false); return false; }
   }, on && active && awake && state === "ready");
   /** Starts drawing again after a rest. */

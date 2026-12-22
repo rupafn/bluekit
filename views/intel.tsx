@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { QuietLink as Link } from "../components/link";
 import type { ReactNode } from "react";
 import { OnThisPage, type Sections } from "../components/on-this-page";
 import { Frame, Shell } from "../components/shell";

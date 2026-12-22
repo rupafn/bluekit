@@ -1,6 +1,6 @@
-:root { color-scheme: light; --logo: url("/logo-on-light.png"); --paper: #FFFFFF; --ink: #18181B; --soft: #5B5B66; --line: #E4E4E8; --edge: #C9C9D1; --edge-2: #A1A1AA; --wash: #F6F6F8; --chip: #EFEFF2; --pick: #1769E0; --bad: #B4231A; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --logo: url("/logo-on-dark.png"); --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; } }
-:root[data-theme="dark"] { color-scheme: dark; --logo: url("/logo-on-dark.png"); --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; }
+:root { color-scheme: light; --logo: url("/logo-on-light-small.webp"); --paper: #FFFFFF; --ink: #18181B; --soft: #5B5B66; --line: #E4E4E8; --edge: #C9C9D1; --edge-2: #A1A1AA; --wash: #F6F6F8; --chip: #EFEFF2; --pick: #1769E0; --bad: #B4231A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --logo: url("/logo-on-dark-small.webp"); --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; } }
+:root[data-theme="dark"] { color-scheme: dark; --logo: url("/logo-on-dark-small.webp"); --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; }
 /* The components are drawn for light pages, so their examples stay on a light surface. */
 :is(.stage, .show, .tile-show, .shelf-items, .demo) { color-scheme: light; --paper: #FFFFFF; --ink: #18181B; --soft: #5B5B66; --line: #E4E4E8; --edge: #C9C9D1; --edge-2: #A1A1AA; --wash: #F6F6F8; --chip: #EFEFF2; --pick: #1769E0; --bad: #B4231A; color: var(--ink); }
 * { box-sizing: border-box; }
@@ -206,6 +206,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .props dd code { color: var(--soft); }
 .code { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .code-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.code-wait { margin: 0; padding: 18px 16px; min-height: 120px; color: var(--soft); }
+.code-wait button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .code-top .seg { overflow-x: auto; }
 .code-top .bk-copy-action { flex: none; }
 .code pre { margin: 0; padding: 18px; overflow: auto; max-height: 460px; line-height: 1.6; background: var(--wash); }

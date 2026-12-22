@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { HOME } from "@/components/config";
 import library from "@/packages/bluekit/src/library.json";
 import { motion, motionShared } from "@/packages/bluekit/src/motion.ts";
@@ -32,18 +33,28 @@ const skillItem = (name: string, content: boolean) => ({
   files: library.skills.map((s) => ({ path: `skills/bluekit/${s.path}`, type: "registry:file", target: `~/${SKILL_FOLDERS[name]}/bluekit/${s.path}`, ...(content ? { content: s.content } : {}) })),
 });
 
+/** Everything here is public and the same for everyone, so the CDN can answer most installs. The address includes any styles, so two versions never mix.
+ *  Paid components must not use this. They'd need "private, no-store". */
+function publicJson(request: Request, body: object) {
+  const text = JSON.stringify(body), etag = `"${createHash("sha256").update(text).digest("base64url").slice(0, 22)}"`;
+  const headers = { "cache-control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=600", etag };
+  // Behind a compressing server the tag comes back as W/"…".
+  if (request.headers.get("if-none-match")?.split(",").some((tag) => tag.trim().replace(/^W\//, "") === etag)) return new Response(null, { status: 304, headers });
+  return new Response(text, { headers: { ...headers, "content-type": "application/json" } });
+}
+
 /** /r/registry.json, /r/bluekit-skills.json, and /r/solid-button.json?styles={"border-radius":"12px"}, and
  *  /r/card.json?parts={"Title":{"font-size":"20px"}} */
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
-    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...motion.map((m) => motionItem(m, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
+    return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...motion.map((m) => motionItem(m, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
 
   const skill = name.replace(/\.json$/, "");
-  if (Object.hasOwn(SKILL_FOLDERS, skill)) return Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });
+  if (Object.hasOwn(SKILL_FOLDERS, skill)) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });
 
   const moving = motion.find((m) => `${m.id}.json` === name);
-  if (moving) return Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...motionItem(moving, true) });
+  if (moving) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...motionItem(moving, true) });
   const component = library.components.find((c) => `${c.id}.json` === name);
   if (!component) return Response.json({ error: `There is no "${name}" here.` }, { status: 404 });
   let styles: Record<string, string> = {};
@@ -60,7 +71,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
     return Response.json({ error: error instanceof SyntaxError ? "styles and parts must be JSON." : (error as Error).message }, { status: 400 });
   }
   const [css, tsx] = files(component);
-  return Response.json({
+  return publicJson(request, {
     $schema: "https://ui.shadcn.com/schema/registry-item.json", ...describe(component),
     files: [{ ...css, content: applyParts(applyStyles(component.css, component.className, styles), component.id, parts) }, { ...tsx, content: component.tsx }],
     docs: component.usage,

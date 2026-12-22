@@ -126,4 +126,6 @@ export type MotionItem = {
   added: string;
   tier: "free" | "pro";
 };
+/** The same without its source. */
+export type MotionFact = Omit<MotionItem, "tsx" | "jsx" | "css">;
 export type MotionLibrary = { categories: Record<string, { title: string; about: string }>; shared: Record<string, { tsx: string; jsx: string }>; items: MotionItem[] };

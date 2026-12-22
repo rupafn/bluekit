@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
-import { density as sharpness, useActive, useFrame, useLatest, useSize, useStill, type MotionProps } from "../../motion-kit";
+import { afford, density as sharpness, useActive, useFrame, useLatest, useSize, useStill, type MotionProps } from "../../motion-kit";
 import "./particle-field.css";
 
 type Props = MotionProps & {
@@ -31,7 +31,7 @@ export function ParticleField({ density = 0.9, color = "#5C6B84", size = 2.4, sp
   const live = useLatest({ color, size, speed, connections, distance: Math.max(20, distance), pointer });
   const dots = useRef<Dot[]>([]), box = useRef({ width: 0, height: 0, dpr: 1 }), near = useRef<{ x: number; y: number } | null>(null);
   const fillUp = () => {
-    const { width, height } = box.current, want = Math.min(420, Math.round((width * height * density) / 10000));
+    const { width, height } = box.current, want = afford(Math.min(420, Math.round((width * height * density) / 10000)));
     dots.current.length = Math.min(dots.current.length, want);
     while (dots.current.length < want) { const angle = Math.random() * 6.28; dots.current.push({ x: Math.random() * width, y: Math.random() * height, vx: Math.cos(angle), vy: Math.sin(angle), far: Math.random(), turn: Math.random() * 6.28 }); }
   };

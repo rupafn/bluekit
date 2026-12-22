@@ -68,10 +68,10 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
   mcp.registerTool("search_motion", {
     title: "Search animations", annotations: readOnly,
     description: "Find BlueKit animations by plain words, such as “water ripple on a logo”, or by category. Leave everything out to list them all. If you need to know whether an animation suits the page, use recommend_motion.",
-    inputSchema: { query: z.string().max(300).default(""), category: category.optional(), trigger: z.enum([...new Set(motion.flatMap((m) => m.triggers))] as [string, ...string[]]).optional().describe("What starts it."), performance: z.enum(["low", "medium", "high"]).optional().describe("How much work it is for the device."), limit: z.number().int().min(1).max(60).default(12) },
-  }, ({ limit, ...input }) => safely(() => {
+    inputSchema: { query: z.string().max(300).default(""), category: category.optional(), trigger: z.enum([...new Set(motion.flatMap((m) => m.triggers))] as [string, ...string[]]).optional().describe("What starts it."), performance: z.enum(["low", "medium", "high"]).optional().describe("How much work it is for the device."), limit: z.number().int().min(1).max(60).optional().describe("12 for a search. A full list has no limit unless you set one."), offset: z.number().int().min(0).default(0), detail: z.enum(["full", "names"]).default("full").describe("names is enough to look through a long list.") },
+  }, ({ limit, offset, detail: much, ...input }) => safely(() => {
     const found = design.searchMotion(input), whole = !input.query && !input.category && !input.trigger && !input.performance;
-    return answer({ total: found.length, animations: found.slice(0, whole ? 60 : limit).map(({ item: m }) => ({ id: m.id, name: m.name, about: m.about, category: m.category, triggers: m.triggers, performance: m.performance, drawnWith: m.rendering, uses: m.uses })), next: found.length ? "Call get_motion_component with an id for the files." : "Nothing fits those words. Try fewer, or call recommend_motion with what the page is for." });
+    return answer({ total: found.length, animations: found.slice(offset, offset + (limit ?? (whole ? 60 : 12))).map(({ item: m }) => much === "names" ? { id: m.id, about: m.about } : ({ id: m.id, name: m.name, about: m.about, category: m.category, triggers: m.triggers, performance: m.performance, drawnWith: m.rendering, uses: m.uses })), ...(offset + (limit ?? (whole ? 60 : 12)) < found.length ? { nextOffset: offset + (limit ?? (whole ? 60 : 12)) } : {}), next: found.length ? "Call get_motion_component with an id for the files." : "Nothing fits those words. Try fewer, or call recommend_motion with what the page is for." });
   }));
 
   mcp.registerTool("get_motion_component", {

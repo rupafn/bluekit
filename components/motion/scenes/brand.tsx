@@ -1,11 +1,12 @@
 "use client";
 
-import { ParticleLogo } from "@/registry/motion/brand/particle-logo/particle-logo";
-import { LogoReveal } from "@/registry/motion/brand/logo-reveal/logo-reveal";
-import { MorphingLogo } from "@/registry/motion/brand/morphing-logo/morphing-logo";
-import { LogoDraw } from "@/registry/motion/brand/logo-draw/logo-draw";
-import { PopReveal } from "@/registry/motion/brand/pop-reveal/pop-reveal";
-import type { Scene } from "./kit";
+import { part, type Scene } from "./kit";
+
+const ParticleLogo = part(() => import("@/registry/motion/brand/particle-logo/particle-logo").then((m) => m.ParticleLogo));
+const LogoReveal = part(() => import("@/registry/motion/brand/logo-reveal/logo-reveal").then((m) => m.LogoReveal));
+const MorphingLogo = part(() => import("@/registry/motion/brand/morphing-logo/morphing-logo").then((m) => m.MorphingLogo));
+const LogoDraw = part(() => import("@/registry/motion/brand/logo-draw/logo-draw").then((m) => m.LogoDraw));
+const PopReveal = part(() => import("@/registry/motion/brand/pop-reveal/pop-reveal").then((m) => m.PopReveal));
 
 const Leaves = () => (
   <svg viewBox="0 0 120 120" width="180">

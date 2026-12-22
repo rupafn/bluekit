@@ -1,0 +1,272 @@
+{
+ "button": {
+  "title": "Button",
+  "one": "button",
+  "group": "actions"
+ },
+ "action-button": {
+  "title": "Action button",
+  "one": "action button",
+  "group": "actions"
+ },
+ "alert": {
+  "title": "Alert",
+  "one": "alert",
+  "group": "display"
+ },
+ "input": {
+  "title": "Input field",
+  "one": "input field",
+  "group": "forms"
+ },
+ "toggle-button": {
+  "title": "Toggle button",
+  "one": "toggle button",
+  "group": "actions"
+ },
+ "segmented-control": {
+  "title": "Segmented control",
+  "one": "segmented control",
+  "group": "actions"
+ },
+ "button-group": {
+  "title": "Button group",
+  "one": "button group",
+  "group": "actions"
+ },
+ "split-button": {
+  "title": "Split button",
+  "one": "split button",
+  "group": "actions"
+ },
+ "textarea": {
+  "title": "Textarea",
+  "one": "textarea",
+  "group": "forms"
+ },
+ "select": {
+  "title": "Select",
+  "one": "select",
+  "group": "forms"
+ },
+ "combobox": {
+  "title": "Combobox",
+  "one": "combobox",
+  "group": "forms"
+ },
+ "checkbox": {
+  "title": "Checkbox",
+  "one": "checkbox",
+  "group": "forms"
+ },
+ "radio-group": {
+  "title": "Radio group",
+  "one": "radio group",
+  "group": "forms"
+ },
+ "switch": {
+  "title": "Switch",
+  "one": "switch",
+  "group": "forms"
+ },
+ "slider": {
+  "title": "Slider",
+  "one": "slider",
+  "group": "forms"
+ },
+ "number-field": {
+  "title": "Number field",
+  "one": "number field",
+  "group": "forms"
+ },
+ "password-field": {
+  "title": "Password field",
+  "one": "password field",
+  "group": "forms"
+ },
+ "code-field": {
+  "title": "Code field",
+  "one": "code field",
+  "group": "forms"
+ },
+ "date-field": {
+  "title": "Date field",
+  "one": "date field",
+  "group": "forms"
+ },
+ "calendar": {
+  "title": "Calendar",
+  "one": "calendar",
+  "group": "forms"
+ },
+ "file-drop": {
+  "title": "File drop",
+  "one": "file drop",
+  "group": "forms"
+ },
+ "rating": {
+  "title": "Rating",
+  "one": "rating",
+  "group": "forms"
+ },
+ "tag-field": {
+  "title": "Tag field",
+  "one": "tag field",
+  "group": "forms"
+ },
+ "badge": {
+  "title": "Badge",
+  "one": "badge",
+  "group": "display"
+ },
+ "avatar": {
+  "title": "Avatar",
+  "one": "avatar",
+  "group": "display"
+ },
+ "avatar-group": {
+  "title": "Avatar group",
+  "one": "avatar group",
+  "group": "display"
+ },
+ "card": {
+  "title": "Card",
+  "one": "card",
+  "group": "display"
+ },
+ "table": {
+  "title": "Table",
+  "one": "table",
+  "group": "display"
+ },
+ "list": {
+  "title": "List",
+  "one": "list",
+  "group": "display"
+ },
+ "stat": {
+  "title": "Stat",
+  "one": "stat",
+  "group": "display"
+ },
+ "key-hint": {
+  "title": "Key hint",
+  "one": "key hint",
+  "group": "display"
+ },
+ "progress": {
+  "title": "Progress bar",
+  "one": "progress bar",
+  "group": "display"
+ },
+ "spinner": {
+  "title": "Spinner",
+  "one": "spinner",
+  "group": "display"
+ },
+ "skeleton": {
+  "title": "Skeleton",
+  "one": "skeleton",
+  "group": "display"
+ },
+ "divider": {
+  "title": "Divider",
+  "one": "divider",
+  "group": "display"
+ },
+ "empty-state": {
+  "title": "Empty state",
+  "one": "empty state",
+  "group": "display"
+ },
+ "timeline": {
+  "title": "Timeline",
+  "one": "timeline",
+  "group": "display"
+ },
+ "code-block": {
+  "title": "Code block",
+  "one": "code block",
+  "group": "display"
+ },
+ "tabs": {
+  "title": "Tabs",
+  "one": "tabs",
+  "group": "navigation"
+ },
+ "accordion": {
+  "title": "Accordion",
+  "one": "accordion",
+  "group": "navigation"
+ },
+ "breadcrumb": {
+  "title": "Breadcrumb",
+  "one": "breadcrumb",
+  "group": "navigation"
+ },
+ "pagination": {
+  "title": "Pagination",
+  "one": "pagination",
+  "group": "navigation"
+ },
+ "navbar": {
+  "title": "Navbar",
+  "one": "navbar",
+  "group": "navigation"
+ },
+ "side-nav": {
+  "title": "Side nav",
+  "one": "side nav",
+  "group": "navigation"
+ },
+ "steps": {
+  "title": "Steps",
+  "one": "steps",
+  "group": "navigation"
+ },
+ "link": {
+  "title": "Link",
+  "one": "link",
+  "group": "navigation"
+ },
+ "command-menu": {
+  "title": "Command menu",
+  "one": "command menu",
+  "group": "navigation"
+ },
+ "carousel": {
+  "title": "Carousel",
+  "one": "carousel",
+  "group": "navigation"
+ },
+ "dialog": {
+  "title": "Dialog",
+  "one": "dialog",
+  "group": "overlays"
+ },
+ "drawer": {
+  "title": "Drawer",
+  "one": "drawer",
+  "group": "overlays"
+ },
+ "popover": {
+  "title": "Popover",
+  "one": "popover",
+  "group": "overlays"
+ },
+ "tooltip": {
+  "title": "Tooltip",
+  "one": "tooltip",
+  "group": "overlays"
+ },
+ "menu": {
+  "title": "Menu",
+  "one": "menu",
+  "group": "overlays"
+ },
+ "confirm-dialog": {
+  "title": "Confirm dialog",
+  "one": "confirm dialog",
+  "group": "overlays"
+ }
+}

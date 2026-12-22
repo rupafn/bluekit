@@ -1,31 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import library from "../packages/bluekit/src/library.json";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/bluekit/src/styles.ts";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
-import { itemById, itemsOf, type Tone, type Words } from "../registry";
+import { nameOf, STARTS, type Item, type Tone, type Words } from "../registry/item";
 import { applyParts, elementOf, isMoment, partsOf, selectorsOf, type Part, type PartStyles } from "../registry/parts";
-import { isSwap, kinds, type KindId, type SwapId } from "../registry/kinds";
+import type { KindId, SwapId } from "../registry/kinds";
 import { Code } from "./code";
 import { useSite } from "./site-code";
+import { loadSource } from "./source";
 
 const RULES = PROPERTIES;
 type Slot = { id: string; styles: Record<string, string>; parts?: PartStyles; words: Words };
-const start = (id: string, words?: Words): Slot => ({ id, styles: {}, words: words ?? itemById(id).sample });
+export const isSwapKind = (id: KindId): id is SwapId => ["button", "action-button", "alert", "input"].includes(id);
 const TONES: [Tone, string][] = [["info", "Info"], ["success", "Success"], ["warning", "Warning"], ["error", "Error"]];
 const STATES: [Words["state"], string][] = [[undefined, "Normal"], ["error", "Error"], ["off", "Turned off"]];
-const source = (id: string) => library.components.find((c) => c.id === id)!;
+const classOf = (id: string) => `bk-${id}`;
+export type StudioProps = { /** What it can show. */ items: Item[]; kind?: KindId; /** CSS files it already has. The others load when someone changes that component. */ css?: Record<string, string>; children?: ReactNode };
 
 /** The live preview with the side panel. Shows one kind of component, or a small app with all three. */
-export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode }) {
+export function Studio({ items, kind, css: given, children }: StudioProps) {
+  const itemsOf = (id: KindId) => items.filter((i) => i.kind === id), itemById = (id: string) => items.find((i) => i.id === id)!;
+  const start = (id: string, words?: Words): Slot => ({ id, styles: {}, words: words ?? itemById(id).sample });
   /** General components have one style, so there's nothing to choose between. */
-  const single = Boolean(kind && !isSwap(kind));
-  const [slots, setSlots] = useState<Partial<Record<KindId, Slot>>>(kind && single ? { [kind]: start(kind) } : {
-    button: start("outline-button", kind ? undefined : { label: "Invite a friend" }),
-    "action-button": start("status-action", kind ? undefined : { label: "Book a place" }),
-    alert: start("note-alert"),
-    input: start("basic-input", kind ? undefined : { label: "Email for your ticket", body: "you@example.com" }),
+  const single = Boolean(kind && !isSwapKind(kind));
+  const [slots, setSlots] = useState<Partial<Record<KindId, Slot>>>(kind && single ? { [kind]: start(itemsOf(kind)[0].id) } : {
+    button: start(STARTS.button!, kind ? undefined : { label: "Invite a friend" }),
+    "action-button": start(STARTS["action-button"]!, kind ? undefined : { label: "Book a place" }),
+    alert: start(STARTS.alert!),
+    input: start(STARTS.input!, kind ? undefined : { label: "Email for your ticket", body: "you@example.com" }),
   });
   const [picked, setPicked] = useState<KindId>(kind ?? "button");
   /** General components with more than one style, such as the carousel. */
@@ -47,11 +50,20 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
 
   const slot = slots[picked]!;
   const item = itemById(slot.id);
-  const { className, css, tsx, jsx } = source(slot.id);
+  const className = classOf(slot.id);
+  const [files, setFiles] = useState(given ?? {});
+  const css = files[slot.id] ?? "";
+  // Changing a component needs its CSS. Looking at one doesn't.
+  useEffect(() => {
+    if (slot.id in files || (!kind && pane !== "adjust")) return;
+    let gone = false;
+    loadSource(slot.id).then((s) => { if (!gone) setFiles((all) => ({ ...all, [slot.id]: s.css })); }, () => {});
+    return () => { gone = true; };
+  }, [slot.id, files, kind, pane]);
   const update = (change: Partial<Slot>) => setSlots((all) => ({ ...all, [picked]: { ...all[picked]!, ...change } }));
 
   const edited = Object.values(slots).map((s) => {
-    const own = source(s.id);
+    const own = { id: s.id, className: classOf(s.id), css: files[s.id] ?? "" };
     const write = (selector: string, styles: Record<string, string>, css = "") => Object.keys(styles).length ? `:where(.stage) ${selector} {${Object.entries(withAlign(css, styles)).map(([p, v]) => `${p}: ${v};`).join(" ")}}` : "";
     return [write(`.${own.className}`, s.styles, own.css), ...Object.entries(s.parts ?? {}).flatMap(([name, styles]) => selectorsOf(partsOf(own.id)[name]).map((selector) => write(selector, styles)))].join("\n");
   }).join("\n");
@@ -72,7 +84,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
       return node && stage.current!.contains(node) ? [{ name, node }] : [];
     });
     const best = hits.reduce<(typeof hits)[number] | null>((a, b) => (!a || a.node.contains(b.node) ? b : a), null);
-    const whole = target.closest(`.${source(id).className}`);
+    const whole = target.closest(`.${classOf(id)}`);
     if (best && !(whole && whole !== best.node && best.node.contains(whole))) setPart(best.name, id);
     else if (whole) setPart(null);
   };
@@ -81,13 +93,15 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
     const { id: style, words } = slots[id]!;
     const current = itemById(style);
     return (
-      <div className="spot" data-kind={id} data-picked={picked === id || undefined} data-name={current.name === kinds[id].title ? current.name : `${kinds[id].title}: ${current.name}`} data-modal={current.modal || undefined} style={single ? { width: current.width } : undefined} onPointerDownCapture={(e) => { setPicked(id); if (pane === "adjust") pickPart(e.target, style); }} onFocusCapture={() => setPicked(id)}>
+      <div className="spot" data-kind={id} data-picked={picked === id || undefined} data-name={current.name === nameOf[id].title ? current.name : `${nameOf[id].title}: ${current.name}`} data-modal={current.modal || undefined} style={single ? { width: current.width } : undefined} onPointerDownCapture={(e) => { setPicked(id); if (pane === "adjust") pickPart(e.target, style); }} onFocusCapture={() => setPicked(id)}>
         <div key={current.id}>{current.render(words)}</div>
         {current.modal && <div className="still" inert>{current.still?.(words)}</div>}
       </div>
     );
   };
 
+  const id = slot.id, more = useMemo(() => ({ tsx: () => loadSource(id).then((s) => s.tsx), jsx: () => loadSource(id).then((s) => s.jsx) }), [id]);
+  const changed = (file: string) => applyParts(applyStyles(file, className, slot.styles), slot.id, slot.parts ?? {});
   const changes = { ...(Object.keys(slot.styles).length && { styles: slot.styles }), ...(Object.keys(slot.parts ?? {}).length && { parts: slot.parts }) };
   const query = Object.entries(changes).map(([key, value], i) => `${i ? "&" : "?"}${key}=${encodeURIComponent(JSON.stringify(value))}`).join("");
   const install = `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"`;
@@ -115,7 +129,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
         </div>
 
         <aside className="tune" aria-label="Side panel" ref={panel}>
-          {!kind && <p className="tune-title">{kinds[picked].title}</p>}
+          {!kind && <p className="tune-title">{nameOf[picked].title}</p>}
           {single && !several ? <p className="tune-title">Adjust</p> : <div className="seg" role="group" aria-label="What to change">
             <button type="button" aria-pressed={pane === "swap"} onClick={() => setPane("swap")}>{kind ? "Styles" : "Replace"}</button>
             <button type="button" aria-pressed={pane === "adjust"} onClick={() => setPane("adjust")}>Adjust</button>
@@ -151,7 +165,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
                   </div>
                 )}
                 {part && away(part) && <p className="tip">{isMoment(part) ? "You'll see this in the preview when it happens." : "This isn't in the preview right now."} Your changes are still added to the code.</p>}
-                <Adjust key={slot.id + part} part={part} css={css} label={!item.sample.label ? null : kinds[picked].group === "forms" ? "Label" : "Text"} canMoveText={/display: inline-flex;/.test(css)} stage={stage} className={className} slot={part ? { ...slot, styles: slot.parts?.[part] ?? {} } : slot}
+                <Adjust key={slot.id + part + Boolean(css)} part={part} css={css} label={!item.sample.label ? null : nameOf[picked].group === "forms" ? "Label" : "Text"} canMoveText={/display: inline-flex;/.test(css)} stage={stage} className={className} slot={part ? { ...slot, styles: slot.parts?.[part] ?? {} } : slot}
                   onChange={(change) => {
                     if (!part || !change.styles) return update(change);
                     const { [part]: _, ...others } = slot.parts ?? {};
@@ -170,14 +184,14 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
             <p>Add this component with the shadcn CLI, or copy the source. </p>
             <Code key={slot.id} tabs={[
               { name: "Install", code: install },
-              { name: `${slot.id}.tsx`, code: tsx },
-              { name: `${slot.id}.jsx`, code: jsx },
-              { name: `${slot.id}.css`, code: applyParts(applyStyles(css, className, slot.styles), slot.id, slot.parts ?? {}) },
+              { name: `${slot.id}.tsx`, code: more.tsx },
+              { name: `${slot.id}.jsx`, code: more.jsx },
+              { name: `${slot.id}.css`, code: css ? changed(css) : () => loadSource(id).then((s) => changed(s.css)) },
             ]} />
           </section>
           <section className="after" id="use-it">
             <h2>How to use</h2>
-            <Code tabs={[{ name: single && !several ? item.name : `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/bluekit/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
+            <Code tabs={[{ name: single && !several ? item.name : `${item.name} ${nameOf[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/bluekit/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
           </section>
         </>
       )}

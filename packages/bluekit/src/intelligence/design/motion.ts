@@ -1,6 +1,6 @@
-import { motion, motionCategories } from "../../motion.ts";
+import { motionCategories, motionFacts as motion } from "../../motion-index.ts";
 import { motionCode, motionImport } from "../../motion-code.ts";
-import type { MotionItem } from "../../types.ts";
+import type { MotionFact as MotionItem } from "../../types.ts";
 import { score, toSet, words } from "./match.ts";
 
 /** How much movement a kind of product can carry. */

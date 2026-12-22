@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
-import { density, drawFitted, loadImage, paintWords, useActive, useFrame, useInk, useLatest, useSize, useStill, type MotionProps } from "../../motion-kit";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { afford, density, drawFitted, loadImage, paintWords, useActive, useFrame, useInk, useLatest, useSize, useStill, type MotionProps } from "../../motion-kit";
 import "./particle-logo.css";
 
 type Props = MotionProps & {
@@ -38,6 +38,9 @@ export function ParticleLogo({ src, alt = "", text, color, particleCount = 1800,
   const done = useLatest(onAnimationComplete);
   const all = useRef<{ dots: Dot[]; fills: string[]; width: number; height: number; dpr: number; age: number; told: boolean }>({ dots: [], fills: [], width: 0, height: 0, dpr: 1, age: 0, told: false });
   const pointer = useRef<{ x: number; y: number } | null>(null), turn = useRef(0);
+  /** Everything is in place and nobody is touching it, so there is nothing to draw. */
+  const rest = useRef(false);
+  useEffect(() => { rest.current = false; });
 
   const ink = useInk(words, !still && !src);
   useSize(host, async (width, height) => {
@@ -54,7 +57,7 @@ export function ParticleLogo({ src, alt = "", text, color, particleCount = 1800,
       for (let i = 3; i < data.length; i += 4) if (data[i] > 128) area++;
       if (!area) throw new Error("There's nothing to draw.");
       // A slightly uneven grid. Evenly spaced looks printed, and random leaves holes.
-      const most = Math.min(particleCount, Math.round(width * height * 0.02) + 400), gap = Math.max(1, Math.sqrt(area / most)), dots: Dot[] = [], fills: string[] = [], known = new Map<string, number>(), old = all.current.dots;
+      const most = Math.min(afford(particleCount), Math.round(width * height * 0.02) + 400), gap = Math.max(1, Math.sqrt(area / most)), dots: Dot[] = [], fills: string[] = [], known = new Map<string, number>(), old = all.current.dots;
       for (let y = gap / 2; y < height; y += gap) for (let x = gap / 2; x < width; x += gap) {
         const px = Math.min(width - 1, Math.max(0, Math.round(x + (Math.random() - 0.5) * gap * 0.7))), py = Math.min(height - 1, Math.max(0, Math.round(y + (Math.random() - 0.5) * gap * 0.7))), at = (py * width + px) * 4;
         if (data[at + 3] < 128) continue;
@@ -69,18 +72,19 @@ export function ParticleLogo({ src, alt = "", text, color, particleCount = 1800,
       const dpr = density(2);
       Object.assign(canvas.current, { width: Math.round(width * dpr), height: Math.round(height * dpr) });
       all.current = { ...all.current, dots, fills, width, height, dpr };
+      rest.current = false;
       setFailed(false);
     } catch { if (mine === turn.current) setFailed(true); }
   }, !still, [src, text, color, particleCount, from, ink].join("|"));
 
   useFrame((_, step) => {
     const it = all.current, c = canvas.current?.getContext("2d"), now = live.current;
-    if (!c || !it.dots.length) return;
+    if (!c || !it.dots.length || (rest.current && !pointer.current)) return;
     it.age += step * now.speed;
     c.setTransform(it.dpr, 0, 0, it.dpr, 0, 0);
     c.clearRect(0, 0, it.width, it.height);
     const time = step * now.speed, near = pointer.current, reach = now.radius * now.radius;
-    let fill = -1, away = 0;
+    let fill = -1, away = 0, moving = false;
     for (const dot of it.dots) {
       if (it.age > dot.wait) {
         let ax = (dot.toX - dot.x) * 46, ay = (dot.toY - dot.y) * 46;
@@ -94,11 +98,13 @@ export function ParticleLogo({ src, alt = "", text, color, particleCount = 1800,
         dot.x += dot.vx * time; dot.y += dot.vy * time;
       }
       if (Math.abs(dot.toX - dot.x) + Math.abs(dot.toY - dot.y) > 1.5) away++;
+      if (it.age <= dot.wait || Math.abs(dot.vx) + Math.abs(dot.vy) > 0.6 || Math.abs(dot.toX - dot.x) + Math.abs(dot.toY - dot.y) > 0.15) moving = true;
       if (dot.fill !== fill) { if (fill >= 0) c.fill(); fill = dot.fill; c.fillStyle = it.fills[fill]; c.beginPath(); }
       const r = (now.particleSize * dot.size) / 2 + 0.2;
       if (r < 1.1) c.rect(dot.x - r, dot.y - r, r * 2, r * 2); else { c.moveTo(dot.x + r, dot.y); c.arc(dot.x, dot.y, r, 0, Math.PI * 2); }
     }
     c.fill();
+    rest.current = !moving && !near;
     if (!it.told && it.age > 1 && away < it.dots.length * 0.02) { it.told = true; done.current?.(); }
   }, active && !failed);
 
