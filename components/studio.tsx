@@ -96,8 +96,8 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
       {kind && (
         <>
           <section className="after" id="add-it">
-            <h2>Add it</h2>
-            <p>Run this in your project, or copy the files. Your changes from the side panel are included.</p>
+            <h2>How to install</h2>
+            <p>Add this component with the shadcn CLI, or copy the source. </p>
             <Code key={slot.id} tabs={[
               { name: "Install", code: `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"` },
               { name: `${slot.id}.tsx`, code: tsx },
@@ -106,7 +106,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
             ]} />
           </section>
           <section className="after" id="use-it">
-            <h2>Use it</h2>
+            <h2>How to use</h2>
             <Code tabs={[{ name: `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/uiwise/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
           </section>
         </>
