@@ -29,7 +29,7 @@ The components are HTML and CSS, so they don't work in React Native screens.
 The BlueKit skills in `skills/bluekit` are design rules your agent reads before it builds a page. Add them to any project:
 
 ```bash
-npx skills add rupafn/uiwise
+npx skills add rupafn/bluekit
 ```
 
 With the website running, `npx shadcn@latest add "http://localhost:3000/r/bluekit-skills.json"` does the same for Claude Code. The full guide is at http://localhost:3000/docs/skills.

@@ -3,4 +3,4 @@
 export const RUN_MCP = "node /path/to/bluekit/packages/bluekit/bin/bluekit.mjs";
 export const PANEL_URL = "http://localhost:4747/bluekit.js";
 /** Where people download BlueKit. Change it if you rename the repository. */
-export const REPO = "https://github.com/rupafn/uiwise";
+export const REPO = "https://github.com/rupafn/bluekit";
