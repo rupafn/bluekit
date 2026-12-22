@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CopyAction } from "../registry/components/copy-action/copy-action";
+import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 
 export function Code({ tabs }: { tabs: { name: string; code: string }[] }) {
   const [at, setAt] = useState(0);

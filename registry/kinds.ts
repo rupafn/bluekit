@@ -2,6 +2,8 @@ export type KindId = "button" | "action-button" | "alert";
 export type Prop = [name: string, type: string, what: string];
 
 export type Kind = {
+  /** The folder in registry/components that holds these. */
+  folder: string;
   title: string;
   one: string;
   about: string;
@@ -21,6 +23,7 @@ export type Kind = {
 /** The words on each component page. Keep every line short. */
 export const kinds: Record<KindId, Kind> = {
   button: {
+    folder: "buttons",
     title: "Button", one: "button",
     about: "For moving around or doing something that finishes straight away.",
     when: ["Submitting a form or opening something.", "One filled button for the main thing on a screen.", "Outline, Soft or Bare for everything else."],
@@ -43,6 +46,7 @@ export const kinds: Record<KindId, Kind> = {
     related: [["action-button", "Shows progress, or asks before it acts."], ["alert", "Tells people what happened."]],
   },
   "action-button": {
+    folder: "action_buttons",
     title: "Action button", one: "action button",
     about: "For things that take time or can't be undone. The button itself says what's happening.",
     when: ["Status: saving or sending.", "Hold: deleting for good.", "Confirm: cancelling or removing.", "Copy: links and codes."],
@@ -67,6 +71,7 @@ export const kinds: Record<KindId, Kind> = {
     related: [["button", "For things that finish straight away."], ["alert", "For results that need more words."]],
   },
   alert: {
+    folder: "alerts",
     title: "Alert", one: "alert",
     about: "For telling people something they need to know. Say what happened, then what to do about it.",
     when: ["Note or Outline: news about part of a page.", "Banner: news about the whole site.", "Toast: a quick result, such as “Saved”."],

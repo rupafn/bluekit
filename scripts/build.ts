@@ -6,7 +6,7 @@ import prettier from "prettier";
 import { transform } from "sucrase";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import type { Library, LibraryComponent, PanelData } from "../packages/uiwise/src/types.ts";
+import type { KindId, Library, LibraryComponent, PanelData } from "../packages/uiwise/src/types.ts";
 
 type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
 
@@ -21,7 +21,7 @@ await build({
 });
 const { items, kinds, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
 
-const read = (id: string, type: "css" | "tsx") => readFileSync(`registry/components/${id}/${id}.${type}`, "utf8");
+const read = (kind: KindId, id: string, type: "css" | "tsx") => readFileSync(`registry/components/${kinds[kind].folder}/${id}/${id}.${type}`, "utf8");
 
 /** The same component without types, for projects that use JavaScript. */
 async function toJavaScript(tsx: string) {
@@ -29,7 +29,7 @@ async function toJavaScript(tsx: string) {
   return prettier.format(code, { parser: "babel", printWidth: 140 });
 }
 const components: LibraryComponent[] = await Promise.all(items.map(async ({ id, name, kind, note, sample, render, usage }) => ({
-  id, name, kind, note, className: `uw-${id}`, css: read(id, "css"), tsx: read(id, "tsx"), jsx: await toJavaScript(read(id, "tsx")), usage: usage(sample),
+  id, name, kind, note, className: `uw-${id}`, css: read(kind, id, "css"), tsx: read(kind, id, "tsx"), jsx: await toJavaScript(read(kind, id, "tsx")), usage: usage(sample),
   html: renderToStaticMarkup(render({ ...sample, label: "{{label}}", body: sample.body && "{{body}}" })),
 })));
 const library: Library = {

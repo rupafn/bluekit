@@ -28,7 +28,7 @@ The components are HTML and CSS, so they don't work in React Native screens.
 
 | Path | What it is |
 | --- | --- |
-| `registry/components/<id>/` | One component: a `.tsx` and a `.css` file |
+| `registry/components/<group>/<id>/` | One component: a `.tsx` and a `.css` file. The groups are `buttons`, `action_buttons` and `alerts` |
 | `registry/index.tsx` | The list of components, with sample words |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
@@ -40,7 +40,9 @@ The components are HTML and CSS, so they don't work in React Native screens.
 
 ## Add a component
 
-Make its folder in `registry/components/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
+Make its folder in the right group, such as `registry/components/buttons/my-button/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
+
+For a new group, add it to `registry/kinds.ts` with its `folder`, and to `KindId` in `packages/uiwise/src/types.ts`.
 
 Write the component in TypeScript. The JavaScript version is made for you.
 
