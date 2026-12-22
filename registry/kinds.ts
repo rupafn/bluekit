@@ -217,4 +217,6 @@ export const kinds = {
 
 export const isSwap = (id: KindId): id is SwapId => id in swapKinds;
 export const kindsIn = (group: GroupId) => (Object.keys(kinds) as KindId[]).filter((id) => kinds[id].group === group);
+/** Every component by name, from A to Z. */
+export const kindsByName = (Object.keys(kinds) as KindId[]).sort((a, b) => kinds[a].title.localeCompare(kinds[b].title, "en"));
 export const groupIds = Object.keys(groups) as GroupId[];

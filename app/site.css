@@ -129,7 +129,6 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .side a:hover { color: var(--ink); }
 .side a[aria-current] { background: var(--chip); color: var(--ink); font-weight: 580; }
 .side-group { display: grid; gap: 1px; margin-top: 20px; }
-.side-group h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 20px; padding: 0 11px 5px; }
 .side small { font-size: 14px; font-weight: 400; color: var(--soft); }
 .library[data-aside] { grid-template-columns: 200px minmax(0, 1fr) 190px; }
 .library[data-aside] .page { grid-column: 2; grid-row: 1; }
@@ -176,18 +175,18 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .page { padding: 44px 32px 96px 24px; min-width: 0; }
 .page h1 { font-size: 44px; letter-spacing: -0.04em; }
 .lead { font-size: 18px; color: var(--soft); max-width: 62ch; margin: 14px 0 32px; }
-.group { margin-top: 52px; }
-.group > h2, .after h2 { font-size: 24px; margin-bottom: 16px; }
+.lead + .grid { margin-top: 40px; }
+.after h2 { font-size: 24px; margin-bottom: 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 .pick { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .pick:hover { border-color: var(--edge-2); }
-.pick:has(> h3 a:focus-visible) { outline: 2px solid var(--pick); outline-offset: 2px; }
+.pick:has(> h2 a:focus-visible) { outline: 2px solid var(--pick); outline-offset: 2px; }
 .show { height: 256px; padding: 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; align-content: safe center; background: var(--wash); overflow: hidden; }
 .show > div { max-width: 100%; zoom: 0.78; }
-.pick > h3 { padding: 12px 16px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 22px; letter-spacing: 0; }
-.pick > h3 a { text-decoration: none; }
-.pick > h3 a:focus-visible { outline: 0; }
-.pick > h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.pick > h2 { padding: 12px 16px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 22px; letter-spacing: 0; }
+.pick > h2 a { text-decoration: none; }
+.pick > h2 a:focus-visible { outline: 0; }
+.pick > h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .pick > p { padding: 1px 16px 13px; color: var(--soft); font-size: 15px; line-height: 22px; }
 .more { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 32px 20px; }
 .more h3 { font-size: 16px; letter-spacing: 0; margin-bottom: 8px; }
@@ -371,7 +370,6 @@ fieldset .tick::first-letter { text-transform: uppercase; }
   .side { position: static; display: flex; overflow-x: auto; padding: 14px 20px; border-bottom: 1px solid var(--line); }
   .side-title { display: none; }
   .side-group { display: contents; }
-  .side-group h2 { display: none; }
   .side a { flex: none; gap: 8px; }
   .page { padding: 32px 20px 72px; }
 }

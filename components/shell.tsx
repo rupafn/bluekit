@@ -4,7 +4,7 @@ import { itemsOf } from "../registry";
 import { RepoButton } from "./repo-button";
 import { ThemeButton } from "./theme";
 import { ShowCurrent } from "./show-current";
-import { groupIds, groups, kinds, kindsIn, type KindId } from "../registry/kinds";
+import { kinds, kindsByName, type KindId } from "../registry/kinds";
 
 /** The logo. The picture itself is set in site.css, because its bars are white on dark pages and black on light ones. */
 export function Mark() {
@@ -43,12 +43,9 @@ export function Library({ here, aside, children }: { here?: KindId; aside?: Reac
   const links = (
     <>
       <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
-      {groupIds.map((group) => (
-        <div className="side-group" key={group}>
-          <h2>{groups[group].title}</h2>
-          {kindsIn(group).map((id) => <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} {itemsOf(id).length > 1 && <small title={`${itemsOf(id).length} styles`}>{itemsOf(id).length}</small>}</Link>)}
-        </div>
-      ))}
+      <div className="side-group">
+        {kindsByName.map((id) => <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} {itemsOf(id).length > 1 && <small title={`${itemsOf(id).length} styles`}>{itemsOf(id).length}</small>}</Link>)}
+      </div>
     </>
   );
   return <Frame label="Components" side={links} aside={aside}>{children}</Frame>;
