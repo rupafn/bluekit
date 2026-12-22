@@ -1,6 +1,6 @@
-:root { color-scheme: light; --logo: url("/logo-on-light-small.webp"); --paper: #FFFFFF; --ink: #18181B; --soft: #5B5B66; --line: #E4E4E8; --edge: #C9C9D1; --edge-2: #A1A1AA; --wash: #F6F6F8; --chip: #EFEFF2; --pick: #1769E0; --bad: #B4231A; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --logo: url("/logo-on-dark-small.webp"); --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; } }
-:root[data-theme="dark"] { color-scheme: dark; --logo: url("/logo-on-dark-small.webp"); --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; }
+:root { color-scheme: light; --paper: #FFFFFF; --ink: #18181B; --soft: #5B5B66; --line: #E4E4E8; --edge: #C9C9D1; --edge-2: #A1A1AA; --wash: #F6F6F8; --chip: #EFEFF2; --pick: #1769E0; --bad: #B4231A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; } }
+:root[data-theme="dark"] { color-scheme: dark; --paper: #121316; --ink: #ECECF0; --soft: #A7A8B4; --line: #292B31; --edge: #41434C; --edge-2: #6E707C; --wash: #191A1E; --chip: #24262B; --pick: #7FB0FF; --bad: #FF9C94; }
 /* The components are drawn for light pages, so their examples stay on a light surface. */
 :is(.stage, .show, .tile-show, .shelf-items, .demo) { color-scheme: light; --paper: #FFFFFF; --ink: #18181B; --soft: #5B5B66; --line: #E4E4E8; --edge: #C9C9D1; --edge-2: #A1A1AA; --wash: #F6F6F8; --chip: #EFEFF2; --pick: #1769E0; --bad: #B4231A; color: var(--ink); }
 * { box-sizing: border-box; }
@@ -19,9 +19,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .nav nav { display: flex; gap: 24px; color: var(--soft); }
 .nav nav a:hover { color: var(--ink); }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
-.mark { flex: none; width: 28px; height: 26px; background: var(--logo) center / contain no-repeat; }
+.mark { flex: none; width: 28px; height: 28px; background: url("/logo-small.webp") center / contain no-repeat; }
 .foot .brand { font-size: inherit; letter-spacing: 0; }
-.foot .mark { width: 24px; height: 22px; }
+.foot .mark { width: 24px; height: 24px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 32px; border-top: 1px solid var(--line); color: var(--soft); }
 .foot span:first-child { color: var(--ink); font-weight: 600; }
 

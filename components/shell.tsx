@@ -6,7 +6,7 @@ import { ThemeButton } from "./theme";
 import { ShowCurrent } from "./show-current";
 import { kinds, kindsByName, type KindId } from "../registry/kinds";
 
-/** The logo. The picture itself is set in site.css, because its bars are white on dark pages and black on light ones. */
+/** The logo. The picture itself is set in site.css. */
 export function Mark() {
   return <span className="mark" aria-hidden="true" />;
 }

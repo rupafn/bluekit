@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/logo-on-dark.png">
-  <img src="public/logo-on-light.png" alt="" width="72">
-</picture>
+<img src="public/logo.png" alt="" width="72">
 
 # BlueKit
 

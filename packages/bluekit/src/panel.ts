@@ -1,7 +1,7 @@
 /* The panel. Runs inside the person's app, in its own shadow root, so its
    styles and the app's styles can't touch. scripts/build.ts compiles it into
    one script and fills in DATA. */
-import { LOGO_ON_DARK, LOGO_ON_LIGHT } from "./logo.ts";
+import { LOGO } from "./logo.ts";
 import { checkLine, JUSTIFY, PROPERTIES } from "./styles.ts";
 import type { BridgeStatus, Change, KindId, PanelData, SentChange, Styles, Target, Tone } from "./types.ts";
 
@@ -265,7 +265,7 @@ function run() {
   const panel = h("aside", { class: "panel", "aria-label": "BlueKit" });
   const boxName = h("span");
   const box = h("div", { class: "box", hidden: true }, boxName);
-  const launcher = h("button", { class: "launcher", type: "button", onclick: () => toggle(true) }, h("img", { src: LOGO_ON_DARK, alt: "", width: "22" }), "BlueKit");
+  const launcher = h("button", { class: "launcher", type: "button", onclick: () => toggle(true) }, h("img", { src: LOGO, alt: "", width: "22" }), "BlueKit");
   root.append(h("style", {}, `
   :host { all: initial; }
   * { box-sizing: border-box; }
@@ -368,7 +368,7 @@ function run() {
     const at = panel.querySelector(".scroll")?.scrollTop ?? 0;
     const count = drafts.length;
     panel.replaceChildren(
-      h("div", { class: "top" }, h("strong", {}, h("img", { src: LOGO_ON_LIGHT, alt: "", width: "24" }), "BlueKit"),
+      h("div", { class: "top" }, h("strong", {}, h("img", { src: LOGO, alt: "", width: "24" }), "BlueKit"),
         h("button", { class: "pick", type: "button", "aria-pressed": String(selecting), onclick: () => { selecting = !selecting; render(); } }, selecting ? "Picking…" : "Pick element"),
         h("button", { class: "quiet", type: "button", onclick: () => toggle(false) }, "Close")),
       h("div", { class: "scroll" }, picked ? editor() : emptyView(), sentView()),

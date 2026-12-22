@@ -11,7 +11,7 @@ const config: NextConfig = {
     { source: "/:path((?!_next/|r/|code/|stars|motion/stills|examples/).*)", headers: cache(`public, max-age=0, s-maxage=${HOUR}, stale-while-revalidate=600`) },
     // Pictures. Their names don't change when they do, so a day and not a year.
     { source: "/:folder(motion|examples)/:file*.webp", headers: cache(`public, max-age=${DAY}, s-maxage=${DAY}, stale-while-revalidate=${7 * DAY}`) },
-    { source: "/:file(logo-on-[a-z-]+\\.(?:webp|png))", headers: cache(`public, max-age=${DAY}, s-maxage=${DAY}, stale-while-revalidate=${7 * DAY}`) },
+    { source: "/:file(logo[a-z-]*\\.(?:webp|png))", headers: cache(`public, max-age=${DAY}, s-maxage=${DAY}, stale-while-revalidate=${7 * DAY}`) },
     // The code shown on the site.
     { source: "/code/:name", headers: cache(`public, max-age=${HOUR}, s-maxage=${HOUR}, stale-while-revalidate=600`) },
   ],
