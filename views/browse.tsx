@@ -3,24 +3,28 @@
 import Link from "next/link";
 import { Library, Shell } from "../components/shell";
 import { items, itemsOf } from "../registry";
-import { kinds, type KindId } from "../registry/kinds";
+import { groupIds, groups, kinds, kindsIn } from "../registry/kinds";
 
 export function Browse() {
   return (
     <Shell>
       <Library>
         <h1>Components</h1>
-        <p className="lead">{items.length} styles across {["", "one", "two", "three", "four", "five", "six"][Object.keys(kinds).length] ?? Object.keys(kinds).length} components. They use your app's own font, and every one can be changed before you add it.</p>
-        {(Object.keys(kinds) as KindId[]).map((id) => (
-          <section className="group" key={id}>
-            <h2><Link href={`/components/${id}`}>{kinds[id].title}</Link></h2>
-            <div className="grid" data-kind={id}>
-              {itemsOf(id).map((item) => (
-                <figure key={item.id}>
-                  <div className="show">{item.render(item.sample)}</div>
-                  <figcaption><strong>{item.name}</strong> {item.note}</figcaption>
-                </figure>
-              ))}
+        <p className="lead">{Object.keys(kinds).length} components in {items.length} styles. They use your app's own font, and every one can be changed before you add it.</p>
+        {groupIds.map((group) => (
+          <section className="group" key={group}>
+            <h2>{groups[group].title}</h2>
+            <div className="grid">
+              {kindsIn(group).map((id) => {
+                const [item, ...others] = itemsOf(id);
+                return (
+                  <article className="pick" key={id}>
+                    <div className="show" inert><div style={{ width: item.width }}>{(item.still ?? item.render)(item.sample)}</div></div>
+                    <h3><Link href={`/components/${id}`}>{kinds[id].title}</Link></h3>
+                    <p>{others.length ? `${others.length + 1} styles.` : item.note}</p>
+                  </article>
+                );
+              })}
             </div>
           </section>
         ))}

@@ -1,0 +1,25 @@
+.bk-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: auto;
+  margin: 16px 0;
+  background: none;
+  color: #5B5B66;
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-divider::before,
+.bk-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #D9D9DF;
+}
+
+hr.bk-divider {
+  gap: 0;
+}

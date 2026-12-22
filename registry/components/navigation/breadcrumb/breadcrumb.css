@@ -1,0 +1,49 @@
+.bk-breadcrumb {
+  color: #18181B;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.bk-breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-breadcrumb li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.bk-breadcrumb li + li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: 0 11px 0 8px;
+  border: solid #85858F;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.bk-breadcrumb a {
+  color: #5B5B66;
+  text-decoration: none;
+}
+
+.bk-breadcrumb a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bk-breadcrumb [aria-current] {
+  font-weight: 550;
+}
+
+.bk-breadcrumb a:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}

@@ -1,0 +1,29 @@
+.bk-empty-state {
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 40px 24px;
+  color: #18181B;
+  border: 1px dashed #B9B9C2;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.bk-empty-state > :is(h2, h3, h4) {
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.bk-empty-state > p {
+  max-width: 42ch;
+  margin: 4px 0 0;
+  color: #4B4B55;
+  line-height: 24px;
+}
+
+.bk-empty-state > div {
+  margin-top: 18px;
+}

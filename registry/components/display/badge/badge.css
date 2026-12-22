@@ -1,0 +1,27 @@
+.bk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background-color: #EBEBEF;
+  color: #2E2E35;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.bk-badge[data-tone="success"] {
+  background-color: #DDF3E4;
+  color: #14532D;
+}
+
+.bk-badge[data-tone="warning"] {
+  background-color: #FBEBB8;
+  color: #5F4300;
+}
+
+.bk-badge[data-tone="error"] {
+  background-color: #FBE0DE;
+  color: #8A1C15;
+}

@@ -1,0 +1,79 @@
+.bk-command-menu {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  margin: 14vh auto auto;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px #00000040;
+  overflow: hidden;
+  text-align: left;
+}
+
+.bk-command-menu::backdrop {
+  background-color: #18181B73;
+}
+
+.bk-command-menu input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px 18px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #DEDEE4;
+  outline: 0;
+  font: inherit;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.bk-command-menu input::placeholder {
+  color: #6B6B76;
+  opacity: 1;
+}
+
+.bk-command-menu-list {
+  max-height: min(340px, 50vh);
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.bk-command-menu-list p {
+  margin: 0;
+  padding: 10px 12px 4px;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-command-menu-list [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.bk-command-menu-list [aria-selected="true"] {
+  background-color: #EFEFF2;
+}
+
+.bk-command-menu kbd {
+  color: #5B5B66;
+  font: inherit;
+  font-size: 14px;
+}
+
+.bk-command-menu-empty {
+  margin: 0;
+  padding: 14px 18px 24px;
+  color: #5B5B66;
+}

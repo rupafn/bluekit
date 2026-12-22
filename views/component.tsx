@@ -15,7 +15,7 @@ export function Component({ kind }: { kind: KindId }) {
   const k = kinds[kind];
   return (
     <Shell>
-      <Library here={kind} aside={<OnThisPage key={kind} />}>
+      <Library here={kind} aside={<OnThisPage key={kind} without={[!k.keyboard.length && "keys", !k.motion.length && "movement"].filter(Boolean).join(" ")} />}>
         <h1>{k.title}</h1>
         <p className="lead">{k.about}</p>
         <Studio key={kind} kind={kind}>
@@ -25,11 +25,11 @@ export function Component({ kind }: { kind: KindId }) {
         <Section id="options" title="Options">
           <dl className="props">{k.props.map(([name, type, what]) => <div key={name}><dt><code>{name}</code></dt><dd><code>{type}</code><p>{what}</p></dd></div>)}</dl>
         </Section>
-        <Section id="keys" title="Keys">
+        {k.keyboard.length > 0 && <Section id="keys" title="Keys">
           <dl className="props">{k.keyboard.map(([keys, what]) => <div key={keys}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl>
-        </Section>
+        </Section>}
         <Section id="for-everyone" title="For everyone"><List lines={k.access} /></Section>
-        <Section id="movement" title="Movement"><List lines={k.motion} /></Section>
+        {k.motion.length > 0 && <Section id="movement" title="Movement"><List lines={k.motion} /></Section>}
         <Section id="small-screens" title="Small screens"><List lines={k.responsive} /></Section>
         <Section id="speed" title="Speed"><List lines={k.performance} /></Section>
         <Section id="for-your-agent" title="For your agent">

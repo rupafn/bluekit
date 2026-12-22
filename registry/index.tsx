@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { demos } from "./demos";
+import { general, type GeneralId } from "./general";
 import type { KindId } from "./kinds";
 import { SolidButton } from "./components/buttons/solid-button/solid-button";
 import { OutlineButton } from "./components/buttons/outline-button/outline-button";
@@ -28,6 +30,12 @@ export type Item = {
   id: string; name: string; kind: KindId; note: string; sample: Words;
   render: (words: Words) => ReactNode;
   usage: (words: Words) => string;
+  /** How wide to show it on the website. */
+  width?: number;
+  still?: (words: Words) => ReactNode;
+  modal?: boolean;
+  /** Shown above the settings, when they need explaining. */
+  tip?: string;
 };
 
 const pause = () => new Promise((resolve) => setTimeout(resolve, 1300));
@@ -49,10 +57,20 @@ const alert = (id: string, name: string, note: string, tag: string, Alert: Alert
 });
 
 type InputLike = typeof BasicInput;
-const input = (id: string, name: string, note: string, tag: string, Input: InputLike, sample: Words, extra: { type?: string; before?: string } = {}): Item => ({
+const input = (id: string, name: string, note: string, tag: string, Input: InputLike, sample: Words, extra: { type?: string; before?: string } = {}, canHide = true): Item => ({
   id, name, note, kind: "input", sample,
-  render: (w) => <Input {...extra} id={w.id} label={w.label} hideLabel={w.bare} placeholder={w.body} disabled={w.state === "off"} error={w.state === "error" && "Check this and try again."} />,
+  render: (w) => <Input {...extra} id={w.id} label={w.label} {...(canHide && { hideLabel: w.bare })} placeholder={w.body} disabled={w.state === "off"} error={w.state === "error" && "Check this and try again."} />,
   usage: (w) => `<${tag} label=${attr(w.label)}${Object.entries(extra).map(([k, v]) => ` ${k}="${v}"`).join("")} name="…"${w.body ? ` placeholder=${attr(w.body)}` : ""} />`,
+});
+
+const generalItems = (Object.keys(general) as GeneralId[]).map((id): Item => {
+  const { label = "", note, code, render, still, width, modal, tip } = demos[id];
+  return {
+    id, name: general[id].title, kind: id, note, width, modal, tip, sample: { label },
+    render: (w) => render(w.label),
+    still: still && ((w) => still(w.label)),
+    usage: (w) => code.replace(/=LABEL/g, () => `=${attr(w.label)}`).replace(/LABEL/g, () => child(w.label)),
+  };
 });
 
 export const items: Item[] = [
@@ -88,10 +106,11 @@ export const items: Item[] = [
   alert("banner-alert", "Banner", "A full-width strip for the top of a page.", "BannerAlert", BannerAlert),
   alert("toast-alert", "Toast", "Floats over the page and can close itself.", "ToastAlert", ToastAlert as AlertLike, " duration={6000}"),
   input("basic-input", "Basic", "A label with a plain field under it. Works anywhere.", "BasicInput", BasicInput, { label: "Email address", body: "you@example.com" }, { type: "email" }),
-  input("floating-input", "Floating", "The label sits inside, and moves up when you type.", "FloatingInput", FloatingInput as InputLike, { label: "Full name", body: "" }),
+  input("floating-input", "Floating", "The label sits inside, and moves up when you type.", "FloatingInput", FloatingInput as InputLike, { label: "Full name", body: "" }, {}, false),
   input("reveal-input", "Reveal", "An icon slides in when you click it.", "RevealInput", RevealInput, { label: "Search", body: "Find a class" }, { type: "search" }),
   input("line-input", "Line", "A pill that opens into a line when you point at it.", "LineInput", LineInput, { label: "City", body: "Where do you live?" }),
   input("prefix-input", "Prefix", "Fixed text before or after what people type.", "PrefixInput", PrefixInput as InputLike, { label: "Website", body: "yoursite.com" }, { before: "https://" }),
+  ...generalItems,
 ];
 
 export const itemsOf = (kind: KindId) => items.filter((item) => item.kind === kind);

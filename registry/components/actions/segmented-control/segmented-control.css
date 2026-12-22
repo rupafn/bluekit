@@ -1,0 +1,45 @@
+.bk-segmented-control {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  background-color: #EFEFF2;
+  color: #18181B;
+  border-radius: 10px;
+}
+
+.bk-segmented-control > label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+
+.bk-segmented-control input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bk-segmented-control span {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bk-segmented-control input:checked + span {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.bk-segmented-control input:focus-visible + span {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}

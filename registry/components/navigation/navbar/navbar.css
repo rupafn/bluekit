@@ -1,0 +1,115 @@
+.bk-navbar {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 20px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border-bottom: 1px solid #DEDEE4;
+  font-size: 15px;
+  text-align: left;
+}
+
+.bk-navbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 60px;
+}
+
+.bk-navbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bk-navbar-brand {
+  margin-right: auto;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.bk-navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.bk-navbar ul {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-navbar li {
+  margin: 0;
+}
+
+.bk-navbar li > a {
+  display: block;
+  padding: 6px 0;
+  color: #4B4B55;
+  font-weight: 500;
+}
+
+.bk-navbar li > a:hover {
+  color: #18181B;
+}
+
+.bk-navbar li > a[aria-current] {
+  color: #18181B;
+  box-shadow: 0 2px 0 currentColor;
+}
+
+.bk-navbar-toggle {
+  display: none;
+  padding: 9px 13px;
+  background: none;
+  color: inherit;
+  border: 1px solid #C4C4CC;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.bk-navbar :is(a, .bk-navbar-toggle):focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+@container (max-width: 640px) {
+  .bk-navbar-toggle {
+    display: block;
+  }
+
+  .bk-navbar-row > nav {
+    display: none;
+    width: 100%;
+    padding-bottom: 18px;
+  }
+
+  .bk-navbar[data-open] .bk-navbar-row > nav {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+  }
+
+  .bk-navbar-row > nav > ul {
+    display: grid;
+    gap: 0;
+    width: 100%;
+  }
+
+  .bk-navbar-row li > a {
+    padding: 11px 0;
+    font-size: 16px;
+  }
+
+  .bk-navbar-row li > a[aria-current] {
+    box-shadow: none;
+    font-weight: 650;
+  }
+}

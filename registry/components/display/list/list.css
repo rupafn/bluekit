@@ -1,0 +1,66 @@
+.bk-list {
+  margin: 0;
+  padding: 0;
+  color: #18181B;
+  font-size: 16px;
+  list-style: none;
+  text-align: left;
+}
+
+.bk-list > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid #E4E4E9;
+}
+
+.bk-list > li:last-child {
+  border-bottom: 0;
+}
+
+.bk-list > li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.bk-list :is(strong, a) {
+  color: inherit;
+  font-weight: 550;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.bk-list p {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.bk-list-after {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-list > li[data-link] > div > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bk-list > li[data-link]:hover > div > a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bk-list > li[data-link]:has(> div > a:focus-visible) {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-list > li[data-link] > div > a:focus-visible {
+  outline: 0;
+}

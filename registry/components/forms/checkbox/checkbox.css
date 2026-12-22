@@ -1,0 +1,72 @@
+.bk-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.bk-checkbox-row small {
+  display: block;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-checkbox {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1.5px solid #71717A;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.bk-checkbox::before {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid #FFFFFF;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 140ms;
+}
+
+.bk-checkbox:checked {
+  background-color: currentColor;
+  border-color: currentColor;
+}
+
+.bk-checkbox:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+.bk-checkbox:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-checkbox-row:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="bk-checkbox"],
+  [class^="bk-checkbox"] *,
+  [class^="bk-checkbox"]::before,
+  [class^="bk-checkbox"]::after,
+  [class^="bk-checkbox"]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,46 @@
+.bk-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #C4C4CC;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.bk-toggle-button:hover {
+  border-color: #71717A;
+}
+
+.bk-toggle-button[aria-pressed="true"] {
+  background-color: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+}
+
+.bk-toggle-button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-toggle-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="bk-toggle-button"],
+  [class^="bk-toggle-button"] *,
+  [class^="bk-toggle-button"]::before,
+  [class^="bk-toggle-button"]::after,
+  [class^="bk-toggle-button"]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}

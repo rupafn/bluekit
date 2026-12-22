@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { itemsOf } from "../registry";
-import { kinds, type KindId } from "../registry/kinds";
+import { ShowCurrent } from "./show-current";
+import { groupIds, groups, kinds, kindsIn, type KindId } from "../registry/kinds";
 
 export function Mark() {
   return (
@@ -31,7 +32,7 @@ export function Shell({ children }: { children: ReactNode }) {
 export function Frame({ label, side, aside, children }: { label: string; side: ReactNode; aside?: ReactNode; children: ReactNode }) {
   return (
     <div className="library" data-aside={aside ? "" : undefined}>
-      <nav className="side" aria-label={label}>{side}</nav>
+      <nav className="side" aria-label={label}>{side}<ShowCurrent /></nav>
       {aside}
       <div className="page">{children}</div>
     </div>
@@ -41,8 +42,11 @@ export function Library({ here, aside, children }: { here?: KindId; aside?: Reac
   const links = (
     <>
       <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
-      {(Object.keys(kinds) as KindId[]).map((id) => (
-        <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} <small>{itemsOf(id).length}</small></Link>
+      {groupIds.map((group) => (
+        <div className="side-group" key={group}>
+          <h2>{groups[group].title}</h2>
+          {kindsIn(group).map((id) => <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} {itemsOf(id).length > 1 && <small title={`${itemsOf(id).length} styles`}>{itemsOf(id).length}</small>}</Link>)}
+        </div>
       ))}
     </>
   );

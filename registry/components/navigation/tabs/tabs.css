@@ -1,0 +1,61 @@
+.bk-tabs {
+  min-width: 0;
+  color: #18181B;
+  font-size: 16px;
+  text-align: left;
+}
+
+.bk-tabs-list {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid #D9D9DF;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bk-tabs-list > button {
+  flex: none;
+  padding: 9px 0;
+  background: none;
+  color: #5B5B66;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 550;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.bk-tabs-list > button:hover {
+  color: inherit;
+}
+
+.bk-tabs-list > button[aria-selected="true"] {
+  color: inherit;
+  border-bottom-color: currentColor;
+}
+
+.bk-tabs-list > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bk-tabs :is(button, .bk-tabs-panel):focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.bk-tabs-panel {
+  padding: 16px 0;
+  line-height: 24px;
+}
+
+.bk-tabs-panel[hidden] {
+  display: none;
+}
+
+.bk-tabs-panel > p {
+  margin: 0;
+}

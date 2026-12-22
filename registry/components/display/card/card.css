@@ -1,0 +1,81 @@
+.bk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #DEDEE4;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.bk-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.bk-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+}
+
+.bk-card-body > :is(h2, h3, h4) {
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.bk-card-text {
+  color: #4B4B55;
+  line-height: 24px;
+}
+
+.bk-card-text > p {
+  margin: 0;
+}
+
+.bk-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.bk-card a[data-label] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bk-card a[data-label]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bk-card[data-link]:hover {
+  border-color: #8E8E99;
+}
+
+.bk-card[data-link]:hover a[data-label] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bk-card[data-link]:has(a:focus-visible) {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-card a[data-label]:focus-visible {
+  outline: 0;
+}

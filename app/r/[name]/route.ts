@@ -3,7 +3,7 @@ import { applyStyles, checkLine } from "@/packages/bluekit/src/styles.ts";
 import { kinds, type KindId } from "@/registry/kinds";
 
 const describe = (c: (typeof library.components)[number]) => ({
-  name: c.id, type: "registry:component", title: `${c.name} ${library.kinds[c.kind as keyof typeof library.kinds].title.toLowerCase()}`, description: c.note,
+  name: c.id, type: "registry:component", title: c.name === kinds[c.kind as KindId].title ? c.name : `${c.name} ${kinds[c.kind as KindId].title.toLowerCase()}`, description: c.note,
 });
 /** shadcn only turns TypeScript into JavaScript for files marked registry:component. */
 const files = ({ id, kind }: { id: string; kind: string }) => ["css", "tsx"].map((ext) => ({

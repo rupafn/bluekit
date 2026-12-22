@@ -38,7 +38,9 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 
 | Path | What it is |
 | --- | --- |
-| `registry/components/<group>/<id>/` | One component: a `.tsx` and a `.css` file. The groups are `buttons`, `action_buttons`, `alerts` and `inputs` |
+| `registry/components/<group>/<id>/` | One component: a `.tsx` and a `.css` file. The groups are `buttons`, `action_buttons`, `alerts`, `inputs`, `actions`, `forms`, `display`, `navigation` and `overlays` |
+| `registry/general.ts` | The page text for the 50 general components, such as select, tabs and dialog |
+| `registry/demos.tsx` | A live example and the code to copy for each general component |
 | `registry/index.tsx` | The list of components, with sample words |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
@@ -51,7 +53,9 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 
 ## Add a component
 
-Make its folder in the right group, such as `registry/components/buttons/my-button/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
+To add a new style of button, action button, alert or input, make its folder in the right group, such as `registry/components/buttons/my-button/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
+
+To add a new general component, make its folder in `actions`, `forms`, `display`, `navigation` or `overlays`. Then add its text to `registry/general.ts` and an example to `registry/demos.tsx`. It gets its own page. The in-app panel can swap only buttons, action buttons, alerts and inputs. For the rest, ask your agent or use the install command.
 
 For a new group, add it to `registry/kinds.ts` with its `folder`, and to `KindId` in `packages/bluekit/src/types.ts`.
 

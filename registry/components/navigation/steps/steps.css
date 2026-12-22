@@ -1,0 +1,109 @@
+.bk-steps {
+  container-type: inline-size;
+  width: 100%;
+  color: #18181B;
+  font-size: 15px;
+  line-height: 22px;
+  text-align: left;
+}
+
+.bk-steps > ol {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-steps li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.bk-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 40px;
+  right: 0;
+  height: 1px;
+  background-color: #C4C4CC;
+}
+
+.bk-steps li[data-state="done"]::after {
+  background-color: currentColor;
+}
+
+.bk-steps-mark {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  color: #5B5B66;
+  border: 1.5px solid #A1A1AA;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bk-steps-mark > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.bk-steps li:is([data-state="done"], [data-state="now"]) > .bk-steps-mark {
+  color: inherit;
+  border-color: currentColor;
+}
+
+.bk-steps li[data-state="now"] > .bk-steps-mark {
+  box-shadow: 0 0 0 3px #18181B24;
+}
+
+.bk-steps strong {
+  font-weight: 550;
+}
+
+.bk-steps li[data-state="next"] strong {
+  color: #5B5B66;
+}
+
+.bk-steps p {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@container (max-width: 480px) {
+  .bk-steps-mark {
+    margin: 0;
+  }
+
+  .bk-steps ol > li {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+
+  .bk-steps > ol {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .bk-steps ol > li:not(:last-child)::after {
+    top: 34px;
+    bottom: 6px;
+    left: 14px;
+    width: 1px;
+    height: auto;
+  }
+
+  .bk-steps li > div {
+    padding-top: 3px;
+  }
+}

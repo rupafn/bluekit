@@ -1,0 +1,78 @@
+.bk-pagination {
+  container-type: inline-size;
+  width: 100%;
+  color: #18181B;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.bk-pagination > ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-pagination li {
+  margin: 0;
+}
+
+.bk-pagination :is(a, button, span) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bk-pagination :is(a, button):hover {
+  background-color: #EFEFF2;
+}
+
+.bk-pagination span {
+  cursor: default;
+}
+
+.bk-pagination span[aria-disabled] {
+  color: #A1A1AA;
+}
+
+.bk-pagination [aria-current="page"] {
+  background-color: #18181B;
+  color: #FFFFFF;
+}
+
+.bk-pagination :is(a, button):focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-pagination-short {
+  display: none;
+}
+
+@container (max-width: 400px) {
+  .bk-pagination > ul {
+    justify-content: space-between;
+  }
+
+  .bk-pagination li[data-number] {
+    display: none;
+  }
+
+  .bk-pagination-short {
+    display: block;
+  }
+}

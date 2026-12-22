@@ -1,0 +1,77 @@
+.bk-accordion {
+  color: #18181B;
+  font-size: 16px;
+  text-align: left;
+}
+
+.bk-accordion > details {
+  border-bottom: 1px solid #DEDEE4;
+}
+
+.bk-accordion > details:first-child {
+  border-top: 1px solid #DEDEE4;
+}
+
+.bk-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 2px;
+  font-weight: 550;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.bk-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.bk-accordion summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: -4px 6px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  transition: transform 160ms;
+}
+
+.bk-accordion details[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.bk-accordion summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bk-accordion summary:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-accordion details > div {
+  padding: 0 40px 18px 2px;
+  color: #4B4B55;
+  line-height: 24px;
+}
+
+.bk-accordion details > div > p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="bk-accordion"],
+  [class^="bk-accordion"] *,
+  [class^="bk-accordion"]::before,
+  [class^="bk-accordion"]::after,
+  [class^="bk-accordion"]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}

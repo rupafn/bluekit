@@ -1,0 +1,71 @@
+.bk-table-box {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.bk-table-box:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-table {
+  width: 100%;
+  background-color: transparent;
+  color: #18181B;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 22px;
+  text-align: left;
+}
+
+.bk-table > caption {
+  padding: 0 0 10px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.bk-table > caption[data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bk-table :is(th, td) {
+  padding: 11px 16px 11px 0;
+  border: 0;
+  border-bottom: 1px solid #E4E4E9;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bk-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.bk-table > thead th {
+  padding-block: 8px;
+  color: #5B5B66;
+  border-bottom-color: #B9B9C2;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bk-table > tbody th {
+  font-weight: 550;
+}
+
+.bk-table [data-number] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.bk-table > tbody > tr:hover {
+  background-color: #F7F7F9;
+}

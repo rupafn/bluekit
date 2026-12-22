@@ -1,0 +1,99 @@
+.bk-dialog {
+  box-sizing: border-box;
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px #00000040;
+  font-size: 16px;
+  text-align: left;
+}
+
+.bk-dialog::backdrop {
+  background-color: #18181B73;
+}
+
+.bk-dialog[open] {
+  animation: bk-dialog-in 160ms ease-out;
+}
+
+.bk-dialog-box {
+  position: relative;
+  padding: 24px;
+}
+
+.bk-dialog-box > h2 {
+  margin: 0;
+  padding-right: 36px;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.bk-dialog-close {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 2px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bk-dialog-close:hover {
+  background-color: #EFEFF2;
+}
+
+.bk-dialog-close:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-dialog-body {
+  margin-top: 12px;
+  color: #4B4B55;
+  line-height: 24px;
+}
+
+.bk-dialog-body > p {
+  margin: 0;
+}
+
+.bk-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+@keyframes bk-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="bk-dialog"],
+  [class^="bk-dialog"] *,
+  [class^="bk-dialog"]::before,
+  [class^="bk-dialog"]::after,
+  [class^="bk-dialog"]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}

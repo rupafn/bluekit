@@ -55,14 +55,14 @@ if (process.argv[2] === "bridge") {
 
   mcp.registerTool("search_components", {
     title: "Search components",
-    description: "Find BlueKit components by kind or by words.",
-    inputSchema: { query: z.string().default(""), kind: z.enum(["button", "action-button", "alert", "input"]).optional() },
+    description: "Find BlueKit components by words, such as date or menu, or by kind. Leave both out to list everything.",
+    inputSchema: { query: z.string().default(""), kind: z.enum(Object.keys(kinds) as [string, ...string[]]).optional() },
     annotations: { readOnlyHint: true },
   }, async ({ query, kind }) => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     return text(components
-      .filter((c) => (!kind || c.kind === kind) && words.every((w) => `${c.name} ${c.kind} ${c.note}`.toLowerCase().includes(w)))
-      .map(({ id, name, kind: k, note }) => ({ id, name, kind: k, note })));
+      .filter((c) => (!kind || c.kind === kind) && words.every((w) => `${c.name} ${c.kind} ${c.note} ${kinds[c.kind].group} ${kinds[c.kind].about}`.toLowerCase().includes(w)))
+      .map(({ id, name, kind: k, note }) => ({ id, name, kind: k, note, about: kinds[k].about })));
   });
 
   mcp.registerTool("get_component", {

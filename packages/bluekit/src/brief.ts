@@ -44,7 +44,7 @@ export function cleanChange(raw: unknown): Change {
     if (problem) throw new Error(problem);
     styles[property] = String(value);
   }
-  if (input.component && !find(input.component)) throw new Error(`There is no component called "${clip(input.component, 60)}".`);
+  if (input.component && !find(input.component)?.html) throw new Error(`There is no component called "${clip(input.component, 60)}".`);
   const change: Change = {
     target: {
       page: clip(target.page, 300), tag: clip(target.tag, 40), text: clip(target.text, 200), classes: clip(target.classes, 400),

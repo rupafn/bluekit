@@ -1,0 +1,46 @@
+.bk-button-group {
+  display: inline-flex;
+  max-width: 100%;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #C4C4CC;
+  border-radius: 8px;
+}
+
+.bk-button-group > button {
+  margin: 0;
+  padding: 8px 14px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.bk-button-group > button + button {
+  box-shadow: -1px 0 0 #C4C4CC;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.bk-button-group > button:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.bk-button-group > button:hover {
+  background-color: #F4F4F6;
+}
+
+.bk-button-group > button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-button-group > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

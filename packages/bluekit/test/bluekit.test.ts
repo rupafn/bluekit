@@ -22,6 +22,7 @@ test("bad edits and empty changes are refused", () => {
   assert.throws(() => cleanChange({ styles: { color: "red; } body {" } }));
   assert.throws(() => cleanChange({ styles: { "font-size": "20" } }));
   assert.throws(() => cleanChange({ component: "nope" }));
+  assert.throws(() => cleanChange({ component: "table" }), "the panel can only swap in kinds that have markup");
   assert.throws(() => cleanChange({ styles: {} }));
   assert.match(brief(cleanChange({ target: { tag: "button" }, component: "key-button" })), /KeyButton/);
 });
@@ -54,7 +55,7 @@ test("every component has a JavaScript version without types", () => {
   for (const c of components) {
     const [, file] = filesFor(c.id, {}, "js");
     assert.match(file.path, /\.jsx$/);
-    assert.doesNotMatch(file.content, /\binterface\b|^(export )?type |import type|: (string|ReactNode|Props)\b|useState</m, c.id);
+    assert.doesNotMatch(file.content, /\binterface\b|^(export )?type |import type|: (string|ReactNode|Props)\b[,;)]|use(State|Ref)</m, c.id);
     assert.match(file.content, /export function \w+\(/);
   }
 });

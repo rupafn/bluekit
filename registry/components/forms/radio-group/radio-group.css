@@ -1,0 +1,73 @@
+.bk-radio-group {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #18181B;
+  border: 0;
+  text-align: left;
+}
+
+.bk-radio-group > legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.bk-radio-group > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.bk-radio-group small {
+  display: block;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-radio-group input {
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0;
+  background-color: #FFFFFF;
+  color: inherit;
+  border: 1.5px solid #71717A;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-width 120ms;
+}
+
+.bk-radio-group input:checked {
+  border: 6px solid currentColor;
+}
+
+.bk-radio-group input:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-radio-group > label:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="bk-radio-group"],
+  [class^="bk-radio-group"] *,
+  [class^="bk-radio-group"]::before,
+  [class^="bk-radio-group"]::after,
+  [class^="bk-radio-group"]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,101 @@
+.bk-tag-field-field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.bk-tag-field-label {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.bk-tag-field-note {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-tag-field-note[role="alert"] {
+  color: #A3201A;
+}
+
+.bk-tag-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #8E8E99;
+  border-radius: 8px;
+  cursor: text;
+}
+
+.bk-tag-field:focus-within {
+  border-color: #18181B;
+  box-shadow: 0 0 0 3px #18181B2B;
+}
+
+.bk-tag-field > span {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 9px;
+  background-color: #EFEFF2;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.bk-tag-field button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bk-tag-field button:hover {
+  background-color: #DCDCE2;
+}
+
+.bk-tag-field button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-tag-field > input {
+  flex: 1;
+  min-width: 90px;
+  margin: 0;
+  padding: 0 6px;
+  background: none;
+  color: inherit;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.bk-tag-field > input::placeholder {
+  color: #6B6B76;
+  opacity: 1;
+}
+
+.bk-tag-field-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,56 @@
+.bk-date-field-field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.bk-date-field-label {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.bk-date-field-note {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-date-field-note[role="alert"] {
+  color: #A3201A;
+}
+
+.bk-date-field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 12px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #8E8E99;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}
+
+.bk-date-field:hover {
+  border-color: #52525B;
+}
+
+.bk-date-field:focus {
+  border-color: #18181B;
+  outline: 0;
+  box-shadow: 0 0 0 3px #18181B2B;
+}
+
+.bk-date-field[aria-invalid="true"] {
+  border-color: #B4231A;
+}
+
+.bk-date-field:disabled {
+  opacity: 0.5;
+}

@@ -1,0 +1,79 @@
+.bk-confirm-dialog {
+  box-sizing: border-box;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  margin: auto;
+  padding: 24px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px #00000040;
+  font-size: 16px;
+  text-align: left;
+}
+
+.bk-confirm-dialog::backdrop {
+  background-color: #18181B73;
+}
+
+.bk-confirm-dialog > h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.bk-confirm-dialog > div {
+  margin-top: 6px;
+  color: #4B4B55;
+  line-height: 24px;
+}
+
+.bk-confirm-dialog > p[role="alert"] {
+  margin: 12px 0 0;
+  color: #A3201A;
+  font-size: 15px;
+}
+
+.bk-confirm-dialog > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.bk-confirm-dialog button {
+  padding: 9px 16px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #C4C4CC;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.bk-confirm-dialog button[data-main] {
+  background-color: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+}
+
+.bk-confirm-dialog button[data-danger] {
+  background-color: #B4231A;
+  border-color: #B4231A;
+}
+
+.bk-confirm-dialog button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.bk-confirm-dialog button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}

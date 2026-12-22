@@ -1,0 +1,78 @@
+.bk-number-field-field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.bk-number-field-label {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.bk-number-field-note {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-number-field-note[role="alert"] {
+  color: #A3201A;
+}
+
+.bk-number-field {
+  display: flex;
+  box-sizing: border-box;
+  width: 144px;
+  max-width: 100%;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #8E8E99;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bk-number-field:focus-within {
+  border-color: #18181B;
+  box-shadow: 0 0 0 3px #18181B2B;
+}
+
+.bk-number-field > input {
+  appearance: textfield;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  text-align: center;
+}
+
+.bk-number-field > input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.bk-number-field > button {
+  flex: none;
+  width: 40px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bk-number-field > button:hover {
+  background-color: #F1F1F3;
+}

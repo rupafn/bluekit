@@ -1,7 +1,12 @@
-export type KindId = "button" | "action-button" | "alert" | "input";
+import { general, type Facts, type GeneralId, type GroupId } from "./general";
+
+/** These come in several styles, and the panel can swap them in a running app. */
+export type SwapId = "button" | "action-button" | "alert" | "input";
+export type KindId = SwapId | GeneralId;
 export type Prop = [name: string, type: string, what: string];
 
 export type Kind = {
+  group: GroupId;
   /** The folder in registry/components that holds these. */
   folder: string;
   title: string;
@@ -23,8 +28,9 @@ export type Kind = {
 };
 
 /** The words on each component page. Keep every line short. */
-export const kinds: Record<KindId, Kind> = {
+export const swapKinds: Record<SwapId, Kind> = {
   button: {
+    group: "actions",
     folder: "buttons",
     title: "Button", one: "button",
     about: "For moving around or doing something that finishes straight away.",
@@ -56,6 +62,7 @@ export const kinds: Record<KindId, Kind> = {
     related: [["action-button", "Shows progress, or asks before it acts."], ["alert", "Tells people what happened."]],
   },
   "action-button": {
+    group: "actions",
     folder: "action_buttons",
     title: "Action button", one: "action button",
     about: "For things that take time or can't be undone. The button itself says what's happening.",
@@ -89,6 +96,7 @@ export const kinds: Record<KindId, Kind> = {
     related: [["button", "For things that finish straight away."], ["alert", "For results that need more words."]],
   },
   alert: {
+    group: "display",
     folder: "alerts",
     title: "Alert", one: "alert",
     about: "For telling people something they need to know. Say what happened, then what to do about it.",
@@ -121,7 +129,9 @@ export const kinds: Record<KindId, Kind> = {
       ask: "Replace the payment failed message with the BlueKit Note alert. Use the error tone, and tell people to check their card details.",
     },
     related: [["action-button", "Shows a result inside the button."], ["button", "For the action next to an alert."]],
-  },  input: {
+  },
+  input: {
+    group: "forms",
     folder: "inputs",
     title: "Input field", one: "input field",
     about: "For collecting information, such as a name, email or address.",
@@ -160,3 +170,51 @@ export const kinds: Record<KindId, Kind> = {
     related: [["button", "To send the form."], ["alert", "For problems with the whole form."]],
   },
 };
+
+export const groups: Record<GroupId, { title: string; ai: string; notes: [title: string, text: string][] }> = {
+  actions: {
+    title: "Actions",
+    ai: "Keep what the original does when it's pressed, and any disabled state.",
+    notes: [["Your buttons keep working", "What happened before when someone pressed the old buttons still happens with the new one."], ["Only what you asked for changes", "Other buttons on the page stay as they are."]],
+  },
+  forms: {
+    title: "Forms",
+    ai: "Keep the original name, value, required, checks and change handlers. Move the words of the original label into label, then remove that label. Pass the app's own error message as error if the component has one.",
+    notes: [["Your form keeps working", "The field keeps its name and its checks, so your form still collects the same information."], ["The label isn't shown twice", "This component comes with its own label. Your agent moves your words into it and removes the old one."]],
+  },
+  display: {
+    title: "Display",
+    ai: "Fill it with the app's real data. Never invent content, numbers or names. Keep any loading and error states.",
+    notes: [["It shows your real content", "Your agent connects it to the information your page already has, and doesn't make anything up."], ["The code runs where it should", "If your page loads its data on the server, it stays that way."]],
+  },
+  navigation: {
+    title: "Navigation",
+    ai: "Keep every original destination and the order. Mark the current page from the router, not by hand.",
+    notes: [["Everything stays reachable", "Your agent keeps the same pages and content, in the same order."], ["The current place is marked", "It uses your app's own address or state to know what to highlight."]],
+  },
+  overlays: {
+    title: "Overlays",
+    ai: "Open it from the element that opens the original. Remove the old overlay and any code that locked scrolling or trapped focus for it.",
+    notes: [["It opens from the same place", "The button or link you already have opens the new one."], ["The old one is removed", "Your agent takes out the previous version, so you don't end up with two."]],
+  },
+};
+
+const toKind = (f: Facts): Kind => ({
+  group: f.group, folder: f.group, title: f.title, one: f.title.toLowerCase(), about: f.about,
+  when: f.when, whenNot: f.whenNot,
+  props: [...f.props, ...(f.props.some(([name]) => name === "...props") ? [] : [["className", "string", "Adds your own class."] as Prop])],
+  keyboard: f.keys ?? [], access: f.access, motion: f.motion ?? [],
+  responsive: f.small ?? ["Fills the space you put it in."],
+  performance: [f.client ? "Runs in the browser, so it's a client component." : "No JavaScript of its own, so it works in Server Components.", "Needs only React and one small CSS file."],
+  ai: [groups[f.group].ai, ...(f.ai ?? [])],
+  agent: { notes: groups[f.group].notes, ask: f.ask },
+  related: f.related.map((other) => [other as KindId, (swapKinds[other as SwapId] ?? general[other as GeneralId]).about]),
+});
+export const kinds = {
+  ...swapKinds,
+  ...Object.fromEntries(Object.entries(general).map(([id, facts]) => [id, toKind(facts)])),
+} as Record<KindId, Kind>;
+
+export const isSwap = (id: KindId): id is SwapId => id in swapKinds;
+export const kindsIn = (group: GroupId) => (Object.keys(kinds) as KindId[]).filter((id) => kinds[id].group === group);
+export const groupIds = Object.keys(groups) as GroupId[];

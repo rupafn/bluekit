@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export type Sections = readonly (readonly [id: string, label: string])[];
 const component: Sections = [
@@ -19,8 +19,9 @@ const component: Sections = [
   ["see-also", "See also"],
 ];
 
-/** Links to each section, with the one on screen marked. */
-export function OnThisPage({ sections = component }: { sections?: Sections }) {
+/** Links to each section, with the one on screen marked. without is a list of ids to leave out, with spaces between them. */
+export function OnThisPage({ sections: all = component, without = "" }: { sections?: Sections; without?: string }) {
+  const sections = useMemo(() => all.filter(([id]) => !without.split(" ").includes(id)), [all, without]);
   const first = sections[0][0];
   const last = sections[sections.length - 1][0];
   const [here, setHere] = useState(first);

@@ -1,0 +1,119 @@
+.bk-drawer {
+  box-sizing: border-box;
+  width: 380px;
+  max-width: calc(100vw - 48px);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 0;
+  box-shadow: 0 0 48px #00000033;
+  font-size: 16px;
+  text-align: left;
+}
+
+.bk-drawer::backdrop {
+  background-color: #18181B73;
+}
+
+.bk-drawer[open] {
+  animation: bk-drawer-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bk-drawer[data-side="left"] {
+  --from: -100% 0;
+  margin: 0 auto 0 0;
+}
+
+.bk-drawer[data-side="bottom"] {
+  --from: 0 100%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  border-radius: 16px 16px 0 0;
+}
+
+.bk-drawer-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: inherit;
+}
+
+.bk-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px 22px;
+}
+
+.bk-drawer-top > h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.bk-drawer-top > button {
+  width: 36px;
+  height: 36px;
+  padding: 0 0 2px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bk-drawer-top > button:hover {
+  background-color: #EFEFF2;
+}
+
+.bk-drawer-top > button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.bk-drawer-body {
+  flex: 1;
+  padding: 4px 22px 22px;
+  overflow-y: auto;
+  line-height: 24px;
+}
+
+.bk-drawer-body > p {
+  margin: 0;
+}
+
+.bk-drawer-foot {
+  display: flex;
+  gap: 8px;
+  padding: 14px 22px;
+  border-top: 1px solid #DEDEE4;
+}
+
+@keyframes bk-drawer-in {
+  from {
+    translate: var(--from, 100% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="bk-drawer"],
+  [class^="bk-drawer"] *,
+  [class^="bk-drawer"]::before,
+  [class^="bk-drawer"]::after,
+  [class^="bk-drawer"]::backdrop {
+    transition: none;
+    animation: none;
+  }
+}

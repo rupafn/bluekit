@@ -1,4 +1,5 @@
 export type Tone = "info" | "success" | "warning" | "error";
+/** The kinds the panel can swap in a running app. */
 export type KindId = "button" | "action-button" | "alert" | "input";
 /** CSS property to value, such as { "border-radius": "12px" }. */
 export type Styles = Record<string, string>;
@@ -8,7 +9,8 @@ export type Language = "ts" | "js";
 export type LibraryComponent = {
   id: string;
   name: string;
-  kind: KindId;
+  /** A KindId, or the id of a general component such as select. */
+  kind: string;
   note: string;
   className: string;
   css: string;
@@ -16,11 +18,11 @@ export type LibraryComponent = {
   /** The same component in plain JavaScript. */
   jsx: string;
   usage: string;
-  /** Plain markup with {{label}}, {{body}} and {{id}} to fill in. */
+  /** Plain markup with {{label}}, {{body}} and {{id}} to fill in. Empty if the panel can't swap it in. */
   html: string;
 };
 export type Library = {
-  kinds: Record<KindId, { title: string; advice: string }>;
+  kinds: Record<string, { title: string; group: string; about: string; advice: string }>;
   components: LibraryComponent[];
   /** The design rules in skills/bluekit. SKILL.md comes first. */
   skills: { path: string; content: string }[];
@@ -54,6 +56,6 @@ export type BridgeStatus = { bluekit: true; agent: boolean; listening: boolean; 
 
 /** Built into the panel script by scripts/build.ts. */
 export type PanelData = {
-  components: Pick<LibraryComponent, "id" | "name" | "kind" | "note" | "className" | "css" | "html">[];
+  components: (Pick<LibraryComponent, "id" | "name" | "note" | "className" | "css" | "html"> & { kind: KindId })[];
   kinds: Record<KindId, { label: string }>;
 };

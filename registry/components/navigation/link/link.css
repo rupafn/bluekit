@@ -1,0 +1,23 @@
+.bk-link {
+  color: #1D4FBF;
+  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.bk-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.bk-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.bk-link > svg {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+}
