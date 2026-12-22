@@ -119,6 +119,14 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .toc a:hover, .toc-small a:hover, .toc a[aria-current] { color: var(--ink); }
 .toc a[aria-current] { font-weight: 600; }
 .toc-small { display: none; }
+.notes { margin: 0 0 32px; display: grid; gap: 18px; max-width: 68ch; }
+.notes dt { font-weight: 600; }
+.notes dd { margin: 2px 0 0; color: var(--soft); }
+.after h3 { font-size: 18px; margin-bottom: 12px; }
+#for-your-agent > p { max-width: 68ch; margin: 0 0 24px; }
+.ask { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; padding: 14px 14px 14px 18px; background: var(--wash); border: 1px solid var(--line); border-radius: 12px; }
+.ask p { flex: 1; min-width: 0; padding-block: 3px; }
+.ask .uw-copy-action { flex: none; background-color: #FFF; font-size: 14px; }
 .related a { font-weight: 600; text-underline-offset: 3px; }
 .page { padding: 44px 32px 96px 24px; min-width: 0; }
 .page h1, .guide h1 { font-size: 44px; letter-spacing: -0.04em; }

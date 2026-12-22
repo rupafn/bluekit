@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { OnThisPage } from "../components/on-this-page";
 import { Library, Shell } from "../components/shell";
 import { Studio } from "../components/studio";
+import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { kinds, type KindId } from "../registry/kinds";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -32,8 +33,11 @@ export function Component({ kind }: { kind: KindId }) {
         <Section id="small-screens" title="Small screens"><List lines={k.responsive} /></Section>
         <Section id="speed" title="Speed"><List lines={k.performance} /></Section>
         <Section id="for-your-agent" title="For your agent">
-          <p>Your agent gets these with the component.</p>
-          <List lines={k.ai} />
+          <p>When you ask Claude Code or another connected agent for this {k.one}, UIWise sends the component with instructions for adding it safely. You don't need to explain any of this yourself. Here's what to expect.</p>
+          <dl className="notes">{k.agent.notes.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+          <h3>Ask for it like this</h3>
+          <div className="ask"><p>{k.agent.ask}</p><CopyAction text={k.agent.ask}>Copy</CopyAction></div>
+          <p>New to this? <Link href="/connect">Connect your agent</Link> first.</p>
         </Section>
         <Section id="see-also" title="See also">
           <ul className="related">{k.related.map(([id, what]) => <li key={id}><Link href={`/components/${id}`}>{kinds[id].title}</Link> {what}</li>)}</ul>

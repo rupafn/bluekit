@@ -15,8 +15,10 @@ export type Kind = {
   motion: string[];
   responsive: string[];
   performance: string[];
-  /** Shown on the page, and sent to agents with the component. */
+  /** Short instructions, sent to agents with the component. */
   ai: string[];
+  /** The same thing written for people, shown on the page. ask is an example request. */
+  agent: { notes: [title: string, text: string][]; ask: string };
   related: [KindId, string][];
 };
 
@@ -43,6 +45,14 @@ export const kinds: Record<KindId, Kind> = {
       "Keep the original onClick, type, disabled, aria and form attributes.",
       "If the original is a link, keep the <a> or <Link>, give it this class and put its words in <span data-label>.",
     ],
+    agent: {
+      notes: [
+        ["Your button keeps working", "Only the look changes. Whatever happened when someone clicked your old button still happens with the new one."],
+        ["Forms still submit", "If your button sends a form, your agent keeps that setting, so the form works as before."],
+        ["Links stay links", "If your button is really a link to another page, your agent keeps it as a link and gives it the button's look. People can still open it in a new tab."],
+      ],
+      ask: "Replace the Continue button on the checkout page with the UIWise Solid button. Keep what it does the same.",
+    },
     related: [["action-button", "Shows progress, or asks before it acts."], ["alert", "Tells people what happened."]],
   },
   "action-button": {
@@ -68,6 +78,14 @@ export const kinds: Record<KindId, Kind> = {
       "For StatusAction, return the promise so the button can wait for it.",
       "Remove any loading state it replaces.",
     ],
+    agent: {
+      notes: [
+        ["Your code moves into the new button", "The work your old button did, such as saving to a database, is handed to the new one. The new button runs it at the right moment."],
+        ["It waits for the real result", "With the Status style, your agent connects the button to your save or send code. It only says “Saved” once that has finished, and says “Try again” if it fails."],
+        ["Old loading messages are removed", "If you already had a spinner or a “Loading…” message for this button, your agent takes it out so people don't see two."],
+      ],
+      ask: "Replace the Save button on the profile page with the UIWise Status button. Show “Saved” only after the save has really finished.",
+    },
     related: [["button", "For things that finish straight away."], ["alert", "For results that need more words."]],
   },
   alert: {
@@ -94,6 +112,14 @@ export const kinds: Record<KindId, Kind> = {
       "Match tone to what the message means.",
       "Keep any close handler as onDismiss.",
     ],
+    agent: {
+      notes: [
+        ["Your message is split in two", "The first line becomes the bold title and the rest goes under it, so people can understand it at a glance."],
+        ["The colour matches the meaning", "Your agent reads the message and picks information, success, warning or error. Check this one yourself, because it's a judgement."],
+        ["Closing it still works", "If people could close your old alert, the new one closes in the same way."],
+      ],
+      ask: "Replace the payment failed message with the UIWise Note alert. Use the error tone, and tell people to check their card details.",
+    },
     related: [["action-button", "Shows a result inside the button."], ["button", "For the action next to an alert."]],
   },  input: {
     folder: "inputs",
@@ -122,6 +148,15 @@ export const kinds: Record<KindId, Kind> = {
       "Pass the app's validation message as error.",
       "If the original stretched to fill its row, such as with flex: 1, put that on the component's className.",
     ],
+    agent: {
+      notes: [
+        ["Your form keeps working", "The field keeps its name, its type and whatever happens when someone types, so your form still collects the same information."],
+        ["The label isn't shown twice", "UIWise fields come with their own label. Your agent moves your words into it and removes the old label."],
+        ["Every field gets a name", "If your old field only had grey placeholder text, your agent adds a hidden label. People using a screen reader then know what to type."],
+        ["Your error messages move in", "If you already check what people type, your messages appear under the field, next to the problem."],
+      ],
+      ask: "Replace the email field on the sign-up page with the UIWise Floating input. Keep the checks I already have, and show errors under the field.",
+    },
     related: [["button", "To send the form."], ["alert", "For problems with the whole form."]],
   },
 };
