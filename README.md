@@ -28,7 +28,7 @@ The components are HTML and CSS, so they don't work in React Native screens.
 
 | Path | What it is |
 | --- | --- |
-| `registry/<id>/` | One component: a `.tsx` and a `.css` file |
+| `registry/components/<id>/` | One component: a `.tsx` and a `.css` file |
 | `registry/index.tsx` | The list of components, with sample words |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
@@ -40,7 +40,7 @@ The components are HTML and CSS, so they don't work in React Native screens.
 
 ## Add a component
 
-Make its folder in `registry/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
+Make its folder in `registry/components/`, then add it to `registry/index.tsx`. `npm run library` passes it to the website, the install links, the MCP server and the panel.
 
 Write the component in TypeScript. The JavaScript version is made for you.
 

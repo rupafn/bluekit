@@ -6,7 +6,7 @@ const describe = (c: (typeof library.components)[number]) => ({
 });
 /** shadcn only turns TypeScript into JavaScript for files marked registry:component. */
 const files = (id: string) => ["css", "tsx"].map((ext) => ({
-  path: `registry/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/uiwise/${id}.${ext}`,
+  path: `registry/components/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/uiwise/${id}.${ext}`,
 }));
 
 /** /r/registry.json, and /r/solid-button.json?styles={"border-radius":"12px"} */

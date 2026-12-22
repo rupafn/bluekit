@@ -21,7 +21,7 @@ await build({
 });
 const { items, kinds, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
 
-const read = (id: string, type: "css" | "tsx") => readFileSync(`registry/${id}/${id}.${type}`, "utf8");
+const read = (id: string, type: "css" | "tsx") => readFileSync(`registry/components/${id}/${id}.${type}`, "utf8");
 
 /** The same component without types, for projects that use JavaScript. */
 async function toJavaScript(tsx: string) {
