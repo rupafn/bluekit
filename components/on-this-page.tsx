@@ -9,6 +9,7 @@ const component: Sections = [
   ["not-for", "Not for"],
   ["add-it", "How to install"],
   ["use-it", "How to use"],
+  ["design-reasons", "Design intelligence"],
   ["options", "Options"],
   ["keys", "Keys"],
   ["for-everyone", "For everyone"],

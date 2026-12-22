@@ -1,7 +1,7 @@
 {
   "name": "bluekit",
   "version": "0.1.0",
-  "description": "Pick any element in your running app, swap it for a BlueKit component or adjust it, and let your coding agent change the code.",
+  "description": "Frontend intelligence for AI coding agents: React components, design guidance, a UI audit and project analysis, over MCP.",
   "type": "module",
   "bin": {
     "bluekit": "bin/bluekit.mjs"
@@ -16,6 +16,7 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@babel/parser": "^7.29.21",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
   }

@@ -1,6 +1,17 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-on-dark.png">
+  <img src="public/logo-on-light.png" alt="" width="72">
+</picture>
+
 # BlueKit
 
-Pick an element in your running React app, swap it for a BlueKit component or adjust it, and let your coding agent update the code.
+Frontend intelligence for AI coding agents. BlueKit is an MCP server and a set of React components. It has three parts:
+
+- **Components.** 54 React components in 70 styles. Add them with shadcn, ask your agent, or swap them into your running app.
+- **Design intelligence.** Helps your agent choose a direction, pick components, and check its work against 25 principles and 23 audit rules.
+- **Codebase intelligence.** Reads how a React project is organised and plans the smallest useful tidy-up, which you approve first.
+
+Everything runs on your computer. There's no account, API key or extra AI service.
 
 ```bash
 npm install
@@ -24,6 +35,59 @@ It works with React apps in a browser, such as Next.js, Vite, React Router and A
 
 The components are HTML and CSS, so they don't work in React Native screens.
 
+## Design and project advice
+
+Once BlueKit is connected, use your own words. Your agent decides which tools to use.
+
+| Say this | What should happen |
+| --- | --- |
+| "Build a responsive account settings page." | It picks a direction and components, builds, then audits |
+| "Improve my dashboard without changing what it does." | It audits, shows a plan, and changes what you choose |
+| "Review how my React project is organised." | It tells you what works and what doesn't. No files change |
+| "Approve changes 1, 3 and 4." | It applies only those, updates the imports, and checks the result |
+
+The same words suit Claude Code, Cursor, Codex and other agents that support MCP. For Cursor, put this in `.cursor/mcp.json`:
+
+```json
+{ "mcpServers": { "bluekit": { "command": "node", "args": ["/path/to/bluekit/packages/bluekit/bin/bluekit.mjs"], "env": { "BLUEKIT_ROOTS": "/path/to/your/project" } } } }
+```
+
+Connecting a server doesn't make an agent use it every time. The [Design intelligence](http://localhost:3000/design#always-on) page has lines to add to `CLAUDE.md`, `AGENTS.md` or a Cursor rule.
+
+| Tool | What it does |
+| --- | --- |
+| `get_design_guidelines` | Principles that fit a page, with limits and sources |
+| `recommend_components` | Components for a task, and what's missing |
+| `get_design_direction` | Layout, density, type and colour roles for a product |
+| `audit_ui` | Checks JSX and TSX. It never runs the code |
+| `suggest_ui_improvements` | An ordered plan for an existing page |
+| `analyze_project_structure` | Framework, pattern, conventions and dependencies |
+| `detect_structure_issues` | Circles, copies, misplaced files and more |
+| `suggest_restructuring` | The smallest plan. It can be empty |
+| `preview_restructuring` | The plan to read and approve, all or in part |
+| `validate_restructuring` | Checks the project after the changes |
+
+The older tools are `search_components`, `get_component`, `get_guidelines`, `get_setup`, `get_changes` and `finish_change`. They work as before, and `get_component` now adds short design guidance. There are also three prompts (`build_page`, `improve_page`, `organise_project`) and resources under `bluekit://`.
+
+### What it reads
+
+These tools only read. They can't change files or run commands. They read only the folder the server starts in, and skip `.env` files, keys, credentials, builds and anything in `.gitignore`.
+
+| Setting | Meaning |
+| --- | --- |
+| `BLUEKIT_ROOTS` | Folders it may read, separated by `:` (`;` on Windows) |
+| `BLUEKIT_MAX_FILES`, `BLUEKIT_MAX_FILE_KB` | Limits. They start at 4000 files and 300 KB |
+| `BLUEKIT_MAX_RESPONSE` | Most characters in an answer. Starts at 40000 |
+| `BLUEKIT_HOSTED=1` | Turns off file reading. The agent sends what's needed |
+
+### Known limits
+
+- The audit reads code. It can't see the page, so it can't judge looks, layout or real focus order.
+- Styles chosen while the app runs aren't guessed. Tailwind contrast uses the default colours.
+- Paths written as plain text aren't found when files move.
+- Three references aren't fully verified. They're marked in `references.ts` and on the website.
+- The approval rule is an instruction to your agent. BlueKit can't enforce it, so keep your agent's own confirmation prompts on.
+
 ## Teach your agent to design
 
 The BlueKit skills in `skills/bluekit` are design rules your agent reads before it builds a page. Add them to any project:
@@ -45,6 +109,11 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
 | `packages/bluekit/src/cli.ts` | The MCP server |
+| `packages/bluekit/src/tools.ts` | The design and project tools |
+| `packages/bluekit/src/workspace.ts` | The only code that reads project files |
+| `packages/bluekit/src/intelligence/design/` | Principles, references, directions, recommendations and the audit. No file access |
+| `packages/bluekit/src/intelligence/architecture/` | Project analysis, plans and validation. No file access |
+| `registry/design.ts` | The design data for each component |
 | `packages/bluekit/src/bridge.ts` | Joins the panel in the browser to the agent |
 | `packages/bluekit/src/panel.ts` | The panel that opens in your app |
 | `packages/bluekit/bin/` | The compiled program. Made by `npm install`, not kept in Git |
@@ -57,13 +126,21 @@ To add a new style of button, action button, alert or input, make its folder in 
 
 To add a new general component, make its folder in `actions`, `forms`, `display`, `navigation` or `overlays`. Then add its text to `registry/general.ts` and an example to `registry/demos.tsx`. It gets its own page. The in-app panel can swap only buttons, action buttons, alerts and inputs. For the rest, ask your agent or use the install command.
 
+Every component also needs an entry in `registry/design.ts`. The build stops if it names a principle or component that doesn't exist.
+
+To add a principle, add it to `principles.ts` with its limits, and its sources to `references.ts`. Look each source up first, and set its status honestly. To add an audit rule, add its text to `RULES` and its check to `checks` in `audit/rules.ts`, with one test that it finds the problem and one that it leaves good code alone.
+
 For a new group, add it to `registry/kinds.ts` with its `folder`, and to `KindId` in `packages/bluekit/src/types.ts`.
 
 Write the component in TypeScript. The JavaScript version is made for you.
 
 In the CSS, keep one plain rule for the main class (`.bk-solid-button {`) with one `property: value;` per line. That is the rule people's edits go into. Put `data-label` on the element that holds the main words.
 
+## Put the website online
+
+The website runs on Firebase App Hosting, with its settings in `apphosting.yaml`. Every push to `main` puts a new version online. If you use a domain other than `bluekit.dev`, change `HOME` in `components/config.ts`.
+
 ## Before you publish
 
 - Put `packages/bluekit` on npm, then set `RUN_MCP` in `components/config.ts` to `npx -y bluekit`.
-- `npm test` checks the types, the library and the bridge.
+- `npm test` checks the types, the library, the bridge, the audit, the project analysis and the MCP server.

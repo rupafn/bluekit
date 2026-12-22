@@ -21,8 +21,31 @@ export type LibraryComponent = {
   /** Plain markup with {{label}}, {{body}} and {{id}} to fill in. Empty if the panel can't swap it in. */
   html: string;
 };
+/** One component, with its design data. Its styles are in Library.components, with the same kind. */
+export type LibraryKind = {
+  title: string;
+  group: string;
+  about: string;
+  advice: string;
+  useCases: string[];
+  avoid: string[];
+  accessibility: string[];
+  responsive: string[];
+  keyboard: [keys: string, what: string][];
+  /** The ids of its styles. */
+  variants: string[];
+  /** Runs in the browser, so it needs "use client" in Next.js. */
+  client: boolean;
+  principles: string[];
+  states: string[];
+  tags: string[];
+  alternatives: string[];
+  pairs: string[];
+  compose: string;
+  mistakes: string[];
+};
 export type Library = {
-  kinds: Record<string, { title: string; group: string; about: string; advice: string }>;
+  kinds: Record<string, LibraryKind>;
   components: LibraryComponent[];
   /** The design rules in skills/bluekit. SKILL.md comes first. */
   skills: { path: string; content: string }[];

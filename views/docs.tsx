@@ -29,7 +29,7 @@ export const Ask = ({ children }: { children: string }) => <div className="ask">
 
 export function DocsHome() {
   return (
-    <Docs here="/docs" title="Start here" lead="BlueKit helps you and your coding agent build React apps that don't look generated. There are three ways to use it. Each works without the others.">
+    <Docs here="/docs" title="Start here" lead="BlueKit helps you and your coding agent build React apps that don't look generated. There are four ways to use it. Each works without the others.">
       <ul className="ways">
         <li>
           <h2><Link href="/docs/install">Add a component</Link></h2>
@@ -46,12 +46,17 @@ export function DocsHome() {
           <p>Click a button in your own app, swap or restyle it in a side panel, and your agent updates the code.</p>
           <p className="time">Best if you already have an app and want to improve it.</p>
         </li>
+        <li>
+          <h2><Link href="/design">Get design and project advice</Link></h2>
+          <p>Once BlueKit is connected, your agent can also plan a page, check it, and review how your project is organised.</p>
+          <p className="time">Best if you build with an agent every day.</p>
+        </li>
       </ul>
       <h2>What you need</h2>
       <ul>
         <li><a href="https://nodejs.org">Node.js</a> 20 or newer. Check with <code>node -v</code>.</li>
         <li>A React app that runs in a browser, such as Next.js or Vite. TypeScript or JavaScript both work.</li>
-        <li>For the second and third way, a coding agent such as Claude Code or Codex.</li>
+        <li>For the other ways, a coding agent such as Claude Code or Codex.</li>
       </ul>
       <p>BlueKit doesn't work in React Native screens, because its components use HTML and CSS.</p>
     </Docs>

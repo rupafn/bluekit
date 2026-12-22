@@ -1,0 +1,8 @@
+# Settings for Firebase App Hosting, which runs the website.
+# https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  minInstances: 0 # Sleeps when nobody visits, so quiet days cost nothing.
+  maxInstances: 4 # Keeps the bill small if there's a sudden rush.
+  cpu: 1
+  memoryMiB: 512
+  concurrency: 80

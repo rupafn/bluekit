@@ -1,0 +1,2 @@
+/** The principles that have something to see. Kept apart, so pages made on the server can read it. */
+export const DEMO_IDS = ["fitts-law", "hick-hyman-law", "millers-law", "recognition-over-recall", "progressive-disclosure", "proximity", "similarity", "common-region", "continuity", "figure-ground", "visual-hierarchy", "feedback", "affordances-signifiers", "error-prevention", "goal-gradient", "choice-architecture", "peak-end"];

@@ -58,6 +58,16 @@ export function Connect() {
             ["search_components", "Finds a component by name or by what it's for."],
             ["get_component", "Gets a component's files, with styles you ask for."],
             ["get_guidelines", "Gets the BlueKit skills, the design rules for building pages."],
+            ["get_design_guidelines", "Finds the design principles that fit a page, with sources."],
+            ["recommend_components", "Suggests components for a page, and says what BlueKit doesn't have."],
+            ["get_design_direction", "Works out how a page should look and feel before it's built."],
+            ["audit_ui", "Checks React code for accessibility, usability and consistency."],
+            ["suggest_ui_improvements", "Makes a short plan to improve a page without redesigning it."],
+            ["analyze_project_structure", "Learns how your project is organised."],
+            ["detect_structure_issues", "Finds circles, copies and misplaced files."],
+            ["suggest_restructuring", "Plans the smallest useful tidy-up. It can be nothing."],
+            ["preview_restructuring", "Shows you the plan to approve, all or in part."],
+            ["validate_restructuring", "Checks the project after the approved moves."],
             ["get_setup", "Gets the steps for adding the panel."],
           ].map(([name, what]) => <div key={name}><dt><code>{name}</code></dt><dd><p>{what}</p></dd></div>)}
         </dl>

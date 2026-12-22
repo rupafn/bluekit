@@ -4,7 +4,10 @@ import { OnThisPage } from "../components/on-this-page";
 import { Library, Shell } from "../components/shell";
 import { Studio } from "../components/studio";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
+import { principleById } from "../packages/bluekit/src/intelligence/design/principles.ts";
+import { design } from "../registry/design";
 import { kinds, type KindId } from "../registry/kinds";
+import { Sources } from "./design";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section className="after" id={id}><h2>{title}</h2>{children}</section>;
@@ -12,7 +15,9 @@ function Section({ id, title, children }: { id: string; title: string; children:
 const List = ({ lines }: { lines: string[] }) => <ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul>;
 
 export function Component({ kind }: { kind: KindId }) {
-  const k = kinds[kind];
+  const k = kinds[kind], d = design[kind];
+  const reasons = d.principles.map((id) => principleById(id)!);
+  const Names = ({ ids }: { ids: string[] }) => <span className="inline-links">{ids.map((id) => <Link key={id} href={`/components/${id}`}>{kinds[id as KindId].title}</Link>)}</span>;
   return (
     <Shell>
       <Library here={kind} aside={<OnThisPage key={kind} without={[!k.keyboard.length && "keys", !k.motion.length && "movement"].filter(Boolean).join(" ")} />}>
@@ -22,6 +27,19 @@ export function Component({ kind }: { kind: KindId }) {
           <Section id="good-for" title="Good for"><List lines={k.when} /></Section>
           <Section id="not-for" title="Not for"><List lines={k.whenNot} /></Section>
         </Studio>
+        <details className="why" id="design-reasons">
+          <summary>Design intelligence<span>Why it works, where it goes and common mistakes</span></summary>
+          <div>
+            <h3>Where it goes</h3><p>{d.compose}</p>
+            <h3>Common mistakes</h3><List lines={d.mistakes} />
+            <h3>The reasons</h3>
+            <dl className="notes">{reasons.map((p) => <div key={p.id}><dt><Link href={`/design/principles/${p.id}`}>{p.name}</Link></dt><dd>{p.summary}</dd></div>)}</dl>
+            <h3>States it handles</h3><p>{d.states.join(", ")}.</p>
+            <h3>Works well with</h3><p><Names ids={d.pairs} /></p>
+            <h3>Instead of this</h3><p><Names ids={d.alternatives} /></p>
+            <h3>Sources</h3><Sources ids={[...new Set(reasons.flatMap((p) => p.references.slice(0, 1)))]} />
+          </div>
+        </details>
         <Section id="options" title="Options">
           <dl className="props">{k.props.map(([name, type, what]) => <div key={name}><dt><code>{name}</code></dt><dd><code>{type}</code><p>{what}</p></dd></div>)}</dl>
         </Section>

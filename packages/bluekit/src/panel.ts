@@ -1,6 +1,7 @@
 /* The panel. Runs inside the person's app, in its own shadow root, so its
    styles and the app's styles can't touch. scripts/build.ts compiles it into
    one script and fills in DATA. */
+import { LOGO_ON_DARK, LOGO_ON_LIGHT } from "./logo.ts";
 import { checkLine, JUSTIFY, PROPERTIES } from "./styles.ts";
 import type { BridgeStatus, Change, KindId, PanelData, SentChange, Styles, Target, Tone } from "./types.ts";
 
@@ -264,7 +265,7 @@ function run() {
   const panel = h("aside", { class: "panel", "aria-label": "BlueKit" });
   const boxName = h("span");
   const box = h("div", { class: "box", hidden: true }, boxName);
-  const launcher = h("button", { class: "launcher", type: "button", onclick: () => toggle(true) }, "BlueKit");
+  const launcher = h("button", { class: "launcher", type: "button", onclick: () => toggle(true) }, h("img", { src: LOGO_ON_DARK, alt: "", width: "22" }), "BlueKit");
   root.append(h("style", {}, `
   :host { all: initial; }
   * { box-sizing: border-box; }
@@ -274,7 +275,7 @@ function run() {
   .panel { position: fixed; z-index: 2147483646; inset: 0 0 0 auto; width: ${WIDTH}px; background: #FFF; border-left: 1px solid #E4E4E7; display: flex; flex-direction: column; }
   .panel[hidden], .launcher[hidden], .box[hidden] { display: none; }
   .top { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 16px; }
-  .top strong { font-size: 16px; font-weight: 650; letter-spacing: -0.02em; margin-right: auto; }
+  .top strong { font-size: 16px; font-weight: 650; letter-spacing: -0.02em; margin-right: auto; display: flex; align-items: center; gap: 8px; }
   .quiet { border: 0; background: none; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: #52525B; }
   .quiet:hover { background: #F4F4F5; color: #18181B; }
   .pick { border: 1px solid #D4D4D8; background: #FFF; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 550; }
@@ -327,7 +328,7 @@ function run() {
   .main { flex: 1; border: 0; background: #18181B; color: #FFF; border-radius: 8px; padding: 9px 12px; cursor: pointer; font-weight: 560; }
   .main:hover { background: #3F3F46; }
   .main:disabled { background: #E4E4E7; color: #71717A; cursor: default; }
-  .launcher { position: fixed; z-index: 2147483646; right: 20px; bottom: 20px; border: 0; background: #18181B; color: #FFF; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px #00000033; }
+  .launcher { position: fixed; z-index: 2147483646; right: 20px; bottom: 20px; border: 0; background: #18181B; color: #FFF; border-radius: 10px; padding: 10px 16px 10px 13px; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px #00000033; }
   .box { position: fixed; z-index: 2147483645; pointer-events: none; border: 2px solid #1769E0; border-radius: 4px; }
   .box span { position: absolute; left: -2px; bottom: 100%; margin-bottom: 4px; background: #1769E0; color: #FFF; padding: 2px 8px; border-radius: 5px; font-size: 13px; white-space: nowrap; }
   .box[data-low] span { bottom: auto; top: 100%; margin: 4px 0 0; }
@@ -367,7 +368,7 @@ function run() {
     const at = panel.querySelector(".scroll")?.scrollTop ?? 0;
     const count = drafts.length;
     panel.replaceChildren(
-      h("div", { class: "top" }, h("strong", {}, "BlueKit"),
+      h("div", { class: "top" }, h("strong", {}, h("img", { src: LOGO_ON_LIGHT, alt: "", width: "24" }), "BlueKit"),
         h("button", { class: "pick", type: "button", "aria-pressed": String(selecting), onclick: () => { selecting = !selecting; render(); } }, selecting ? "Picking…" : "Pick element"),
         h("button", { class: "quiet", type: "button", onclick: () => toggle(false) }, "Close")),
       h("div", { class: "scroll" }, picked ? editor() : emptyView(), sentView()),

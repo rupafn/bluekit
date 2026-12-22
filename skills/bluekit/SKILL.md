@@ -39,11 +39,16 @@ For a whole page, read layout, type, color and words.
 
 ## If BlueKit is connected
 
+- New page: call `get_design_direction` and `recommend_components` first.
+- Page that exists: call `audit_ui` and `suggest_ui_improvements`. Show the plan, and change only what the person chooses.
+- Finished: call `audit_ui` on the files you changed, and fix confirmed issues.
+- Moving files: always show `preview_restructuring` and wait for a clear yes.
+
 Call `search_components` before you write a button, input or alert yourself. Use `get_component` with styles that match the app.
 
 ## Check before you finish
 
-Look at the page if you can, at 1280px and 360px wide. Fix what fails, then say what you checked.
+Look at the page if you can, at 1280px and 360px wide. Fix what fails, then say what you checked. If you only read the code, say that. Don't claim you saw the page.
 
 - One main button on each screen.
 - Someone can tell what the page is for in five seconds.

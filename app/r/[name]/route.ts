@@ -1,3 +1,4 @@
+import { HOME } from "@/components/config";
 import library from "@/packages/bluekit/src/library.json";
 import { applyStyles, checkLine } from "@/packages/bluekit/src/styles.ts";
 import { kinds, type KindId } from "@/registry/kinds";
@@ -21,7 +22,7 @@ const skillItem = (name: string, content: boolean) => ({
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
-    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: new URL(request.url).origin, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
+    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
 
   const skill = name.replace(/\.json$/, "");
   if (Object.hasOwn(SKILL_FOLDERS, skill)) return Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });

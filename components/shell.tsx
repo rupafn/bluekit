@@ -1,16 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { itemsOf } from "../registry";
+import { ThemeButton } from "./theme";
 import { ShowCurrent } from "./show-current";
 import { groupIds, groups, kinds, kindsIn, type KindId } from "../registry/kinds";
 
+/** The logo. The picture itself is set in site.css, because its bars are white on dark pages and black on light ones. */
 export function Mark() {
-  return (
-    <svg className="mark" viewBox="0 0 22 22" aria-hidden="true">
-      <rect x="3" y="3" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      {[[0, 0], [16, 0], [0, 16], [16, 16]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="6" height="6" fill="var(--pick)" />)}
-    </svg>
-  );
+  return <span className="mark" aria-hidden="true" />;
 }
 export function Shell({ children }: { children: ReactNode }) {
   return (
@@ -20,11 +17,14 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link href="/" className="brand"><Mark /> BlueKit</Link>
         <nav aria-label="Main">
           <Link href="/components">Components</Link>
+          <Link href="/design">Design intelligence</Link>
+          <Link href="/codebase">Codebase intelligence</Link>
           <Link href="/docs">Docs</Link>
         </nav>
+        <ThemeButton />
       </header>
       <main id="main">{children}</main>
-      <footer className="foot"><span>BlueKit</span><span>Components you can change in the app you already have.</span></footer>
+      <footer className="foot"><span className="brand"><Mark /> © BlueKit 2026</span><span>Components you can change in the app you already have.</span></footer>
     </>
   );
 }

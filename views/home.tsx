@@ -10,15 +10,15 @@ export function Home() {
   return (
     <Shell>
       <section className="hero">
-        <h1>Change the buttons in the app you already have</h1>
+        <h1>Frontend intelligence for AI coding agents</h1>
         <div>
-          <p>Click anything in your running React app. Swap it for a BlueKit component or adjust it in the side panel. Your coding agent then updates your code.</p>
+          <p>React components your agent can use, design guidance it can check its work against, and a careful way to tidy the code you already have.</p>
           <p className="links"><Link className="go" href="/docs">Read the docs</Link><Link className="bk-bare-button" href="/components"><span data-label>Browse components</span></Link></p>
         </div>
       </section>
       <div className="wide">
         <Studio />
-        <p className="under">Try it. Click a button, the alert or the email field on the left, then change it on the right.</p>
+        <p className="under">This works in your own running app too. Click a button, the alert or the email field on the left, then change it on the right.</p>
       </div>
 
       <section className="how">
@@ -28,6 +28,22 @@ export function Home() {
           <li><h3>Change</h3><p>Choose a replacement, or set the size, colour and corners. You see it in place, with your own words.</p></li>
           <li><h3>Send</h3><p>Claude, Codex or another agent with MCP support gets the exact files and edits your source.</p></li>
         </ol>
+      </section>
+
+      <section className="shelf">
+        <div><h2><Link href="/design">Design intelligence</Link></h2><p>Helps your agent choose a direction before it builds, and check the result after.</p></div>
+        <ul className="ways">
+          <li><h3><Link href="/design/directions">A direction that fits the product</Link></h3><p>A clinic, a shop and a code tool shouldn't look the same.</p></li>
+          <li><h3><Link href="/design/audit">An audit with evidence</Link></h3><p>The line, the reason and a fix. Taste is kept apart from accessibility.</p></li>
+          <li><h3><Link href="/design/principles">Principles with their limits</Link></h3><p>25 ideas, how well each is supported, and when to ignore it.</p></li>
+        </ul>
+      </section>
+      <section className="shelf">
+        <div><h2><Link href="/codebase">Codebase intelligence</Link></h2><p>Reads how your project is organised and suggests the least that would help. Often that's nothing.</p></div>
+        <ul className="ways">
+          <li><h3><Link href="/codebase/analysis">See how a project fits together</Link></h3><p>Its pattern, names, imports and circles.</p></li>
+          <li><h3><Link href="/codebase/restructuring">Approve each move</Link></h3><p>Folders before and after, with every import that would change. Nothing moves without your yes.</p></li>
+        </ul>
       </section>
 
       {(Object.keys(swapKinds) as SwapId[]).map((id) => (

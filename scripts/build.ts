@@ -9,18 +9,18 @@ import { pathToFileURL } from "node:url";
 import type { KindId } from "../registry/kinds.ts";
 import type { Library, LibraryComponent, PanelData } from "../packages/bluekit/src/types.ts";
 
-type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
+type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & typeof import("../registry/design") & typeof import("../packages/bluekit/src/intelligence/design/principles") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
 
 const PACKAGE = "packages/bluekit";
 const CACHE = "node_modules/.cache/bluekit-registry.mjs";
 mkdirSync("node_modules/.cache", { recursive: true });
 
 await build({
-  stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
+  stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { design } from "./registry/design"; export { principles, principleById } from "./packages/bluekit/src/intelligence/design/principles"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
   bundle: true, platform: "node", format: "esm", outfile: CACHE, jsx: "automatic", loader: { ".css": "empty" }, logLevel: "error",
   banner: { js: `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` },
 });
-const { items, kinds, groups, isSwap, swapKinds, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
+const { items, kinds, groups, isSwap, swapKinds, design, principles, principleById, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
 
 const read = (kind: KindId, id: string, type: "css" | "tsx") => readFileSync(`registry/components/${kinds[kind].folder}/${id}/${id}.${type}`, "utf8");
 
@@ -37,8 +37,17 @@ for (const c of components) {
   const client = c.tsx.startsWith('"use client"');
   if (!isSwap(c.kind as KindId) && client !== kinds[c.kind as KindId].performance[0].startsWith("Runs")) throw new Error(`${c.id}: client in registry/general.ts doesn't match the file.`);
 }
+/** Stops the build if the design data points at something that isn't there. */
+for (const [id, d] of Object.entries(design)) {
+  const bad = [...d.principles.filter((p) => !principleById(p)), ...[...d.alternatives, ...d.pairs].filter((other) => !(other in kinds) || other === id)];
+  if (bad.length) throw new Error(`registry/design.ts, ${id}: there is no ${bad.join(", ")}.`);
+}
+for (const id of Object.keys(kinds)) if (!(id in design)) throw new Error(`registry/design.ts has nothing for ${id}.`);
+for (const p of principles) for (const c of p.components) if (!(c in kinds)) throw new Error(`${p.id} names a component that isn't there: ${c}.`);
 const library: Library = {
-  kinds: Object.fromEntries(Object.entries(kinds).map(([id, k]) => [id, { title: k.title, group: groups[k.group].title, about: k.about, advice: k.ai.join(" ") }])) as Library["kinds"],
+  kinds: Object.fromEntries(Object.entries(kinds).map(([id, k]) => [id, { title: k.title, group: groups[k.group].title, about: k.about, advice: k.ai.join(" "),
+    useCases: k.when, avoid: k.whenNot, accessibility: k.access, responsive: k.responsive, keyboard: k.keyboard,
+    variants: items.filter((item) => item.kind === id).map((item) => item.id), client: components.some((c) => c.kind === id && c.tsx.startsWith('"use client"')), ...design[id as KindId] }])) as Library["kinds"],
   components,
   skills: ["SKILL.md", ...readdirSync("skills/bluekit/references").sort().map((file) => `references/${file}`)]
     .map((path) => ({ path, content: readFileSync(`skills/bluekit/${path}`, "utf8") })),
