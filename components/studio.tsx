@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import library from "../packages/uiwise/src/library.json";
 import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/uiwise/src/styles.ts";
+import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { itemById, itemsOf, type Tone, type Words } from "../registry";
 import { kinds, type KindId } from "../registry/kinds";
 import { Code } from "./code";
@@ -47,8 +48,15 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
   };
 
   const query = Object.keys(slot.styles).length ? `?styles=${encodeURIComponent(JSON.stringify(slot.styles))}` : "";
+  const install = `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"`;
   return (
     <>
+      {kind && (
+        <div className="install-line">
+          <code tabIndex={0} aria-label="Install command">{install}</code>
+          <CopyAction key={install} text={install}>Copy</CopyAction>
+        </div>
+      )}
       <div className="studio" id={kind ? "try-it" : undefined}>
         <div className="stage" ref={stage} data-single={kind ? "" : undefined}>
           <style>{edited}</style>
@@ -99,7 +107,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
             <h2>How to install</h2>
             <p>Add this component with the shadcn CLI, or copy the source. </p>
             <Code key={slot.id} tabs={[
-              { name: "Install", code: `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"` },
+              { name: "Install", code: install },
               { name: `${slot.id}.tsx`, code: tsx },
               { name: `${slot.id}.jsx`, code: jsx },
               { name: `${slot.id}.css`, code: applyStyles(css, className, slot.styles) },
