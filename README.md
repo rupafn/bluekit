@@ -28,7 +28,7 @@ The components are HTML and CSS, so they don't work in React Native screens.
 
 | Path | What it is |
 | --- | --- |
-| `registry/components/<group>/<id>/` | One component: a `.tsx` and a `.css` file. The groups are `buttons`, `action_buttons` and `alerts` |
+| `registry/components/<group>/<id>/` | One component: a `.tsx` and a `.css` file. The groups are `buttons`, `action_buttons`, `alerts` and `inputs` |
 | `registry/index.tsx` | The list of components, with sample words |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |

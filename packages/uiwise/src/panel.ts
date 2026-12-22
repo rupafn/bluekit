@@ -10,7 +10,7 @@ declare global {
 }
 
 type Item = PanelData["components"][number];
-type Words = { label: string; body?: string; close?: boolean };
+type Words = { label: string; body?: string; close?: boolean; /** The label can't be seen on the page. */ hidden?: boolean };
 /** A change shown on the page but not sent yet. */
 type Draft = {
   el: HTMLElement;
@@ -28,6 +28,8 @@ type Draft = {
   /** The style attribute and text it had before we changed it. */
   before: string | null;
   original: string;
+  /** The input's own label, hidden while our stand-in shows one. */
+  hid: { el: HTMLElement; before: string | null }[];
   id?: number;
 };
 type FieldEvent = Event & { target: HTMLInputElement };
@@ -63,20 +65,29 @@ function run() {
 
   const CONTROL = "button, a, input, textarea, select, [role=button], [role=switch]";
   const ALERT = "[role=alert], [role=status], [class*=alert i], [class*=toast i], [class*=banner i], [class*=notice i], [class*=callout i]";
+  const FIELD = "input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=button], [type=reset], [type=image], [type=hidden])";
   function kindOf(el: Element): KindId | null {
+    if (el.matches(FIELD)) return "input";
     if (el.matches("button, a, [role=button], input[type=submit], input[type=button]")) return "button";
     if (el.matches(ALERT)) return "alert";
     return null;
   }
   /** Clicks inside a button or an alert choose the whole thing. */
   const target = (el: HTMLElement): HTMLElement => el.closest<HTMLElement>(CONTROL) ?? el.closest<HTMLElement>(ALERT) ?? el;
-  const labelOf = (el: Element) => {
-    const field = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el.placeholder || el.value : "";
-    return (el.getAttribute("aria-label") || field || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60);
+  const tidy = (text: string | null | undefined) => (text ?? "").trim().replace(/\s+/g, " ").slice(0, 60);
+  /** Never reads what someone typed into a field, only what the field is called. */
+  const labelOf = (el: Element): string => {
+    if (el.matches(FIELD) || el instanceof HTMLTextAreaElement) return inputWords(el as HTMLInputElement).label;
+    return tidy(el.getAttribute("aria-label") || (el instanceof HTMLInputElement ? el.value : "") || el.textContent);
   };
-  const NAMES: Record<string, string> = { button: "Button", alert: "Alert", H1: "Heading", H2: "Heading", H3: "Heading", P: "Text", IMG: "Image" };
+  function inputWords(el: HTMLInputElement): Words {
+    const seen = tidy(el.labels?.[0]?.innerText);
+    const shown = Boolean(seen) && el.labels![0].getBoundingClientRect().width > 2;
+    return { label: seen || tidy(el.getAttribute("aria-label")) || tidy(el.placeholder) || tidy(el.name), body: el.placeholder, hidden: !shown };
+  }
+  const NAMES: Record<string, string> = { button: "Button", alert: "Alert", input: "Input", H1: "Heading", H2: "Heading", H3: "Heading", P: "Text", IMG: "Image" };
   const nameOf = (el: Element) => {
-    const kind = el.matches("input, textarea, select") ? "Field"
+    const kind = el.matches("textarea, select") ? "Field"
       : NAMES[kindOf(el) ?? el.tagName] ?? "Box";
     const label = kind === "Box" ? labelOf(el.querySelector("h1, h2, h3, h4") ?? el) : labelOf(el);
     return label ? `${kind}, “${label.length > 26 ? label.slice(0, 25) + "…" : label}”` : kind;
@@ -111,6 +122,7 @@ function run() {
   function describe(el: HTMLElement): Target {
     const copy = el.cloneNode(true) as HTMLElement;
     copy.removeAttribute("style");
+    if (kindOf(el) === "input") copy.removeAttribute("value");
     let near: Element | null = null;
     for (let node: Element | null = el; node && !near; node = node.parentElement) near = node.querySelector("h1, h2, h3");
     return {
@@ -131,11 +143,16 @@ function run() {
 
   function pick(el: HTMLElement) {
     const mine = drafts.find((d) => d.el === el || d.clone === el || d.clone?.contains(el));
-    picked = mine ?? { el, kind: kindOf(el), info: describe(el), title: nameOf(el), clone: null, component: null, styles: {}, text: null, tone: guessTone(el), before: el.getAttribute("style"), original: el.textContent ?? "" };
+    picked = mine ?? { el, kind: kindOf(el), info: describe(el), title: nameOf(el), clone: null, component: null, styles: {}, text: null, tone: guessTone(el), before: el.getAttribute("style"), original: el.textContent ?? "", hid: [] };
     pane = picked.kind ? pane : "adjust";
     render();
   }
   const live = (d = current()) => d.clone ?? d.el;
+  /** The part that styles apply to. For an input that's the box, not its label. */
+  const styled = (d = current()) => {
+    const className = DATA.components.find((c) => c.id === d.component)?.className;
+    return (className && d.clone?.querySelector<HTMLElement>(`.${className}`)) || live(d);
+  };
   const changed = (d: Draft) => Boolean(d.component || d.text !== null || Object.keys(d.styles).length);
   function keep(d: Draft) {
     const at = drafts.indexOf(d);
@@ -143,15 +160,17 @@ function run() {
     if (!changed(d) && at >= 0) drafts.splice(at, 1);
   }
 
+  let madeIds = 0;
   function build(component: Item, words: Words, tone: Tone) {
     const holder = document.createElement("template");
-    holder.innerHTML = component.html.replaceAll("{{label}}", escape(words.label)).replaceAll("{{body}}", escape(words.body ?? ""));
+    holder.innerHTML = component.html.replaceAll("{{label}}", escape(words.label)).replaceAll("{{body}}", escape(words.body ?? "")).replaceAll("{{id}}", `uiwise-${++madeIds}`);
     const node = holder.content.firstElementChild as HTMLElement;
     if (component.kind === "alert") {
       setTone(node, tone);
       if (words.close === false) node.querySelector(".uw-alert-close")?.remove();
       if (!words.body) node.querySelector("[data-body]")?.remove();
     }
+    if (component.kind === "input" && words.hidden) node.setAttribute("data-hide-label", "");
     return node;
   }
   const ICONS = { info: "M10 9v5M10 6.2v.1", success: "M6.5 10.3l2.4 2.4 4.6-5", warning: "M10 6v5M10 13.8v.1", error: "M7.4 7.4l5.2 5.2M12.6 7.4l-5.2 5.2" };
@@ -160,7 +179,7 @@ function run() {
     node.querySelector("svg path")?.setAttribute("d", ICONS[tone]);
   }
   const words = (kind: KindId, d = current()): Words => {
-    const found: Words = kind === "alert" ? alertWords(d.el) : { label: labelOf(d.el) };
+    const found: Words = kind === "alert" ? alertWords(d.el) : kind === "input" && d.kind === "input" ? inputWords(d.el as HTMLInputElement) : { label: labelOf(d.el) };
     return { ...found, label: d.text ?? (found.label || "Label") };
   };
   function replace(component: Item | null) {
@@ -174,24 +193,33 @@ function run() {
       const node = build(component, words(component.kind), draft.tone);
       const old = getComputedStyle(draft.el);
       node.style.margin = old.margin;
+      if (component.kind === "input") node.style.flex = old.flex;
       draft.clone = node;
-      draft.el.after(node);
-      draft.el.style.setProperty("display", "none", "important");
+      const label = component.kind === "input" && draft.el instanceof HTMLInputElement ? draft.el.labels?.[0] : undefined;
+      const around = label?.contains(draft.el) ? label : draft.el;
+      around.after(node);
+      for (const el of new Set([label, draft.el])) {
+        if (!el) continue;
+        if (el !== draft.el) draft.hid.push({ el, before: el.getAttribute("style") });
+        el.style.setProperty("display", "none", "important");
+      }
     }
     keep(draft);
     render();
   }
   function restoreStyle(d: Draft) {
-    if (d.before === null) d.el.removeAttribute("style"); else d.el.setAttribute("style", d.before);
+    for (const { el, before } of [{ el: d.el, before: d.before }, ...d.hid.splice(0)]) {
+      if (before === null) el.removeAttribute("style"); else el.setAttribute("style", before);
+    }
   }
   /** Flex boxes ignore text-align, so move their content too. Snug buttons have no room to show it. */
   function align(value: string) {
-    const node = live();
+    const node = styled();
     const isFlex = /flex/.test(getComputedStyle(node).display) && (kindOf(node) === "button" || onlyText(node));
     if (isFlex) node.style.setProperty("justify-content", JUSTIFY[value], "important");
   }
   function isSnug() {
-    const node = live(), style = getComputedStyle(node), range = document.createRange();
+    const node = styled(), style = getComputedStyle(node), range = document.createRange();
     range.selectNodeContents(node);
     const room = node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     return room - range.getBoundingClientRect().width < 3;
@@ -200,11 +228,11 @@ function run() {
     const draft = current();
     if (value === null) {
       delete draft.styles[property];
-      if (draft.clone) { draft.clone.style.removeProperty(property); if (property === "text-align") draft.clone.style.removeProperty("justify-content"); }
+      if (draft.clone) { styled().style.removeProperty(property); if (property === "text-align") styled().style.removeProperty("justify-content"); }
       else { restoreStyle(draft); for (const [p, v] of Object.entries(draft.styles)) draft.el.style.setProperty(p, v, "important"); if (draft.styles["text-align"]) align(draft.styles["text-align"]); }
     } else {
       draft.styles[property] = value;
-      live().style.setProperty(property, value, "important");
+      styled().style.setProperty(property, value, "important");
       if (property === "text-align") align(value);
     }
     keep(draft);
@@ -267,7 +295,8 @@ function run() {
   .tile:hover { border-color: #A1A1AA; }
   .tile[data-on] { border-color: #1769E0; box-shadow: 0 0 0 1px #1769E0; }
   .tile .show { height: 84px; display: grid; place-items: center; padding: 10px; background: #FAFAFA; overflow: hidden; pointer-events: none; }
-  .tile .show > * { max-width: 100%; zoom: 0.8; }
+.tiles[data-wide] .show > * { width: 100%; }
+.tile .show > * { max-width: 100%; zoom: 0.8; }
   .tile p { margin: 0; padding: 8px 10px; font-weight: 560; border-top: 1px solid #EEEEF0; }
   .tile > button { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
   .tile > button:focus-visible { outline-offset: -3px; }
@@ -371,14 +400,15 @@ function run() {
     const font = getComputedStyle(draft.el).fontFamily;
     const say = words(kind);
     if (say.label.length > 18) say.label = say.label.slice(0, 17) + "…";
-    say.body = "";
+    say.body = kind === "input" ? say.body || say.label : "";
+    say.hidden = kind === "input";
     const TONES: [Tone, string][] = [["info", "Information"], ["success", "Success"], ["warning", "Warning"], ["error", "Error"]];
     return h("div", {},
       h("select", { class: "kind", "aria-label": "Kind of component", onchange: (e) => { draft.shown = e.target.value as KindId; render(); } },
         Object.entries(DATA.kinds).map(([id, k]) => h("option", { value: id, selected: id === kind }, k.label))),
       kind === "alert" && h("select", { class: "kind", "aria-label": "Tone", onchange: (e) => { draft.tone = e.target.value as Tone; if (draft.clone) setTone(draft.clone, draft.tone); render(); } },
         TONES.map(([id, label]) => h("option", { value: id, selected: id === draft.tone }, label))),
-      h("div", { class: "tiles", "data-wide": kind === "alert" },
+      h("div", { class: "tiles", "data-wide": kind === "alert" || kind === "input" },
         h("div", { class: "tile", "data-on": !draft.component }, h("div", { class: "show" }, "Your original"), h("p", {}, "Original"), h("button", { type: "button", "aria-label": "Keep the original", onclick: () => replace(null) })),
         DATA.components.filter((c) => c.kind === kind).map((c) => {
           const sample = build(c, say, draft.tone);
@@ -418,24 +448,24 @@ function run() {
   function textLine() {
     const draft = current();
     const input = h("input", { type: "text", id: "uw-text", value: draft.component ? words(DATA.components.find((c) => c.id === draft.component)?.kind ?? "button").label : draft.text ?? draft.original, oninput: (e) => { setText(e.target.value); foot(); refresh(); } });
-    return h("div", { class: "line" }, h("div", { class: "row" }, h("label", { for: "uw-text" }, "text"), input));
+    return h("div", { class: "line" }, h("div", { class: "row" }, h("label", { for: "uw-text" }, draft.component?.endsWith("-input") ? "label" : "text"), input));
   }
   function alignLine() {
     const draft = current();
-    const now = draft.styles["text-align"] ?? getComputedStyle(live()).textAlign.replace(/^-webkit-/, "").replace("start", "left").replace("end", "right");
+    const now = draft.styles["text-align"] ?? getComputedStyle(styled()).textAlign.replace(/^-webkit-/, "").replace("start", "left").replace("end", "right");
     return h("div", { class: "line", "data-on": "text-align" in draft.styles },
       h("div", { class: "row" }, h("label", { id: "uw-align" }, "text-align"),
         h("div", { class: "tabs aligns", role: "group", "aria-labelledby": "uw-align" },
           ["left", "center", "right"].map((side) => h("button", { type: "button", "aria-pressed": String(now === side), onclick: () => { setStyle("text-align", side); render(); } }, side[0].toUpperCase() + side.slice(1)))),
         "text-align" in draft.styles && h("button", { class: "quiet", type: "button", "aria-label": "Reset text-align", onclick: () => { setStyle("text-align", null); render(); } }, "Reset")),
-      "text-align" in draft.styles && isSnug() && h("p", { class: "hint" }, "The text already fills this. Make the width bigger to see it move."));
+      "text-align" in draft.styles && kindOf(draft.el) !== "input" && isSnug() && h("p", { class: "hint" }, "The text already fills this. Make the width bigger to see it move."));
   }
   function line(property: string): HTMLElement {
     const draft = current();
     if (PROPERTIES[property].type === "align") return alignLine();
     const { type, min = 0, max = 100 } = PROPERTIES[property];
     const id = `uw-${property}`;
-    const now = draft.styles[property] ?? hex(getComputedStyle(live()).getPropertyValue(property));
+    const now = draft.styles[property] ?? hex(getComputedStyle(styled()).getPropertyValue(property));
     const bad = h("p", { class: "bad", hidden: true });
     const wrap = h("div", { class: "line", "data-on": property in draft.styles });
     const reset = h("button", { class: "quiet", type: "button", hidden: !(property in draft.styles), "aria-label": `Reset ${property}`, onclick: () => { setStyle(property, null); render(); } }, "Reset");

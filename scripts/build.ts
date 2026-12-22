@@ -30,7 +30,7 @@ async function toJavaScript(tsx: string) {
 }
 const components: LibraryComponent[] = await Promise.all(items.map(async ({ id, name, kind, note, sample, render, usage }) => ({
   id, name, kind, note, className: `uw-${id}`, css: read(kind, id, "css"), tsx: read(kind, id, "tsx"), jsx: await toJavaScript(read(kind, id, "tsx")), usage: usage(sample),
-  html: renderToStaticMarkup(render({ ...sample, label: "{{label}}", body: sample.body && "{{body}}" })),
+  html: renderToStaticMarkup(render({ ...sample, label: "{{label}}", body: sample.body && "{{body}}", id: kind === "input" ? "{{id}}" : undefined })),
 })));
 const library: Library = {
   kinds: Object.fromEntries(Object.entries(kinds).map(([id, k]) => [id, { title: k.title, advice: k.ai.join(" ") }])) as Library["kinds"],

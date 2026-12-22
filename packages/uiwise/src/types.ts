@@ -1,5 +1,5 @@
 export type Tone = "info" | "success" | "warning" | "error";
-export type KindId = "button" | "action-button" | "alert";
+export type KindId = "button" | "action-button" | "alert" | "input";
 /** CSS property to value, such as { "border-radius": "12px" }. */
 export type Styles = Record<string, string>;
 
@@ -16,7 +16,7 @@ export type LibraryComponent = {
   /** The same component in plain JavaScript. */
   jsx: string;
   usage: string;
-  /** Plain markup with {{label}} and {{body}} to fill in. */
+  /** Plain markup with {{label}}, {{body}} and {{id}} to fill in. */
   html: string;
 };
 export type Library = {

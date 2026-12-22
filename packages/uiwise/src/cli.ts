@@ -57,7 +57,7 @@ if (process.argv[2] === "bridge") {
   mcp.registerTool("search_components", {
     title: "Search components",
     description: "Find UIWise components by kind or by words.",
-    inputSchema: { query: z.string().default(""), kind: z.enum(["button", "action-button", "alert"]).optional() },
+    inputSchema: { query: z.string().default(""), kind: z.enum(["button", "action-button", "alert", "input"]).optional() },
     annotations: { readOnlyHint: true },
   }, async ({ query, kind }) => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);

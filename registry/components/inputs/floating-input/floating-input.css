@@ -1,0 +1,97 @@
+.uw-floating-input-field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.uw-floating-input {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 8px 14px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #8E8E99;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  cursor: text;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+
+.uw-floating-input > span {
+  justify-self: start;
+  color: #5B5B66;
+  font-size: 12.5px;
+  line-height: 16px;
+  white-space: nowrap;
+  transform-origin: left center;
+  transition: transform 160ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.uw-floating-input:not(:focus-within):has(input:placeholder-shown) > span {
+  transform: translateY(11px) scale(1.28);
+}
+
+.uw-floating-input > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  font: inherit;
+  text-align: inherit;
+}
+
+.uw-floating-input > input::placeholder {
+  color: #6B6B76;
+  opacity: 1;
+}
+
+.uw-floating-input:has(input:disabled) {
+  opacity: 0.5;
+}
+
+.uw-floating-input:not(:focus-within) > input::placeholder {
+  color: transparent;
+}
+
+.uw-floating-input:hover {
+  border-color: #52525B;
+}
+
+.uw-floating-input:focus-within {
+  border-color: #18181B;
+  box-shadow: 0 0 0 3px #18181B2B;
+}
+
+.uw-floating-input:has([aria-invalid="true"]) {
+  border-color: #B4231A;
+}
+
+.uw-floating-input-note {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.uw-floating-input-note[role="alert"] {
+  color: #A3201A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-floating-input,
+  .uw-floating-input * {
+    transition: none;
+  }
+}

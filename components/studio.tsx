@@ -12,6 +12,7 @@ const RULES = PROPERTIES;
 type Slot = { id: string; styles: Record<string, string>; words: Words };
 const start = (id: string, words?: Words): Slot => ({ id, styles: {}, words: words ?? itemById(id).sample });
 const TONES: [Tone, string][] = [["info", "Info"], ["success", "Success"], ["warning", "Warning"], ["error", "Error"]];
+const STATES: [Words["state"], string][] = [[undefined, "Normal"], ["error", "Error"], ["off", "Turned off"]];
 const source = (id: string) => library.components.find((c) => c.id === id)!;
 
 /** The live preview with the side panel. Shows one kind of component, or a small app with all three. */
@@ -20,6 +21,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
     button: start("outline-button", kind ? undefined : { label: "Invite a friend" }),
     "action-button": start("status-action", kind ? undefined : { label: "Book a place" }),
     alert: start("note-alert"),
+    input: start("basic-input", kind ? undefined : { label: "Email for your ticket", body: "you@example.com" }),
   });
   const [picked, setPicked] = useState<KindId>(kind ?? "button");
   const [pane, setPane] = useState<"swap" | "adjust">("swap");
@@ -66,6 +68,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
               <h3>Saturday pottery class</h3>
               <p>Two hours at the wheel, with clay, glaze and firing included. Collect your bowl two weeks later.</p>
               <dl><div><dt>When</dt><dd>Saturday 16 January, 10am</dd></div><div><dt>Where</dt><dd>Mill Lane Studio</dd></div><div><dt>Price</dt><dd>$48</dd></div></dl>
+              {place("input")}
               <div className="scene-row">{place("action-button")}{place("button")}</div>
             </div>
           )}
@@ -85,11 +88,16 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
                     {TONES.map(([tone, label]) => <button key={tone} type="button" aria-pressed={(slot.words.tone ?? "info") === tone} onClick={() => update({ words: { ...slot.words, tone } })}>{label}</button>)}
                   </div>
                 )}
-                <div className="tiles" data-wide={picked === "alert" || undefined}>
+                {picked === "input" && (
+                  <div className="seg tones" role="group" aria-label="State">
+                    {STATES.map(([state, label]) => <button key={label} type="button" aria-pressed={slot.words.state === state} onClick={() => update({ words: { ...slot.words, state } })}>{label}</button>)}
+                  </div>
+                )}
+                <div className="tiles" data-wide={picked === "alert" || picked === "input" || undefined}>
                   {itemsOf(picked).map((option) => (
                     <Tile key={option.id} name={option.name} note={option.note} on={option.id === slot.id}
-                      onPick={() => update({ id: option.id, styles: {}, words: { ...slot.words, label: picked === "action-button" ? option.sample.label : slot.words.label } })}>
-                      {option.render(picked === "alert" ? { label: slot.words.label, tone: slot.words.tone } : picked === "action-button" ? option.sample : slot.words)}
+                      onPick={() => update({ id: option.id, styles: {}, words: kind === "input" ? { ...option.sample, state: slot.words.state } : { ...slot.words, label: picked === "action-button" ? option.sample.label : slot.words.label } })}>
+                      {option.render(picked === "input" ? { ...option.sample, bare: true } : picked === "alert" ? { label: slot.words.label, tone: slot.words.tone } : picked === "action-button" ? option.sample : slot.words)}
                     </Tile>
                   ))}
                 </div>
@@ -169,8 +177,8 @@ function Adjust({ stage, className, slot, onChange }: { stage: React.RefObject<H
   }
   return (
     <>
-      <label className="word"><span>Text</span><input id="tune-text" type="text" value={slot.words.label} onChange={(e) => onChange({ words: { ...slot.words, label: e.target.value } })} /></label>
-      {slot.words.body !== undefined && <label className="word"><span>Details</span><input id="tune-body" type="text" value={slot.words.body} onChange={(e) => onChange({ words: { ...slot.words, body: e.target.value } })} /></label>}
+      <label className="word"><span>{className.endsWith("-input") ? "Label" : "Text"}</span><input id="tune-text" type="text" value={slot.words.label} onChange={(e) => onChange({ words: { ...slot.words, label: e.target.value } })} /></label>
+      {slot.words.body !== undefined && <label className="word"><span>{className.endsWith("-input") ? "Placeholder" : "Details"}</span><input id="tune-body" type="text" value={slot.words.body} onChange={(e) => onChange({ words: { ...slot.words, body: e.target.value } })} /></label>}
       <div className="lines">
         {lines.map((p) => RULES[p].type === "align" ? (
           <div className="line" key={p} data-on={p in slot.styles || undefined}>
@@ -183,7 +191,7 @@ function Adjust({ stage, className, slot, onChange }: { stage: React.RefObject<H
               </div>
               {p in slot.styles && <button type="button" aria-label={`Reset ${p}`} onClick={() => set(p, null)}>Reset</button>}
             </div>
-            {p in slot.styles && !slot.styles.width && className.endsWith("alert") === false && <p className="hint">Make the width bigger to see the text move.</p>}
+            {p in slot.styles && !slot.styles.width && className.endsWith("alert") === false && className.endsWith("-input") === false && <p className="hint">Make the width bigger to see the text move.</p>}
           </div>
         ) : <Line key={p} property={p} value={slot.styles[p] ?? now[p] ?? ""} edited={p in slot.styles} onSet={(v) => set(p, v)} />)}
       </div>

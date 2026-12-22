@@ -15,9 +15,15 @@ import { NoteAlert } from "./components/alerts/note-alert/note-alert";
 import { OutlineAlert } from "./components/alerts/outline-alert/outline-alert";
 import { BannerAlert } from "./components/alerts/banner-alert/banner-alert";
 import { ToastAlert } from "./components/alerts/toast-alert/toast-alert";
+import { BasicInput } from "./components/inputs/basic-input/basic-input";
+import { FloatingInput } from "./components/inputs/floating-input/floating-input";
+import { RevealInput } from "./components/inputs/reveal-input/reveal-input";
+import { LineInput } from "./components/inputs/line-input/line-input";
+import { PrefixInput } from "./components/inputs/prefix-input/prefix-input";
 
 export type Tone = "info" | "success" | "warning" | "error";
-export type Words = { label: string; body?: string; tone?: Tone };
+/** body is the second line of an alert, or the placeholder of an input. */
+export type Words = { label: string; body?: string; tone?: Tone; state?: "error" | "off"; /** Leaves out an input's label. */ bare?: boolean; id?: string };
 export type Item = {
   id: string; name: string; kind: KindId; note: string; sample: Words;
   render: (words: Words) => ReactNode;
@@ -40,6 +46,13 @@ const alert = (id: string, name: string, note: string, tag: string, Alert: Alert
   id, name, note, kind: "alert", sample: news,
   render: (w) => <Alert title={w.label} tone={w.tone} onDismiss={() => {}}>{w.body}</Alert>,
   usage: (w) => `<${tag} title=${attr(w.label)}${w.tone && w.tone !== "info" ? ` tone="${w.tone}"` : ""} onDismiss={…}${extra}>\n  ${child(w.body ?? "")}\n</${tag}>`,
+});
+
+type InputLike = typeof BasicInput;
+const input = (id: string, name: string, note: string, tag: string, Input: InputLike, sample: Words, extra: { type?: string; before?: string } = {}): Item => ({
+  id, name, note, kind: "input", sample,
+  render: (w) => <Input {...extra} id={w.id} label={w.label} hideLabel={w.bare} placeholder={w.body} disabled={w.state === "off"} error={w.state === "error" && "Check this and try again."} />,
+  usage: (w) => `<${tag} label=${attr(w.label)}${Object.entries(extra).map(([k, v]) => ` ${k}="${v}"`).join("")} name="…"${w.body ? ` placeholder=${attr(w.body)}` : ""} />`,
 });
 
 export const items: Item[] = [
@@ -74,6 +87,11 @@ export const items: Item[] = [
   alert("outline-alert", "Outline", "White with a thin line in the tone's colour.", "OutlineAlert", OutlineAlert),
   alert("banner-alert", "Banner", "A full-width strip for the top of a page.", "BannerAlert", BannerAlert),
   alert("toast-alert", "Toast", "Floats over the page and can close itself.", "ToastAlert", ToastAlert as AlertLike, " duration={6000}"),
+  input("basic-input", "Basic", "A label with a plain field under it. Works anywhere.", "BasicInput", BasicInput, { label: "Email address", body: "you@example.com" }, { type: "email" }),
+  input("floating-input", "Floating", "The label sits inside, and moves up when you type.", "FloatingInput", FloatingInput as InputLike, { label: "Full name", body: "" }),
+  input("reveal-input", "Reveal", "An icon slides in when you click it.", "RevealInput", RevealInput, { label: "Search", body: "Find a class" }, { type: "search" }),
+  input("line-input", "Line", "A pill that opens into a line when you point at it.", "LineInput", LineInput, { label: "City", body: "Where do you live?" }),
+  input("prefix-input", "Prefix", "Fixed text before or after what people type.", "PrefixInput", PrefixInput as InputLike, { label: "Website", body: "yoursite.com" }, { before: "https://" }),
 ];
 
 export const itemsOf = (kind: KindId) => items.filter((item) => item.kind === kind);

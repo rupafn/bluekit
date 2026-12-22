@@ -18,7 +18,7 @@ export function Home() {
       </section>
       <div className="wide">
         <Studio />
-        <p className="under">Try it. Click a button or the alert on the left, then change it on the right.</p>
+        <p className="under">Try it. Click a button, the alert or the email field on the left, then change it on the right.</p>
       </div>
 
       <section className="how">

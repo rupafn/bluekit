@@ -1,4 +1,4 @@
-export type KindId = "button" | "action-button" | "alert";
+export type KindId = "button" | "action-button" | "alert" | "input";
 export type Prop = [name: string, type: string, what: string];
 
 export type Kind = {
@@ -95,5 +95,33 @@ export const kinds: Record<KindId, Kind> = {
       "Keep any close handler as onDismiss.",
     ],
     related: [["action-button", "Shows a result inside the button."], ["button", "For the action next to an alert."]],
+  },  input: {
+    folder: "inputs",
+    title: "Input field", one: "input field",
+    about: "For collecting information, such as a name, email or address.",
+    when: ["Short answers on one line.", "Basic or Floating: forms.", "Reveal or Line: search, or one field on its own.", "Prefix: web addresses, prices and units."],
+    whenNot: ["There are only a few possible answers. Use radio buttons or a select.", "The answer runs over several lines. Use a textarea."],
+    props: [
+      ["label", "ReactNode", "What to type. Always needed."],
+      ["hint", "ReactNode", "A short tip under the field."],
+      ["error", "ReactNode", "What's wrong and how to fix it. Replaces the hint."],
+      ["hideLabel", "boolean", "Hides the label from view. Screen readers still read it. Not for Floating."],
+      ["icon", "ReactNode", "Reveal and Line: starts as a magnifying glass."],
+      ["before, after", "ReactNode", "Prefix: fixed text on either side."],
+      ["...props", "input attributes", "type, name, value, onChange, required and the rest."],
+    ],
+    keyboard: [["Tab", "Moves to the field."], ["Escape", "Clears a search field in some browsers."]],
+    access: ["Every field has a real label.", "Errors are linked to the field and read out when they appear.", "Errors use words as well as colour."],
+    motion: ["Floating moves its label. Reveal slides its icon in when clicked. Line opens when you point at it or click it.", "For less motion, these change at once."],
+    responsive: ["Fields fill the space they're in.", "Text is 16px, so iPhones don't zoom in when you tap."],
+    performance: ["No JavaScript of its own. The movement is all CSS.", "Needs only React and one small CSS file."],
+    ai: [
+      "Keep name, type, value, onChange, required, autoComplete and id on the input. They all pass through.",
+      "Move the words from the original <label> into label, then remove that <label>.",
+      "If there was no visible label, set hideLabel and use the aria-label or placeholder as the label.",
+      "Pass the app's validation message as error.",
+      "If the original stretched to fill its row, such as with flex: 1, put that on the component's className.",
+    ],
+    related: [["button", "To send the form."], ["alert", "For problems with the whole form."]],
   },
 };

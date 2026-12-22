@@ -1,0 +1,82 @@
+.uw-basic-input-field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.uw-basic-input-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.uw-basic-input-field[data-hide-label] > .uw-basic-input-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.uw-basic-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border: 1px solid #8E8E99;
+  border-radius: 8px;
+  box-shadow: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+
+.uw-basic-input::placeholder {
+  color: #6B6B76;
+  opacity: 1;
+}
+
+.uw-basic-input:hover {
+  border-color: #52525B;
+}
+
+.uw-basic-input:focus {
+  border-color: #18181B;
+  outline: 0;
+  box-shadow: 0 0 0 3px #18181B2B;
+}
+
+.uw-basic-input[aria-invalid="true"] {
+  border-color: #B4231A;
+}
+
+.uw-basic-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px #B4231A33;
+}
+
+.uw-basic-input:disabled {
+  opacity: 0.5;
+}
+
+.uw-basic-input-note {
+  margin: 0;
+  color: #5B5B66;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.uw-basic-input-note[role="alert"] {
+  color: #A3201A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-basic-input,
+  .uw-basic-input * {
+    transition: none;
+  }
+}
