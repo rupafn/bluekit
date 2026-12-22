@@ -18,6 +18,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link href="/" className="brand"><Mark /> BlueKit</Link>
         <nav aria-label="Main">
           <Link href="/components">Components</Link>
+          <Link href="/motion">Motion</Link>
           <Link href="/design">Design intelligence</Link>
           <Link href="/codebase">Codebase intelligence</Link>
           <Link href="/docs">Docs</Link>

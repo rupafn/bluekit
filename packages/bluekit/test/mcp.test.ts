@@ -25,7 +25,7 @@ before(async () => { [client, hosted] = await Promise.all([start(4871), start(48
 after(async () => { await Promise.all([client.close(), hosted.close()]); });
 
 const OLD = ["get_changes", "finish_change", "search_components", "get_component", "get_setup", "get_guidelines"];
-const NEW = ["get_design_guidelines", "recommend_components", "get_design_direction", "audit_ui", "suggest_ui_improvements", "analyze_project_structure", "detect_structure_issues", "suggest_restructuring", "preview_restructuring", "validate_restructuring"];
+const NEW = ["get_design_guidelines", "recommend_components", "get_design_direction", "search_motion", "get_motion_component", "recommend_motion", "audit_ui", "suggest_ui_improvements", "analyze_project_structure", "detect_structure_issues", "suggest_restructuring", "preview_restructuring", "validate_restructuring"];
 test("mcp: all tools are there, described, and the new ones are read-only", async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), [...OLD, ...NEW].sort());
@@ -115,3 +115,16 @@ test("mcp: long answers are shortened, and say so", async () => {
   assert.equal((await call("audit_ui", { code, limit: 10 })).structuredContent.nextOffset, 10);
 });
 const page = (n: number) => `<main>${Array.from({ length: n }, (_, i) => `<img src="/${i}-${"long".repeat(30)}.png" />`).join("")}</main>`;
+test("mcp: animations are part of the same server", async () => {
+  const found = await call("search_motion", { query: "ripple on a logo" });
+  assert.equal(found.structuredContent.animations[0].id, "water-ripple");
+  assert.equal((await call("search_motion")).structuredContent.animations.length, 40);
+  const one = await call("get_motion_component", { id: "WaterRipple", settings: { intensity: 0.2 }, language: "js", have: ["motion-kit"] });
+  assert.match(one.content[0].text, /--- components\/bluekit\/water-ripple\.jsx/); assert.match(one.content[0].text, /intensity=\{0\.2\}/);
+  const advice = (await call("recommend_motion", { request: "Recommend subtle animations for my SaaS dashboard." })).structuredContent;
+  assert.equal(advice.verdict, "restrained"); assert.ok(advice.recommended[0].example && advice.recommended[0].why && advice.recommended[0].reducedMotion);
+  const lost = await call("get_motion_component", { id: "ripple" }); assert.equal(lost.isError, true); assert.match(lost.content[0].text, /water-ripple/);
+  const mixed = JSON.parse((await call("search_components", { query: "typewriter" })).content[0].text);
+  assert.deepEqual(mixed.map((m: any) => [m.id, m.kind]), [["typewriter-text", "motion"]]);
+  assert.match((await call("get_component", { id: "typewriter-text" })).content[0].text, /TypewriterText/);
+});

@@ -1,0 +1,63 @@
+.bk-masked-text-reveal {
+  position: relative;
+}
+
+/* Takes up the real space and wraps like normal text, but can't be seen. */
+.bk-masked-text-reveal > [data-measure] {
+  visibility: hidden;
+}
+
+.bk-masked-text-reveal i {
+  font: inherit;
+}
+
+.bk-masked-text-reveal > [data-lines] {
+  position: absolute;
+  inset: 0;
+}
+
+/* The extra room keeps the tails of g and y from being cut off. */
+.bk-masked-text-reveal b {
+  display: block;
+  margin: -0.18em -0.08em;
+  padding: 0.18em 0.08em;
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.bk-masked-text-reveal b > span {
+  display: inline-block;
+  min-width: 100%;
+  transform-origin: 0 100%;
+}
+
+.bk-masked-text-reveal[data-from="up"] { --x: 0; --y: 145%; }
+.bk-masked-text-reveal[data-from="down"] { --x: 0; --y: -145%; }
+.bk-masked-text-reveal[data-from="left"] { --x: 106%; --y: 0; }
+.bk-masked-text-reveal[data-from="right"] { --x: -106%; --y: 0; }
+
+.bk-masked-text-reveal[data-stage="waiting"] b > span {
+  transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+}
+
+.bk-masked-text-reveal[data-stage="playing"] b > span {
+  animation: bk-masked-text-reveal var(--time) var(--ease) both;
+}
+
+.bk-masked-text-reveal[data-paused] b > span {
+  animation-play-state: paused;
+}
+
+@keyframes bk-masked-text-reveal {
+  from {
+    transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+  }
+}
+
+@media (scripting: none) {
+  .bk-masked-text-reveal b > span {
+    transform: none !important;
+  }
+}

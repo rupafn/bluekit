@@ -1,0 +1,37 @@
+.bk-cursor-spotlight {
+  --at: 50% 40%;
+  --on: 0;
+  --show: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bk-cursor-spotlight > i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle var(--radius) at var(--at), var(--light) var(--hard), color-mix(in srgb, var(--light) 36%, transparent) var(--mid), transparent 100%);
+  opacity: var(--on);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.bk-cursor-spotlight > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  opacity: 0.35;
+}
+
+.bk-cursor-spotlight > [data-reveal] {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(circle var(--radius) at var(--at), #000000 var(--hard), #0000005C var(--mid), #00000000 100%);
+  opacity: var(--show);
+  pointer-events: none;
+}
+
+.bk-cursor-spotlight[data-still] {
+  --on: 0.4;
+}

@@ -1,0 +1,60 @@
+.bk-logo-draw {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.bk-logo-draw > svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.bk-logo-draw[data-stage="waiting"] > svg {
+  opacity: 0;
+}
+
+.bk-logo-draw[data-stage="playing"] [data-draw] {
+  stroke: var(--color, var(--ink));
+  stroke-width: var(--line);
+  stroke-dasharray: 1 1;
+  stroke-linecap: round;
+  animation: bk-logo-draw-line var(--time) var(--ease) calc(var(--wait) + var(--i) * var(--gap)) both;
+}
+
+.bk-logo-draw[data-stage="playing"] [data-draw="shape"] {
+  animation-name: bk-logo-draw-line, bk-logo-draw-fill;
+  animation-duration: var(--time), calc(var(--time) * 0.5);
+  animation-delay: calc(var(--wait) + var(--i) * var(--gap)), calc(var(--wait) + var(--i) * var(--gap) + var(--time) * 0.72);
+}
+
+/* Without a fill, the finished logo is only lines. */
+.bk-logo-draw:not([data-fill]) [data-draw] {
+  fill-opacity: 0 !important;
+  stroke: var(--color, var(--ink));
+  stroke-width: var(--line);
+}
+
+.bk-logo-draw:not([data-fill])[data-stage="playing"] [data-draw="shape"] {
+  animation-name: bk-logo-draw-line;
+}
+
+.bk-logo-draw[data-paused] [data-draw] {
+  animation-play-state: paused;
+}
+
+/* Starts a hair past 1, or round line ends would leave a dot before it's drawn. */
+@keyframes bk-logo-draw-line {
+  from { stroke-dashoffset: 1.02; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bk-logo-draw-fill {
+  from { fill-opacity: 0; }
+  to { fill-opacity: 1; stroke-opacity: 0; }
+}
+
+@media (scripting: none) {
+  .bk-logo-draw > svg {
+    opacity: 1 !important;
+  }
+}

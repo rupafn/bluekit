@@ -82,3 +82,48 @@ export type PanelData = {
   components: (Pick<LibraryComponent, "id" | "name" | "note" | "className" | "css" | "html"> & { kind: KindId })[];
   kinds: Record<KindId, { label: string }>;
 };
+
+/* ---------- Motion ---------- */
+
+export type MotionProp = { name: string; type: string; about: string; required: boolean; default?: unknown };
+/** One animation, with everything the site and the agent need to know. */
+export type MotionItem = {
+  id: string;
+  /** The component's name in code, such as WaveText. */
+  name: string;
+  title: string;
+  type: "motion";
+  category: string;
+  also?: string;
+  about: string;
+  rendering: string;
+  performance: "low" | "medium" | "high";
+  triggers: string[];
+  props: MotionProp[];
+  controls: ({ prop: string; label: string; kind: string } & Record<string, unknown>)[];
+  demo: Record<string, unknown>;
+  inside?: string;
+  /** An example, ready to paste. */
+  usage: string;
+  /** Where the source is in the BlueKit repository. */
+  source: string;
+  tsx: string;
+  jsx: string;
+  css: string;
+  /** Shared files it needs, by name. */
+  shared: string[];
+  dependencies: string[];
+  reduced: string;
+  mobile: string;
+  uses: string[];
+  avoid: string[];
+  tips: string[];
+  access: string[];
+  speed: string;
+  related: string[];
+  tags: string[];
+  featured: boolean;
+  added: string;
+  tier: "free" | "pro";
+};
+export type MotionLibrary = { categories: Record<string, { title: string; about: string }>; shared: Record<string, { tsx: string; jsx: string }>; items: MotionItem[] };

@@ -7,20 +7,21 @@ import { transform } from "sucrase";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { KindId } from "../registry/kinds.ts";
+import { buildMotion } from "./motion.ts";
 import type { Library, LibraryComponent, PanelData } from "../packages/bluekit/src/types.ts";
 
-type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & typeof import("../registry/design") & typeof import("../packages/bluekit/src/intelligence/design/principles") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
+type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & typeof import("../registry/design") & typeof import("../registry/motion") & typeof import("../packages/bluekit/src/intelligence/design/principles") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
 
 const PACKAGE = "packages/bluekit";
 const CACHE = "node_modules/.cache/bluekit-registry.mjs";
 mkdirSync("node_modules/.cache", { recursive: true });
 
 await build({
-  stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { design } from "./registry/design"; export { principles, principleById } from "./packages/bluekit/src/intelligence/design/principles"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
+  stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { design } from "./registry/design"; export { motion, motionCategories } from "./registry/motion"; export { principles, principleById } from "./packages/bluekit/src/intelligence/design/principles"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
   bundle: true, platform: "node", format: "esm", outfile: CACHE, jsx: "automatic", loader: { ".css": "empty" }, logLevel: "error",
   banner: { js: `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` },
 });
-const { items, kinds, groups, isSwap, swapKinds, design, principles, principleById, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
+const { items, kinds, groups, isSwap, swapKinds, design, motion, motionCategories, principles, principleById, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
 
 const read = (kind: KindId, id: string, type: "css" | "tsx") => readFileSync(`registry/components/${kinds[kind].folder}/${id}/${id}.${type}`, "utf8");
 
@@ -54,6 +55,8 @@ const library: Library = {
 };
 writeFileSync(`${PACKAGE}/src/library.json`, JSON.stringify(library, null, 2) + "\n");
 
+const moving = await buildMotion(motion, motionCategories, toJavaScript);
+
 const data: PanelData = {
   components: components.filter((c) => c.html).map(({ id, name, kind, note, className, css, html }) => ({ id, name, kind: kind as PanelData["components"][number]["kind"], note, className, css, html })),
   kinds: Object.fromEntries(Object.entries(swapKinds).map(([id, k]) => [id, { label: `${k.title}s` }])) as PanelData["kinds"],
@@ -74,4 +77,4 @@ await build({
   bundle: true, packages: "external", platform: "node", format: "esm", target: "node20", logLevel: "error",
   plugins: [virtualPanel],
 });
-console.log(`Built ${components.length} components, the skills, the panel and the MCP server.`);
+console.log(`Built ${components.length} components, ${moving.items.length} animations, the skills, the panel and the MCP server.`);

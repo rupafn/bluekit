@@ -1,0 +1,89 @@
+.bk-image-reveal {
+  --closed: inset(0 100% 0 0);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bk-image-reveal[data-shape="left"] { --closed: inset(0 0 0 100%); }
+.bk-image-reveal[data-shape="up"] { --closed: inset(100% 0 0 0); }
+.bk-image-reveal[data-shape="down"] { --closed: inset(0 0 100% 0); }
+.bk-image-reveal[data-shape="middle"] { --closed: inset(0 50% 0 50%); }
+.bk-image-reveal[data-shape="circle"] { --closed: circle(0% at 50% 50%); }
+
+.bk-image-reveal > div {
+  height: 100%;
+  overflow: hidden;
+}
+
+.bk-image-reveal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bk-image-reveal[data-stage="waiting"] > div {
+  opacity: 0;
+}
+
+.bk-image-reveal[data-stage="playing"] > div {
+  animation: bk-image-reveal-open var(--time) var(--ease) var(--wait) both;
+}
+
+.bk-image-reveal[data-stage="playing"] > div > img {
+  animation: bk-image-reveal-settle calc(var(--time) * 1.15) var(--ease) var(--wait) both;
+}
+
+.bk-image-reveal[data-shape="circle"][data-stage="playing"] > div {
+  animation-name: bk-image-reveal-circle;
+}
+
+/* Five strips, each showing its own part of the same picture. */
+.bk-image-reveal[data-shape="blinds"][data-stage="playing"] > div {
+  opacity: 0;
+  animation: none;
+}
+
+.bk-image-reveal > span {
+  position: absolute;
+  inset: 0;
+}
+
+.bk-image-reveal i {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% calc(80% - var(--i) * 20% - 0.5px) 0 calc(var(--i) * 20%));
+}
+
+.bk-image-reveal[data-stage="playing"] i {
+  animation: bk-image-reveal-strip var(--time) var(--ease) calc(var(--wait) + var(--i) * var(--time) * 0.07) both;
+}
+
+.bk-image-reveal[data-paused] :is(div, img, i) {
+  animation-play-state: paused;
+}
+
+@keyframes bk-image-reveal-open {
+  from { clip-path: var(--closed); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes bk-image-reveal-circle {
+  from { clip-path: circle(0% at 50% 50%); }
+  to { clip-path: circle(75% at 50% 50%); }
+}
+
+@keyframes bk-image-reveal-settle {
+  from { transform: scale(var(--zoom)); }
+}
+
+@keyframes bk-image-reveal-strip {
+  to { clip-path: inset(0 calc(80% - var(--i) * 20% - 0.5px) 0 calc(var(--i) * 20%)); }
+}
+
+@media (scripting: none) {
+  .bk-image-reveal > div {
+    opacity: 1 !important;
+  }
+}

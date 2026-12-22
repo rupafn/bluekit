@@ -1,0 +1,46 @@
+.bk-water-reflection {
+  display: inline-grid;
+  justify-items: stretch;
+  max-width: 100%;
+}
+
+.bk-water-reflection > div:first-child {
+  grid-area: 1 / 1;
+}
+
+.bk-water-reflection img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bk-water-reflection > div:first-child > span,
+.bk-water-reflection [data-flip] > span {
+  display: block;
+  line-height: 0.92;
+}
+
+/* As tall as the part that's reflected. Its row is a part of 1fr, which makes it that part of the picture's height. */
+.bk-water-reflection > div[aria-hidden] {
+  position: relative;
+  display: grid;
+  grid-area: 2 / 1;
+  margin-top: var(--gap);
+  overflow: hidden;
+}
+
+.bk-water-reflection > div[aria-hidden] > span {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(rgb(0 0 0 / var(--strong)), #00000000);
+}
+
+.bk-water-reflection [data-flip] {
+  display: block;
+  transform: scaleY(-1);
+}
+
+.bk-water-reflection[data-state="ready"] > div[aria-hidden] > span {
+  visibility: hidden;
+}

@@ -1,0 +1,13 @@
+.bk-fluid-background {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bk-fluid-background > div {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}

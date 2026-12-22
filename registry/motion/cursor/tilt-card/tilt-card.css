@@ -1,0 +1,26 @@
+.bk-tilt-card {
+  display: block;
+  touch-action: pan-y;
+}
+
+.bk-tilt-card > div {
+  --shadow: 0px 22px;
+  position: relative;
+  height: 100%;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  box-shadow: var(--shadow) 44px -28px #0C121C80;
+}
+
+.bk-tilt-card > div[data-up] {
+  will-change: transform;
+}
+
+.bk-tilt-card > div > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(112deg, #FFFFFF00 40%, #FFFFFF8C 47%, #FFFFFF40 52%, #FFFFFF00 60%) 50% 50% / 320% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}

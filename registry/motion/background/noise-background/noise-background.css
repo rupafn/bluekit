@@ -1,0 +1,28 @@
+.bk-noise-background {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Bigger than its box, so there's always grain to move into view. */
+.bk-noise-background > i:last-child {
+  position: absolute;
+  inset: -200px;
+  pointer-events: none;
+  animation: bk-noise-background var(--time) step-end infinite;
+}
+
+.bk-noise-background[data-paused] > i:last-child {
+  animation-play-state: paused;
+}
+
+@keyframes bk-noise-background {
+  0% { transform: translate(0, 0); }
+  12.5% { transform: translate(-83px, 47px); }
+  25% { transform: translate(61px, -112px); }
+  37.5% { transform: translate(-29px, 131px); }
+  50% { transform: translate(127px, 23px); }
+  62.5% { transform: translate(-141px, -67px); }
+  75% { transform: translate(43px, 89px); }
+  87.5% { transform: translate(97px, -51px); }
+}

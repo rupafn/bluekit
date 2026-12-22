@@ -1,0 +1,21 @@
+.bk-pop-reveal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: inherit;
+}
+
+.bk-pop-reveal > span {
+  display: inline-block;
+}
+
+.bk-pop-reveal:is([data-stage="waiting"], [data-stage="playing"]) > span {
+  opacity: 0;
+}
+
+@media (scripting: none) {
+  .bk-pop-reveal > span {
+    opacity: 1 !important;
+  }
+}

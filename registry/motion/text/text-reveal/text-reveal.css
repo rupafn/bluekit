@@ -1,0 +1,33 @@
+.bk-text-reveal {
+  position: relative;
+}
+
+.bk-text-reveal i {
+  display: inline-block;
+  font: inherit;
+}
+
+.bk-text-reveal[data-stage="waiting"] i {
+  opacity: 0;
+}
+
+.bk-text-reveal[data-stage="playing"] i {
+  animation: bk-text-reveal var(--time) var(--ease) calc(var(--wait) + var(--i) * var(--gap)) both;
+}
+
+.bk-text-reveal[data-paused] i {
+  animation-play-state: paused;
+}
+
+@keyframes bk-text-reveal {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+@media (scripting: none) {
+  .bk-text-reveal i {
+    opacity: 1 !important;
+  }
+}

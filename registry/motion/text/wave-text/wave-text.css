@@ -1,0 +1,15 @@
+.bk-wave-text {
+  position: relative;
+}
+
+.bk-wave-text b {
+  display: inline-block;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.bk-wave-text i {
+  display: inline-block;
+  font: inherit;
+  white-space: pre;
+}

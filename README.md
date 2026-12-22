@@ -5,9 +5,10 @@
 
 # BlueKit
 
-Frontend intelligence for AI coding agents. BlueKit is an MCP server and a set of React components. It has three parts:
+Frontend intelligence for AI coding agents. BlueKit is an MCP server and a set of React components. It has four parts:
 
 - **Components.** 54 React components in 75 styles. Add them with shadcn, ask your agent, or swap them into your running app.
+- **Motion.** 40 interactive animations with a playground, and advice on when to leave them out. They need only React.
 - **Design intelligence.** Helps your agent choose a direction, pick components, and check its work against 25 principles and 23 audit rules.
 - **Codebase intelligence.** Reads how a React project is organised and plans the smallest useful tidy-up, which you approve first.
 
@@ -43,6 +44,8 @@ Once BlueKit is connected, use your own words. Your agent decides which tools to
 | --- | --- |
 | "Build a responsive account settings page." | It picks a direction and components, builds, then audits |
 | "Improve my dashboard without changing what it does." | It audits, shows a plan, and changes what you choose |
+| "Add a subtle water ripple to my homepage logo." | It checks that it suits the page, then adds it with quiet settings |
+| "Recommend subtle animations for my SaaS dashboard." | It suggests a little feedback, and says what to leave still |
 | "Review how my React project is organised." | It tells you what works and what doesn't. No files change |
 | "Approve changes 1, 3 and 4." | It applies only those, updates the imports, and checks the result |
 
@@ -59,6 +62,9 @@ Connecting a server doesn't make an agent use it every time. The [Design intelli
 | `get_design_guidelines` | Principles that fit a page, with limits and sources |
 | `recommend_components` | Components for a task, and what's missing |
 | `get_design_direction` | Layout, density, type and colour roles for a product |
+| `recommend_motion` | Whether a page needs animation, and which. It can be none |
+| `search_motion` | Finds an animation by what should happen |
+| `get_motion_component` | An animation's files, options and limits |
 | `audit_ui` | Checks JSX and TSX. It never runs the code |
 | `suggest_ui_improvements` | An ordered plan for an existing page |
 | `analyze_project_structure` | Framework, pattern, conventions and dependencies |
@@ -104,6 +110,11 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | --- | --- |
 | `registry/components/<group>/<id>/` | One component: a `.tsx` and a `.css` file. The groups are `buttons`, `action_buttons`, `alerts`, `inputs`, `actions`, `forms`, `display`, `navigation` and `overlays` |
 | `registry/general.ts` | The page text for the 50 general components, such as select, tabs and dialog |
+| `registry/motion/<category>/<id>/` | One animation: a `.tsx` and a `.css` file |
+| `registry/motion/motion-kit.tsx`, `motion-gl.tsx`, `motion-water.tsx` | What the animations share: timing, springs, WebGL and water. They're installed with each animation that needs them |
+| `registry/motion.ts` | The words, controls and limits of each animation |
+| `components/motion/`, `views/motion.tsx`, `app/motion/` | The Motion pages, playground and example scenes |
+| `packages/bluekit/src/intelligence/design/motion.ts` | Which animations suit which products, and when to use none |
 | `registry/demos.tsx` | A live example and the code to copy for each general component |
 | `registry/index.tsx` | The list of components, with sample words |
 | `registry/kinds.ts` | The words on each component page |
@@ -119,6 +130,14 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | `packages/bluekit/bin/` | The compiled program. Made by `npm install`, not kept in Git |
 | `skills/bluekit/` | The BlueKit skills: `SKILL.md`, and one file for each topic in `references/` |
 | `views/docs.tsx`, `views/connect.tsx` | The docs pages |
+
+## Add an animation
+
+1. Make a folder in the right category, such as `registry/motion/text/my-effect/`, with `my-effect.tsx` and `my-effect.css`.
+2. Add it to `registry/motion.ts`. The options and their starting values are read from the code, so write a comment above each one.
+3. Add a scene in `components/motion/scenes/`.
+
+`npm run library` checks it and passes it to the website, the install links and the MCP server. Each animation has a `tier`. Only `free` ones can be in this repository, and the build stops if one isn't. Paid ones would need a private registry of their own.
 
 ## Add a component
 

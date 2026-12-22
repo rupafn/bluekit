@@ -1,0 +1,22 @@
+.bk-water-ripple {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.bk-water-ripple > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bk-water-ripple > div {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}

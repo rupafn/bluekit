@@ -1,0 +1,15 @@
+.bk-parallax-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bk-parallax-image > img {
+  position: absolute;
+  top: calc(var(--extra) * -50%);
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--extra) * 100%);
+  object-fit: cover;
+  will-change: transform;
+}

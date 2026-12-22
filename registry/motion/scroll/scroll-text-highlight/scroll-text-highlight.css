@@ -1,0 +1,20 @@
+.bk-scroll-text-highlight {
+  position: relative;
+}
+
+.bk-scroll-text-highlight i {
+  --lit: 0;
+  color: var(--to);
+  font: inherit;
+  opacity: calc(var(--dim) + (1 - var(--dim)) * var(--lit));
+}
+
+.bk-scroll-text-highlight[data-still] i {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .bk-scroll-text-highlight i {
+    opacity: 1;
+  }
+}

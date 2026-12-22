@@ -1,0 +1,49 @@
+.bk-magnetic-button {
+  display: inline-block;
+  --back: #18181B;
+  --words: #FFFFFF;
+  font-weight: 580;
+}
+
+.bk-magnetic-button > :is(a, button) {
+  display: block;
+  padding: 0;
+  background: none;
+  color: var(--words);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bk-magnetic-button > :is(a, button) > span {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 0 28px;
+  background-color: var(--back);
+  border-radius: inherit;
+  will-change: transform;
+}
+
+.bk-magnetic-button [data-label] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bk-magnetic-button > :is(a, button):focus-visible {
+  outline: 2px solid var(--back);
+  outline-offset: 4px;
+}
+
+.bk-magnetic-button > button:active > span {
+  filter: brightness(1.25);
+}
+
+.bk-magnetic-button > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

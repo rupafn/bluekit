@@ -1,5 +1,7 @@
 import { HOME } from "@/components/config";
 import library from "@/packages/bluekit/src/library.json";
+import { motion, motionShared } from "@/packages/bluekit/src/motion.ts";
+import type { MotionItem } from "@/packages/bluekit/src/types.ts";
 import { applyStyles, checkLine } from "@/packages/bluekit/src/styles.ts";
 import { applyParts, partsOf, type PartStyles } from "@/registry/parts";
 import { kinds, type KindId } from "@/registry/kinds";
@@ -11,6 +13,17 @@ const describe = (c: (typeof library.components)[number]) => ({
 const files = ({ id, kind }: { id: string; kind: string }) => ["css", "tsx"].map((ext) => ({
   path: `registry/components/${kinds[kind as KindId].folder}/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/bluekit/${id}.${ext}`,
 }));
+
+/** An animation, with the small files it shares. */
+const motionItem = (m: MotionItem, content: boolean) => ({
+  name: m.id, type: "registry:component", title: `${m.title} animation`, description: m.about, categories: ["motion", m.category], meta: { performance: m.performance, rendering: m.rendering, triggers: m.triggers },
+  files: [
+    ...m.shared.map((s) => ({ path: `registry/motion/${s}.tsx`, type: "registry:component", target: `components/bluekit/${s}.tsx`, ...(content ? { content: motionShared[s].tsx } : {}) })),
+    { path: `registry/motion/${m.category}/${m.id}/${m.id}.css`, type: "registry:file", target: `components/bluekit/${m.id}.css`, ...(content ? { content: m.css } : {}) },
+    { path: `registry/motion/${m.category}/${m.id}/${m.id}.tsx`, type: "registry:component", target: `components/bluekit/${m.id}.tsx`, ...(content ? { content: m.tsx } : {}) },
+  ],
+  ...(content ? { docs: m.usage } : {}),
+});
 
 /** Where each agent looks for skills. ~/ is the top of the project in shadcn. */
 const SKILL_FOLDERS: Record<string, string> = { "bluekit-skills": ".claude/skills", "bluekit-skills-codex": ".agents/skills", "bluekit-skills-grok": ".grok/skills" };
@@ -24,11 +37,13 @@ const skillItem = (name: string, content: boolean) => ({
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
-    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
+    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...motion.map((m) => motionItem(m, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
 
   const skill = name.replace(/\.json$/, "");
   if (Object.hasOwn(SKILL_FOLDERS, skill)) return Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });
 
+  const moving = motion.find((m) => `${m.id}.json` === name);
+  if (moving) return Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...motionItem(moving, true) });
   const component = library.components.find((c) => `${c.id}.json` === name);
   if (!component) return Response.json({ error: `There is no "${name}" here.` }, { status: 404 });
   let styles: Record<string, string> = {};

@@ -1,0 +1,27 @@
+.bk-morphing-logo {
+  display: inline-block;
+  width: 160px;
+  max-width: 100%;
+}
+
+.bk-morphing-logo svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.bk-morphing-logo > button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.bk-morphing-logo > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}

@@ -1,0 +1,64 @@
+@property --bk-logo-edge {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+.bk-logo-reveal {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.bk-logo-reveal :is(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+.bk-logo-reveal svg {
+  overflow: visible;
+}
+
+.bk-logo-reveal[data-stage="waiting"] > div {
+  opacity: 0;
+}
+
+.bk-logo-reveal[data-stage="playing"] [data-part] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bk-logo-reveal-part var(--time) var(--ease) calc(var(--wait) + var(--i) * var(--gap)) both;
+}
+
+.bk-logo-reveal[data-stage="playing"][data-effect="wipe"] > div {
+  mask-image: linear-gradient(var(--angle), #000000 calc(var(--bk-logo-edge) * 1.2 - 20%), #00000000 calc(var(--bk-logo-edge) * 1.2));
+  animation: bk-logo-reveal-edge var(--time) var(--ease) var(--wait) both;
+}
+
+.bk-logo-reveal[data-stage="playing"][data-effect="iris"] > div {
+  mask-image: radial-gradient(circle farthest-corner, #000000 calc(var(--bk-logo-edge) * 1.15 - 15%), #00000000 calc(var(--bk-logo-edge) * 1.15));
+  animation: bk-logo-reveal-edge var(--time) var(--ease) var(--wait) both;
+}
+
+.bk-logo-reveal[data-stage="playing"][data-effect="slats"] > div {
+  mask-image: repeating-linear-gradient(var(--angle), #000000 0 calc(var(--bk-logo-edge) * 0.125), #00000000 calc(var(--bk-logo-edge) * 0.125 + 0.4%) 12.6%);
+  animation: bk-logo-reveal-edge var(--time) var(--ease) var(--wait) both;
+}
+
+.bk-logo-reveal[data-paused] :is(div, [data-part]) {
+  animation-play-state: paused;
+}
+
+@keyframes bk-logo-reveal-edge {
+  from { --bk-logo-edge: 0%; }
+  to { --bk-logo-edge: 100%; }
+}
+
+@keyframes bk-logo-reveal-part {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(0.6); }
+  45% { opacity: 1; }
+}
+
+@media (scripting: none) {
+  .bk-logo-reveal > div {
+    opacity: 1 !important;
+  }
+}

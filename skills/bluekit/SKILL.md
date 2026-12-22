@@ -23,7 +23,7 @@ Your job is to make something that looks like a person designed it for this app.
 | Colour, borders, shadows, dark mode | `references/color.md` |
 | Headings, buttons, errors, empty screens | `references/words.md` |
 | Forms, inputs, buttons, keyboard use | `references/controls.md` |
-| Hover, loading, transitions | `references/motion.md` |
+| Hover, loading, transitions, animation | `references/motion.md` |
 
 For a whole page, read layout, type, color and words.
 
@@ -41,6 +41,7 @@ For a whole page, read layout, type, color and words.
 
 - New page: call `get_design_direction` and `recommend_components` first.
 - Page that exists: call `audit_ui` and `suggest_ui_improvements`. Show the plan, and change only what the person chooses.
+- Animation or effects: call `recommend_motion` first, and say why it fits. Add one only if the person wants it.
 - Finished: call `audit_ui` on the files you changed, and fix confirmed issues.
 - Moving files: always show `preview_restructuring` and wait for a clear yes.
 

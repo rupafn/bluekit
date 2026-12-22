@@ -1,0 +1,30 @@
+.bk-sticky-stack {
+  display: grid;
+  gap: var(--gap);
+}
+
+.bk-sticky-stack > div {
+  position: sticky;
+}
+
+.bk-sticky-stack > div[data-tall],
+.bk-sticky-stack[data-still] > div {
+  position: static;
+}
+
+.bk-sticky-stack > div > div {
+  --shade: 0;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  transform-origin: 50% 0;
+}
+
+.bk-sticky-stack > div > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #0C121C;
+  opacity: var(--shade);
+  pointer-events: none;
+}

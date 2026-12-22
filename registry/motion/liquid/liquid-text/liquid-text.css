@@ -1,0 +1,12 @@
+/* The padding gives the letters room to move. The margin takes it back, so your layout stays the same. */
+.bk-liquid-text {
+  position: relative;
+  display: inline-block;
+  margin: -0.2em;
+  padding: 0.2em;
+}
+
+/* The canvas draws these letters. They stay here so the text can be read out, searched and copied. */
+.bk-liquid-text[data-state="ready"] > span {
+  opacity: 0;
+}

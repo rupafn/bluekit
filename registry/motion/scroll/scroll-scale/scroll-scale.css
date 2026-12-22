@@ -1,0 +1,9 @@
+.bk-scroll-scale {
+  width: 100%;
+}
+
+.bk-scroll-scale > div {
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}

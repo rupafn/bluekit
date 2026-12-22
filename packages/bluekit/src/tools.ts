@@ -5,6 +5,8 @@ import * as code from "./intelligence/architecture/index.ts";
 import { LIMITS } from "./intelligence/design/audit/audit.ts";
 import type { AuditResult } from "./intelligence/design/audit/types.ts";
 import type { IssueType, Plan, ProjectManifest } from "./intelligence/architecture/types.ts";
+import { findMotion, motion, motionCategories } from "./motion.ts";
+import { motionBrief } from "./motion-brief.ts";
 import type { Baseline } from "./intelligence/architecture/validate.ts";
 import { readForAudit, readWorkspace, type WorkspaceOptions } from "./workspace.ts";
 
@@ -59,6 +61,35 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
     description: "Decide how a page should look and feel before building it: layout, density, type, colour roles, spacing, interaction and what to avoid, based on the product, page, audience and tone. Pass the project's own tokens so they're kept.",
     inputSchema: { productType: z.string().max(200).default("").describe("What it's for, such as “Clinic booking” or “Expense tracker”. Better than “SaaS”."), pageType: z.string().max(200).default(""), audience: z.string().max(200).default(""), tone: z.array(z.string().max(40)).max(6).default([]), existingDesignTokens: z.record(z.string(), z.unknown()).default({}), conventions: z.string().max(1000).optional().describe("Anything the project already does."), platform: z.string().max(60).default("web"), detailLevel: detail },
   }, ({ detailLevel, ...input }) => safely(() => answer(design.getDesignDirection({ ...input, detail: detailLevel }))));
+
+  /* ---------- Motion ---------- */
+
+  const category = z.enum(Object.keys(motionCategories) as [string, ...string[]]);
+  mcp.registerTool("search_motion", {
+    title: "Search animations", annotations: readOnly,
+    description: "Find BlueKit animations by plain words, such as “water ripple on a logo”, or by category. Leave everything out to list them all. If you need to know whether an animation suits the page, use recommend_motion.",
+    inputSchema: { query: z.string().max(300).default(""), category: category.optional(), trigger: z.enum([...new Set(motion.flatMap((m) => m.triggers))] as [string, ...string[]]).optional().describe("What starts it."), performance: z.enum(["low", "medium", "high"]).optional().describe("How much work it is for the device."), limit: z.number().int().min(1).max(60).default(12) },
+  }, ({ limit, ...input }) => safely(() => {
+    const found = design.searchMotion(input), whole = !input.query && !input.category && !input.trigger && !input.performance;
+    return answer({ total: found.length, animations: found.slice(0, whole ? 60 : limit).map(({ item: m }) => ({ id: m.id, name: m.name, about: m.about, category: m.category, triggers: m.triggers, performance: m.performance, drawnWith: m.rendering, uses: m.uses })), next: found.length ? "Call get_motion_component with an id for the files." : "Nothing fits those words. Try fewer, or call recommend_motion with what the page is for." });
+  }));
+
+  mcp.registerTool("get_motion_component", {
+    title: "Get an animation", annotations: readOnly,
+    description: "Get one BlueKit animation: its files, an example with your settings, every option, and its limits. Pass have with shared files the project already has, so they aren't sent again.",
+    inputSchema: { id: z.string().max(80).describe("Such as water-ripple."), settings: z.record(z.string(), z.unknown()).default({}).describe('Options for the example, such as { "intensity": 0.3 }.'), have: z.array(z.string().max(80)).max(10).default([]).describe("Shared files already in the project, such as motion-kit."), language: z.enum(["ts", "js"]).default("ts").describe("js if the project doesn't use TypeScript.") },
+  }, ({ id, settings, have, language }) => safely(() => {
+    const item = findMotion(id);
+    if (!item) { const near = design.searchMotion({ query: id.replace(/-/g, " ") }).slice(0, 3).map(({ item: m }) => m.id); throw new Error(`There's no animation called ${id}.${near.length ? ` Did you mean ${near.join(", ")}?` : " Call search_motion to see them."}`); }
+    const text = motionBrief(item, { language, values: settings, have });
+    return { content: [{ type: "text" as const, text }], structuredContent: { id: item.id, name: item.name, dependencies: item.dependencies, shared: item.shared, performance: item.performance } };
+  }));
+
+  mcp.registerTool("recommend_motion", {
+    title: "Recommend animations", annotations: readOnly,
+    description: "Decide whether a page should have animation, and which, from what the person asked for, the product, the page, the audience and the performance budget. It can say that none is needed. Use it before adding any animation.",
+    inputSchema: { request: z.string().max(600).default("").describe("What the person asked for, in their words."), productType: z.string().max(200).default("").describe("Such as “Perfume shop” or “Payroll dashboard”."), pageType: z.string().max(200).default(""), audience: z.string().max(200).default(""), tone: z.array(z.string().max(40)).max(6).default([]), brand: z.string().max(300).default("").describe("How the product already looks."), performanceBudget: z.enum(["low", "medium", "high"]).default("medium"), device: z.enum(["any", "phone", "desktop"]).default("any"), alreadyMoving: z.array(z.string().max(100)).max(10).default([]).describe("Animations the page already has."), limit: z.number().int().min(1).max(6).default(3) },
+  }, (input) => safely(() => answer(design.recommendMotion(input))));
 
   const auditInput = {
     files: fileList.optional().describe("The code to check. Add CSS files so colours and tokens are known."),

@@ -1,3 +1,4 @@
+import { motionAdvice } from "./motion.ts";
 import { kinds } from "../../catalog.ts";
 import { score, toSet } from "./match.ts";
 
@@ -146,6 +147,7 @@ export function getDesignDirection(input: DirectionInput) {
     spacing: { scale: spacingTokens(tokens) ?? [4, 8, 12, 16, 20, 24, 32, 40, 48, 64], source: spacingTokens(tokens) ? "The project's own scale." : "A starting point. Change it to suit the project.", guidance: [chosen.spacing, ...moods.flatMap((m) => m.tone.spacing ?? [])] },
     components: components.map((id) => ({ id, name: kinds[id].title, how: kinds[id].compose })),
     interaction: [...chosen.interaction, ...moods.flatMap((m) => m.tone.interaction ?? []), "Plan for loading, empty and error states with real content."],
+    motion: motionAdvice(`${productType} ${pageType}`),
     audience: people.slice(0, 2).map((p) => p.note),
     avoid: [...chosen.avoid, ...moods.flatMap((m) => m.tone.avoid ?? [])],
     why: [chosen.why, `These are design judgements based on what this kind of product is for. They aren't proven rules.`],

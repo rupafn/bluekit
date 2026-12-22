@@ -1,0 +1,56 @@
+/* Up and down, sideways and turning each take a different time. They almost never line up, so it doesn't look like a loop. */
+.bk-floating-image {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.bk-floating-image > span {
+  display: block;
+  animation: bk-floating-image-rise var(--time) ease-in-out infinite alternate;
+}
+
+.bk-floating-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  animation: bk-floating-image-drift calc(var(--time) * 1.37) ease-in-out infinite alternate, bk-floating-image-turn calc(var(--time) * 1.71) ease-in-out infinite alternate;
+}
+
+.bk-floating-image > i {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -9%;
+  height: 7%;
+  background: radial-gradient(closest-side, #0C121C59, #0C121C00);
+  animation: bk-floating-image-shadow var(--time) ease-in-out infinite alternate;
+}
+
+.bk-floating-image[data-paused] :is(span, img, i) {
+  animation-play-state: paused;
+}
+
+.bk-floating-image[data-still] :is(span, img, i) {
+  animation: none;
+}
+
+@keyframes bk-floating-image-rise {
+  from { translate: 0 calc(var(--range) / 2); }
+  to { translate: 0 calc(var(--range) / -2); }
+}
+
+@keyframes bk-floating-image-drift {
+  from { translate: calc(var(--drift) / -2) 0; }
+  to { translate: calc(var(--drift) / 2) 0; }
+}
+
+@keyframes bk-floating-image-turn {
+  from { rotate: calc(var(--rotate) * -1); }
+  to { rotate: var(--rotate); }
+}
+
+@keyframes bk-floating-image-shadow {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0.55; scale: 0.82; }
+}

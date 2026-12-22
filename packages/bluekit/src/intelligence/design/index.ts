@@ -3,6 +3,7 @@ export { FINDING_CATEGORIES } from "./audit/types.ts";
 export { RULES } from "./audit/rules.ts";
 export { getDesignDirection, products, pageKinds } from "./directions.ts";
 export { suggestImprovements } from "./improve.ts";
+export { motionContexts, motionFit, recommendMotion, searchMotion } from "./motion.ts";
 export { principleById, principles } from "./principles.ts";
 export { componentGuidance, getDesignGuidelines, guidanceText, recommendComponents } from "./recommend.ts";
 export { referenceById, references } from "./references.ts";

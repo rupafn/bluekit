@@ -31,6 +31,14 @@ export function Home() {
       </section>
 
       <section className="shelf">
+        <div><h2><Link href="/motion">Motion</Link></h2><p>40 animations to adjust and copy. Your agent also knows when a page is better without one.</p></div>
+        <ul className="ways">
+          <li><h3><Link href="/motion/water-ripple">Water that behaves like water</Link></h3><p>Ripples spread, cross and fade over your logo or photo.</p></li>
+          <li><h3><Link href="/motion/cursor-portrait">A portrait that looks at you</Link></h3><p>Nine pictures of your own, and it follows the pointer.</p></li>
+          <li><h3><Link href="/motion/pop-reveal">A small sign that it worked</Link></h3><p>For the moment something is paid, saved or sent.</p></li>
+        </ul>
+      </section>
+      <section className="shelf">
         <div><h2><Link href="/design">Design intelligence</Link></h2><p>Helps your agent choose a direction before it builds, and check the result after.</p></div>
         <ul className="ways">
           <li><h3><Link href="/design/directions">A direction that fits the product</Link></h3><p>A clinic, a shop and a code tool shouldn't look the same.</p></li>

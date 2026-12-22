@@ -1,0 +1,24 @@
+.bk-scroll-reveal > div[data-stage="waiting"] {
+  opacity: 0;
+}
+
+.bk-scroll-reveal > div[data-stage="in"] {
+  animation: bk-scroll-reveal var(--time) var(--ease) both;
+}
+
+.bk-scroll-reveal[data-paused] > div {
+  animation-play-state: paused;
+}
+
+@keyframes bk-scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+@media (scripting: none) {
+  .bk-scroll-reveal > div {
+    opacity: 1 !important;
+  }
+}

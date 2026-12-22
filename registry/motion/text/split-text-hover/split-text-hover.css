@@ -1,0 +1,9 @@
+.bk-split-text-hover {
+  position: relative;
+  cursor: default;
+}
+
+.bk-split-text-hover i {
+  display: inline-block;
+  font: inherit;
+}

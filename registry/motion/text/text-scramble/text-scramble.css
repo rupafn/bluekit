@@ -1,0 +1,36 @@
+.bk-text-scramble {
+  position: relative;
+}
+
+/* The real letter keeps its place, so nothing on the page moves while the others change. */
+.bk-text-scramble i {
+  position: relative;
+  display: inline-block;
+  font: inherit;
+}
+
+.bk-text-scramble b {
+  font: inherit;
+}
+
+.bk-text-scramble i[data-now] > b {
+  opacity: 0;
+}
+
+.bk-text-scramble i[data-now]::after {
+  content: attr(data-now);
+  position: absolute;
+  inset: 0 -0.5em;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.bk-text-scramble[data-stage="waiting"] b {
+  opacity: 0;
+}
+
+@media (scripting: none) {
+  .bk-text-scramble b {
+    opacity: 1 !important;
+  }
+}

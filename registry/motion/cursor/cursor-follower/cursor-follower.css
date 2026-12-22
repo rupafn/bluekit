@@ -1,0 +1,33 @@
+.bk-cursor-follower {
+  position: relative;
+  overflow: hidden;
+}
+
+.bk-cursor-follower > div[aria-hidden]:last-child {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  transform: scale(0);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.bk-cursor-follower > div[aria-hidden]:last-child > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.bk-cursor-follower span[data-kind="dot"] {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.bk-cursor-follower span[data-kind="words"] {
+  padding: 7px 14px;
+  border-radius: 18px;
+}

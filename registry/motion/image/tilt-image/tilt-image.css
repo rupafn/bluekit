@@ -1,0 +1,19 @@
+.bk-tilt-image {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.bk-tilt-image > div {
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 40px -26px #0C121C73;
+}
+
+.bk-tilt-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

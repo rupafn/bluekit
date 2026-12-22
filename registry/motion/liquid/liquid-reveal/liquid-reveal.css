@@ -1,0 +1,35 @@
+.bk-liquid-reveal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 280px;
+  color: #F4F7F6;
+  font-size: clamp(40px, 11vw, 120px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bk-liquid-reveal > img {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+/* The canvas draws the same words, so these only stay for screen readers and copying. */
+.bk-liquid-reveal:is([data-state="ready"], [data-state="loading"]) > :is(img, span) {
+  opacity: 0;
+}
+
+@media (scripting: none) {
+  .bk-liquid-reveal > :is(img, span) {
+    opacity: 1 !important;
+  }
+}
