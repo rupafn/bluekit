@@ -1,0 +1,61 @@
+.uw-roll-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 9px 18px;
+  background-color: #1D3FAF;
+  background-image: none;
+  box-shadow: none;
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.uw-roll-button > span {
+  position: relative;
+  transition: transform 280ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.uw-roll-button > span[data-text]::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 0;
+}
+
+.uw-roll-button:hover > span[data-text] {
+  transform: translateY(calc(-100% - 18px));
+}
+
+.uw-roll-button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.uw-roll-button:focus-visible {
+  outline: 2px solid #1D3FAF;
+  outline-offset: 2px;
+}
+
+.uw-roll-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-roll-button,
+  .uw-roll-button *,
+  .uw-roll-button::before,
+  .uw-roll-button::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "uiwise",
+  "version": "0.1.0",
+  "description": "Pick any element in your running app, swap it for a UIWise component or adjust it, and let your coding agent change the code.",
+  "type": "module",
+  "bin": {
+    "uiwise": "bin/uiwise.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skill"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

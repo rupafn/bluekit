@@ -1,0 +1,49 @@
+.uw-solid-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 9px 16px;
+  background-color: #18181B;
+  background-image: none;
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 #FFFFFF2E, 0 1px 2px #00000033;
+  transition: filter 140ms;
+}
+
+.uw-solid-button:hover {
+  transform: none;
+  box-shadow: inset 0 1px 0 #FFFFFF2E, 0 1px 2px #00000033;
+  filter: brightness(1.35);
+}
+
+.uw-solid-button:active {
+  filter: brightness(0.85);
+}
+
+.uw-solid-button:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.uw-solid-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-solid-button,
+  .uw-solid-button *,
+  .uw-solid-button::before,
+  .uw-solid-button::after {
+    transition: none;
+  }
+}

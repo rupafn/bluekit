@@ -1,0 +1,58 @@
+.uw-bare-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 9px 4px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  color: #18181B;
+  border: 0;
+  border-radius: 4px;
+}
+
+.uw-bare-button::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px 6px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms;
+}
+
+.uw-bare-button:hover::after {
+  transform: scaleX(1);
+}
+
+.uw-bare-button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.uw-bare-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.uw-bare-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-bare-button,
+  .uw-bare-button *,
+  .uw-bare-button::before,
+  .uw-bare-button::after {
+    transition: none;
+  }
+}

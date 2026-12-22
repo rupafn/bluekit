@@ -1,0 +1,59 @@
+.uw-copy-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 7px 12px;
+  background-color: #F1F1F3;
+  background-image: none;
+  box-shadow: none;
+  color: #18181B;
+  border: 0;
+  border-radius: 7px;
+  transition: filter 140ms;
+}
+
+.uw-copy-action:hover {
+  transform: none;
+  box-shadow: none;
+  filter: brightness(0.96);
+}
+
+.uw-copy-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.uw-copy-action path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 260ms;
+}
+
+.uw-copy-action path[data-on] {
+  stroke-dashoffset: 0;
+}
+
+.uw-copy-action:focus-visible {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+.uw-copy-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-copy-action,
+  .uw-copy-action *,
+  .uw-copy-action::before {
+    transition-duration: 0s;
+  }
+}

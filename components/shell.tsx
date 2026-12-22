@@ -1,0 +1,42 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { itemsOf } from "../registry";
+import { kinds, type KindId } from "../registry/kinds";
+
+export function Mark() {
+  return (
+    <svg className="mark" viewBox="0 0 22 22" aria-hidden="true">
+      <rect x="3" y="3" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      {[[0, 0], [16, 0], [0, 16], [16, 16]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="6" height="6" fill="var(--pick)" />)}
+    </svg>
+  );
+}
+export function Shell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="nav">
+        <Link href="/" className="brand"><Mark /> UIWise</Link>
+        <nav aria-label="Main">
+          <Link href="/components">Components</Link>
+          <Link href="/connect">Connect<span className="wide-only"> your agent</span></Link>
+        </nav>
+      </header>
+      <main id="main">{children}</main>
+      <footer className="foot"><span>UIWise</span><span>Components you can change in the app you already have.</span></footer>
+    </>
+  );
+}
+export function Library({ here, children }: { here?: KindId; children: ReactNode }) {
+  return (
+    <div className="library">
+      <nav className="side" aria-label="Components">
+        <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
+        {(Object.keys(kinds) as KindId[]).map((id) => (
+          <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} <small>{itemsOf(id).length}</small></Link>
+        ))}
+      </nav>
+      <div className="page">{children}</div>
+    </div>
+  );
+}
