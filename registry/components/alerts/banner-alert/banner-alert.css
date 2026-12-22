@@ -1,4 +1,4 @@
-.uw-banner-alert {
+.bk-banner-alert {
   --tone-back: #18181B;
   --tone-text: #FFFFFF;
   --tone-mark: #9DB8FF;
@@ -15,42 +15,42 @@
   line-height: 22px;
 }
 
-.uw-banner-alert[data-tone="success"] {
+.bk-banner-alert[data-tone="success"] {
   --tone-back: #0C4435;
   --tone-text: #FFFFFF;
   --tone-mark: #8FE3C4;
 }
 
-.uw-banner-alert[data-tone="warning"] {
+.bk-banner-alert[data-tone="warning"] {
   --tone-back: #FFDF5D;
   --tone-text: #2E2400;
   --tone-mark: #2E2400;
 }
 
-.uw-banner-alert[data-tone="error"] {
+.bk-banner-alert[data-tone="error"] {
   --tone-back: #A3201A;
   --tone-text: #FFFFFF;
   --tone-mark: #FFFFFF;
 }
 
-.uw-banner-alert svg {
+.bk-banner-alert svg {
   flex: none;
   width: 20px;
   height: 20px;
   color: var(--tone-mark);
 }
 
-.uw-banner-alert .uw-alert-words {
+.bk-banner-alert .bk-alert-words {
   flex: 1;
   min-width: 0;
 }
 
-.uw-banner-alert .uw-alert-title {
+.bk-banner-alert .bk-alert-title {
   display: block;
   font-weight: 600;
 }
 
-.uw-banner-alert .uw-alert-close {
+.bk-banner-alert .bk-alert-close {
   flex: none;
   display: grid;
   place-items: center;
@@ -65,21 +65,21 @@
   cursor: pointer;
 }
 
-.uw-banner-alert .uw-alert-close:hover {
+.bk-banner-alert .bk-alert-close:hover {
   background-color: #7F7F8A2B;
 }
 
-.uw-banner-alert .uw-alert-close:focus-visible {
+.bk-banner-alert .bk-alert-close:focus-visible {
   outline: 2px solid currentColor;
 }
 
-.uw-banner-alert .uw-alert-close svg {
+.bk-banner-alert .bk-alert-close svg {
   width: 14px;
   height: 14px;
   color: inherit;
 }
 
-.uw-banner-alert .uw-alert-title {
+.bk-banner-alert .bk-alert-title {
   display: inline;
   margin-right: 8px;
 }

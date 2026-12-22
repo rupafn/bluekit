@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export { Connect as default } from "@/views/connect";
-export const metadata: Metadata = { title: "Connect your agent" };
+/** The old address. */
+export default function Page() {
+  redirect("/docs/connect");
+}

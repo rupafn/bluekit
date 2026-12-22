@@ -1,17 +1,17 @@
-// 1. Turns registry/ into packages/uiwise/src/library.json, which the website,
+// 1. Turns registry/ and skills/ into packages/bluekit/src/library.json, which the website,
 //    the install links, the MCP server and the in-app panel all read.
-// 2. Compiles the MCP server and the panel into packages/uiwise/bin/uiwise.mjs.
+// 2. Compiles the MCP server and the panel into packages/bluekit/bin/bluekit.mjs.
 import { build, type Plugin } from "esbuild";
 import prettier from "prettier";
 import { transform } from "sucrase";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import type { KindId, Library, LibraryComponent, PanelData } from "../packages/uiwise/src/types.ts";
+import type { KindId, Library, LibraryComponent, PanelData } from "../packages/bluekit/src/types.ts";
 
 type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
 
-const PACKAGE = "packages/uiwise";
-const CACHE = "node_modules/.cache/uiwise-registry.mjs";
+const PACKAGE = "packages/bluekit";
+const CACHE = "node_modules/.cache/bluekit-registry.mjs";
 mkdirSync("node_modules/.cache", { recursive: true });
 
 await build({
@@ -29,12 +29,14 @@ async function toJavaScript(tsx: string) {
   return prettier.format(code, { parser: "babel", printWidth: 140 });
 }
 const components: LibraryComponent[] = await Promise.all(items.map(async ({ id, name, kind, note, sample, render, usage }) => ({
-  id, name, kind, note, className: `uw-${id}`, css: read(kind, id, "css"), tsx: read(kind, id, "tsx"), jsx: await toJavaScript(read(kind, id, "tsx")), usage: usage(sample),
+  id, name, kind, note, className: `bk-${id}`, css: read(kind, id, "css"), tsx: read(kind, id, "tsx"), jsx: await toJavaScript(read(kind, id, "tsx")), usage: usage(sample),
   html: renderToStaticMarkup(render({ ...sample, label: "{{label}}", body: sample.body && "{{body}}", id: kind === "input" ? "{{id}}" : undefined })),
 })));
 const library: Library = {
   kinds: Object.fromEntries(Object.entries(kinds).map(([id, k]) => [id, { title: k.title, advice: k.ai.join(" ") }])) as Library["kinds"],
   components,
+  skills: ["SKILL.md", ...readdirSync("skills/bluekit/references").sort().map((file) => `references/${file}`)]
+    .map((path) => ({ path, content: readFileSync(`skills/bluekit/${path}`, "utf8") })),
 };
 writeFileSync(`${PACKAGE}/src/library.json`, JSON.stringify(library, null, 2) + "\n");
 
@@ -54,8 +56,8 @@ const virtualPanel: Plugin = {
   },
 };
 await build({
-  entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/bin/uiwise.mjs`,
+  entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/bin/bluekit.mjs`,
   bundle: true, packages: "external", platform: "node", format: "esm", target: "node20", logLevel: "error",
-  loader: { ".md": "text" }, plugins: [virtualPanel],
+  plugins: [virtualPanel],
 });
-console.log(`Built ${components.length} components, the panel and the MCP server.`);
+console.log(`Built ${components.length} components, the skills, the panel and the MCP server.`);

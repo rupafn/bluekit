@@ -1,4 +1,4 @@
-.uw-soft-button {
+.bk-soft-button {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -19,27 +19,27 @@
   transition: filter 140ms;
 }
 
-.uw-soft-button:hover {
+.bk-soft-button:hover {
   transform: none;
   box-shadow: none;
   filter: brightness(0.95);
 }
 
-.uw-soft-button:focus-visible {
+.bk-soft-button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-.uw-soft-button:disabled {
+.bk-soft-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-soft-button,
-  .uw-soft-button *,
-  .uw-soft-button::before,
-  .uw-soft-button::after {
+  .bk-soft-button,
+  .bk-soft-button *,
+  .bk-soft-button::before,
+  .bk-soft-button::after {
     transition: none;
   }
 }

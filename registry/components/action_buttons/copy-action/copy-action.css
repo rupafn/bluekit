@@ -1,4 +1,4 @@
-.uw-copy-action {
+.bk-copy-action {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -19,41 +19,41 @@
   transition: filter 140ms;
 }
 
-.uw-copy-action:hover {
+.bk-copy-action:hover {
   transform: none;
   box-shadow: none;
   filter: brightness(0.96);
 }
 
-.uw-copy-action svg {
+.bk-copy-action svg {
   width: 16px;
   height: 16px;
 }
 
-.uw-copy-action path {
+.bk-copy-action path {
   stroke-dasharray: 60;
   stroke-dashoffset: 60;
   transition: stroke-dashoffset 260ms;
 }
 
-.uw-copy-action path[data-on] {
+.bk-copy-action path[data-on] {
   stroke-dashoffset: 0;
 }
 
-.uw-copy-action:focus-visible {
+.bk-copy-action:focus-visible {
   outline: 2px solid #18181B;
   outline-offset: 2px;
 }
 
-.uw-copy-action:disabled {
+.bk-copy-action:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-copy-action,
-  .uw-copy-action *,
-  .uw-copy-action::before {
+  .bk-copy-action,
+  .bk-copy-action *,
+  .bk-copy-action::before {
     transition-duration: 0s;
   }
 }

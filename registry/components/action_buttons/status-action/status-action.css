@@ -1,4 +1,4 @@
-.uw-status-action {
+.bk-status-action {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -19,22 +19,22 @@
   transition: filter 140ms;
 }
 
-.uw-status-action:hover {
+.bk-status-action:hover {
   transform: none;
   box-shadow: none;
   filter: brightness(1.35);
 }
 
-.uw-status-action[data-state="working"] {
+.bk-status-action[data-state="working"] {
   cursor: progress;
 }
 
-.uw-status-action .uw-words {
+.bk-status-action .bk-words {
   display: grid;
   justify-content: inherit;
 }
 
-.uw-status-action .uw-words > span {
+.bk-status-action .bk-words > span {
   grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
@@ -46,44 +46,44 @@
   transition: opacity 180ms, transform 180ms;
 }
 
-.uw-status-action .uw-words > span[data-on] {
+.bk-status-action .bk-words > span[data-on] {
   visibility: visible;
   opacity: 1;
   transform: none;
 }
 
-.uw-status-action .uw-spin {
+.bk-status-action .bk-spin {
   width: 14px;
   height: 14px;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
-  animation: uw-spin 700ms linear infinite;
+  animation: bk-spin 700ms linear infinite;
 }
 
-.uw-status-action svg {
+.bk-status-action svg {
   width: 16px;
   height: 16px;
 }
 
-@keyframes uw-spin {
+@keyframes bk-spin {
   to { transform: rotate(360deg); }
 }
 
-.uw-status-action:focus-visible {
+.bk-status-action:focus-visible {
   outline: 2px solid #18181B;
   outline-offset: 2px;
 }
 
-.uw-status-action:disabled {
+.bk-status-action:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-status-action,
-  .uw-status-action *,
-  .uw-status-action::before {
+  .bk-status-action,
+  .bk-status-action *,
+  .bk-status-action::before {
     transition-duration: 0s;
   }
 }

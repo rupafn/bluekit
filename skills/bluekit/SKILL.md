@@ -1,0 +1,54 @@
+---
+name: bluekit
+description: Design rules for building or changing web pages, screens and components. Use for any task that affects how something looks or reads, including new pages, redesigns, forms, buttons and "make this look better".
+---
+
+# BlueKit design skills
+
+Your job is to make something that looks like a person designed it for this app. Most generated pages look alike because they start from the same template. Start from the app and its content instead.
+
+## Before you write code
+
+1. Look at the app. Find its fonts, colours, spacing, corner sizes and existing components. Use them.
+2. Read `references/brand.md` if it exists. Its rules come before the ones here.
+3. Get the real content. Use words, prices and data from the project or the person. If something important is missing, ask. Don't invent customers, quotes or numbers.
+4. Say in one sentence what this page must help someone do. Give that the most space.
+
+## Read the parts you need
+
+| Working on | Read |
+| --- | --- |
+| Page structure, spacing, cards, grids | `references/layout.md` |
+| Fonts, sizes, headings | `references/type.md` |
+| Colour, borders, shadows, dark mode | `references/color.md` |
+| Headings, buttons, errors, empty screens | `references/words.md` |
+| Forms, inputs, buttons, keyboard use | `references/controls.md` |
+| Hover, loading, transitions | `references/motion.md` |
+
+For a whole page, read layout, type, color and words.
+
+## Never do these
+
+- A small label above a heading, such as "OUR FEATURES". Write a better heading.
+- A thick coloured border down the left of a card.
+- A centred headline, a line of grey text, two buttons, then three equal cards with icons.
+- Purple or blue gradients, gradient text, glowing blobs or glass panels.
+- An orange and cream palette, or the Inter font, unless the app already uses them.
+- Emoji as icons.
+- Every section fading in as you scroll.
+
+## If BlueKit is connected
+
+Call `search_components` before you write a button, input or alert yourself. Use `get_component` with styles that match the app.
+
+## Check before you finish
+
+Look at the page if you can, at 1280px and 360px wide. Fix what fails, then say what you checked.
+
+- One main button on each screen.
+- Someone can tell what the page is for in five seconds.
+- Text contrast is at least 4.5 to 1.
+- Everything works with a keyboard, and you can see where the focus is.
+- Nothing overflows at 360px, with long words and real data.
+- Loading, empty and error states exist.
+- Nothing from "Never do these" is left.

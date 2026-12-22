@@ -44,7 +44,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .stage[data-single] .spot[data-kind="alert"] > div { width: 100%; display: grid; }
 .stage[data-single] .spot[data-kind="input"] { width: min(100%, 340px); }
 .scene .spot[data-kind="input"] { margin-bottom: 24px; }
-.spot .uw-toast-alert { justify-self: center; }
+.spot .bk-toast-alert { justify-self: center; }
 .spot::after { content: ""; position: absolute; inset: -6px; border: 1.5px solid transparent; pointer-events: none; }
 .scene .spot:hover::after { border-color: #1769E066; }
 .spot[data-picked]::after { border-color: var(--pick) !important; background:
@@ -126,13 +126,33 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 #for-your-agent > p { max-width: 68ch; margin: 0 0 24px; }
 .ask { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; padding: 14px 14px 14px 18px; background: var(--wash); border: 1px solid var(--line); border-radius: 12px; }
 .ask p { flex: 1; min-width: 0; padding-block: 3px; }
-.ask .uw-copy-action { flex: none; background-color: #FFF; font-size: 14px; }
+.ask .bk-copy-action { flex: none; background-color: #FFF; font-size: 14px; }
+.doc { max-width: 780px; }
+.doc h2 { font-size: 26px; margin: 60px 0 18px; }
+.doc p { max-width: 68ch; margin: 0 0 14px; }
+.doc p.lead { margin: 14px 0 0; }
+.doc .code { margin: 14px 0 18px; }
+.doc :not(pre) > code { background: var(--wash); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.doc > ul:not(.ways) { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 6px; }
+.doc .ask p { margin: 0; }
+.doc .notes { margin-bottom: 20px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding: 0 0 26px 52px; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #C4C4CC; border-radius: 8px; font-weight: 600; font-size: 15px; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 6px; width: 1px; background: var(--line); }
+.steps h3 { font-size: 19px; line-height: 28px; margin-bottom: 8px; }
+.ways { list-style: none; margin: 44px 0 0; padding: 0; }
+.ways li { padding: 24px 0; border-top: 1px solid var(--line); }
+.ways li:last-child { border-bottom: 1px solid var(--line); }
+.doc .ways h2 { font-size: 24px; margin: 0 0 8px; }
+.ways p { color: var(--soft); }
+.doc .ways .time { color: var(--ink); margin: 0; }
 .related a { font-weight: 600; text-underline-offset: 3px; }
 .page { padding: 44px 32px 96px 24px; min-width: 0; }
-.page h1, .guide h1 { font-size: 44px; letter-spacing: -0.04em; }
+.page h1 { font-size: 44px; letter-spacing: -0.04em; }
 .lead { font-size: 18px; color: var(--soft); max-width: 62ch; margin: 14px 0 32px; }
 .group { margin-top: 52px; }
-.group h2, .after h2, .guide h2 { font-size: 24px; margin-bottom: 16px; }
+.group h2, .after h2 { font-size: 24px; margin-bottom: 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .grid[data-kind="alert"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .grid figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
@@ -143,10 +163,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .grid strong { display: block; color: var(--ink); font-weight: 600; }
 .install-line { display: flex; align-items: center; gap: 12px; margin: -8px 0 24px; padding: 7px 7px 7px 18px; background: var(--wash); border: 1px solid var(--line); border-radius: 12px; }
 .install-line code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; line-height: 34px; scrollbar-width: none; }
-.install-line .uw-copy-action { flex: none; background-color: #FFF; font-size: 14px; }
+.install-line .bk-copy-action { flex: none; background-color: #FFF; font-size: 14px; }
 .after { margin-top: 48px; max-width: 860px; }
 .after > p { color: var(--soft); margin: -8px 0 16px; }
-.after ul, .guide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.after ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .props { margin: 0; border-top: 1px solid var(--line); }
 .props > div { display: grid; grid-template-columns: 220px 1fr; gap: 4px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .props dd { margin: 0; }
@@ -155,11 +175,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .code { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .code-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .code-top .seg { overflow-x: auto; }
-.code-top .uw-copy-action { flex: none; }
+.code-top .bk-copy-action { flex: none; }
 .code pre { margin: 0; padding: 18px; overflow: auto; max-height: 460px; line-height: 1.6; background: var(--wash); }
-.guide { max-width: 800px; margin: 0 auto; padding: 64px 32px 96px; }
-.guide h2 { margin-top: 52px; }
-.guide p:not(.lead) { margin: 12px 0; }
 
 @media (max-width: 1180px) {
   .library[data-aside] { grid-template-columns: 200px minmax(0, 1fr); }
@@ -186,16 +203,18 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   .page { padding: 32px 20px 72px; }
 }
 @media (max-width: 640px) {
-  .nav, .hero, .wide, .how, .shelf, .guide, .foot { padding-inline: 20px; }
+  .steps > li { padding-left: 0; }
+  .steps > li::after { display: none; }
+  .steps > li::before { position: static; margin-bottom: 10px; }
+  .nav, .hero, .wide, .how, .shelf, .foot { padding-inline: 20px; }
   .shelf::before { inset-inline: 20px; }
-  .wide-only { display: none; }
   .nav { gap: 18px; }
   .nav nav { gap: 16px; margin-left: auto; font-size: 15px; }
   .stage { padding: 52px 18px; }
   .scene { padding: 24px 20px; }
   .how ol, .shelf-items:is([data-kind="alert"], [data-kind="input"]) { grid-template-columns: minmax(0, 1fr); }
-  .page h1, .guide h1 { font-size: 36px; }
+  .page h1 { font-size: 36px; }
   .props > div { grid-template-columns: 1fr; }
   .tune input[type="text"] { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .uw-spin { animation-duration: 3s !important; } .uw-alert-time { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bk-spin { animation-duration: 3s !important; } .bk-alert-time { display: none !important; } }

@@ -22,9 +22,9 @@ export function ConfirmAction({ onAction, confirmText = "Yes, I'm sure", classNa
   }
 
   return (
-    <button type="button" {...props} className={`uw-confirm-action ${className}`.trim()} data-asking={asking || undefined}
+    <button type="button" {...props} className={`bk-confirm-action ${className}`.trim()} data-asking={asking || undefined}
       onClick={click} onBlur={() => setAsking(false)} onKeyDown={(e) => e.key === "Escape" && setAsking(false)}>
-      <span className="uw-words" aria-live="polite">
+      <span className="bk-words" aria-live="polite">
         <span data-label data-on={!asking || undefined}>{children}</span>
         <span data-on={asking || undefined}>{confirmText}</span>
       </span>

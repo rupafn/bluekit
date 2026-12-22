@@ -18,10 +18,10 @@ export function BasicInput({ label, hideLabel, hint, error, id, className = "", 
   const note = error || hint;
 
   return (
-    <div className={`uw-basic-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
-      <label className="uw-basic-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
-      <input className="uw-basic-input" id={field} aria-invalid={error ? true : undefined} aria-describedby={note ? `${field}-note` : undefined} {...props} />
-      {note && <p className="uw-basic-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
+    <div className={`bk-basic-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
+      <label className="bk-basic-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
+      <input className="bk-basic-input" id={field} aria-invalid={error ? true : undefined} aria-describedby={note ? `${field}-note` : undefined} {...props} />
+      {note && <p className="bk-basic-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
     </div>
   );
 }

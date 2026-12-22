@@ -31,10 +31,10 @@ export function StatusAction({ onAction, workingText = "Saving", doneText = "Sav
   }
 
   return (
-    <button type="button" {...props} className={`uw-status-action ${className}`.trim()} data-state={state} aria-disabled={state === "working" || undefined} onClick={run}>
-      <span className="uw-words" aria-live="polite">
+    <button type="button" {...props} className={`bk-status-action ${className}`.trim()} data-state={state} aria-disabled={state === "working" || undefined} onClick={run}>
+      <span className="bk-words" aria-live="polite">
         <span data-label data-on={state === "idle" || undefined}>{children}</span>
-        <span data-on={state === "working" || undefined}><i className="uw-spin" aria-hidden="true" />{workingText}</span>
+        <span data-on={state === "working" || undefined}><i className="bk-spin" aria-hidden="true" />{workingText}</span>
         <span data-on={state === "done" || undefined}>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
           {doneText}

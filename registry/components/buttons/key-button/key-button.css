@@ -1,4 +1,4 @@
-.uw-key-button {
+.bk-key-button {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -19,32 +19,32 @@
   transition: transform 80ms, box-shadow 80ms;
 }
 
-.uw-key-button:hover {
+.bk-key-button:hover {
   transform: none;
   box-shadow: 0 3px 0 #C4C4CC;
   filter: brightness(0.98);
 }
 
-.uw-key-button:active {
+.bk-key-button:active {
   transform: translateY(3px);
   box-shadow: 0 0 0 #C4C4CC;
 }
 
-.uw-key-button:focus-visible {
+.bk-key-button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-.uw-key-button:disabled {
+.bk-key-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-key-button,
-  .uw-key-button *,
-  .uw-key-button::before,
-  .uw-key-button::after {
+  .bk-key-button,
+  .bk-key-button *,
+  .bk-key-button::before,
+  .bk-key-button::after {
     transition: none;
   }
 }

@@ -22,6 +22,8 @@ export type LibraryComponent = {
 export type Library = {
   kinds: Record<KindId, { title: string; advice: string }>;
   components: LibraryComponent[];
+  /** The design rules in skills/bluekit. SKILL.md comes first. */
+  skills: { path: string; content: string }[];
 };
 
 /** What we know about the element the person picked. */
@@ -48,7 +50,7 @@ export type SavedChange = Change & { id: number; status: Status; summary: string
 
 /** What the panel hears back from the bridge. */
 export type SentChange = Pick<SavedChange, "id" | "status" | "summary" | "component"> & { text: string; tag: string };
-export type BridgeStatus = { uiwise: true; agent: boolean; listening: boolean; changes: SentChange[] };
+export type BridgeStatus = { bluekit: true; agent: boolean; listening: boolean; changes: SentChange[] };
 
 /** Built into the panel script by scripts/build.ts. */
 export type PanelData = {

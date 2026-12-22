@@ -1,5 +1,5 @@
 {
-  "name": "uiwise-site",
+  "name": "bluekit-site",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "build": "npm run library && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "npm run library && npm run typecheck && npm test -w uiwise"
+    "test": "npm run library && npm run typecheck && npm test -w bluekit"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

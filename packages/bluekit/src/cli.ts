@@ -5,12 +5,11 @@ import { existsSync } from "node:fs";
 import { z } from "zod";
 import { ensureBridge } from "./bridge.ts";
 import { brief, filesFor } from "./brief.ts";
-import { componentName, components, find, kinds } from "./catalog.ts";
+import { componentName, components, find, kinds, skills } from "./catalog.ts";
 import type { Language, SavedChange } from "./types.ts";
 import panel from "virtual:panel";
-import guidelines from "../skill/SKILL.md";
 
-const port = Number(process.env.UIWISE_PORT) || 4747;
+const port = Number(process.env.BLUEKIT_PORT) || 4747;
 /** Agents usually start the server in the project folder, so look there. */
 const detected: Language = existsSync("package.json") && !existsSync("tsconfig.json") ? "js" : "ts";
 const language = z.enum(["ts", "js"]).default(detected).describe("js if the project doesn't use TypeScript.");
@@ -20,7 +19,7 @@ const failed = (error: unknown) => ({ ...text((error as Error).message), isError
 
 if (process.argv[2] === "bridge") {
   const server = await ensureBridge(port, panel);
-  console.log(server ? `UIWise is running at http://localhost:${port}` : "UIWise is already running.");
+  console.log(server ? `BlueKit is running at http://localhost:${port}` : "BlueKit is already running.");
 } else {
   const ask = async <T = unknown>(path: string, body: object = {}): Promise<T> => {
     await ensureBridge(port, panel);
@@ -29,34 +28,34 @@ if (process.argv[2] === "bridge") {
     if (!response.ok) throw new Error(data.error);
     return data;
   };
-  const tag = `<script src="http://localhost:${port}/uiwise.js" async></script>`;
+  const tag = `<script src="http://localhost:${port}/bluekit.js" async></script>`;
 
   const mcp = new McpServer(
-    { name: "uiwise", version: "0.1.0" },
-    { instructions: "UIWise lets a person pick elements in their running app and swap or restyle them. When they say to apply their UIWise changes, call get_changes, edit the source for each one, then call finish_change. When they say to watch UIWise, call get_changes with wait_seconds 50 and keep calling it after each round until they stop you." },
+    { name: "bluekit", version: "0.1.0" },
+    { instructions: "Before you build or change a page, call get_guidelines and follow it. BlueKit also lets a person pick elements in their running app and swap or restyle them. When they say to apply their BlueKit changes, call get_changes, edit the source for each one, then call finish_change. When they say to watch BlueKit, call get_changes with wait_seconds 50 and keep calling it after each round until they stop you." },
   );
 
   mcp.registerTool("get_changes", {
     title: "Get changes",
-    description: "Get the changes the person made in the UIWise panel, with the component files to add. Set wait_seconds to wait for the next one.",
+    description: "Get the changes the person made in the BlueKit panel, with the component files to add. Set wait_seconds to wait for the next one.",
     inputSchema: { wait_seconds: z.number().min(0).max(50).default(0), language },
   }, async ({ wait_seconds, language }) => {
     try {
       const { changes } = await ask<{ changes: SavedChange[] }>("/agent/take", { wait: wait_seconds });
-      if (!changes.length) return text(wait_seconds ? "No changes yet. Call get_changes again to keep watching." : "No changes are waiting. Ask the person to pick something in the UIWise panel and choose Send to agent.");
+      if (!changes.length) return text(wait_seconds ? "No changes yet. Call get_changes again to keep watching." : "No changes are waiting. Ask the person to pick something in the BlueKit panel and choose Send to agent.");
       return text(`${changes.map((change) => brief(change, language)).join("\n\n==========\n\n")}\n\nAfter each change, call finish_change with its number.`);
     } catch (error) { return failed(error); }
   });
 
   mcp.registerTool("finish_change", {
     title: "Finish a change",
-    description: "Tell the UIWise panel that a change is in the code, or that it couldn't be made.",
+    description: "Tell the BlueKit panel that a change is in the code, or that it couldn't be made.",
     inputSchema: { id: z.number().int(), summary: z.string().describe("One short sentence, naming the file."), done: z.boolean().default(true) },
   }, async (input) => { try { await ask("/agent/finish", input); return text("Noted."); } catch (error) { return failed(error); } });
 
   mcp.registerTool("search_components", {
     title: "Search components",
-    description: "Find UIWise components by kind or by words.",
+    description: "Find BlueKit components by kind or by words.",
     inputSchema: { query: z.string().default(""), kind: z.enum(["button", "action-button", "alert", "input"]).optional() },
     annotations: { readOnlyHint: true },
   }, async ({ query, kind }) => {
@@ -75,15 +74,21 @@ if (process.argv[2] === "bridge") {
 
   mcp.registerTool("get_setup", {
     title: "Get setup",
-    description: "How to add the UIWise panel to this project.",
+    description: "How to add the BlueKit panel to this project.",
     annotations: { readOnlyHint: true },
-  }, async () => text(`Load this script only in development:\n\n${tag}\n\nNext.js (app/layout.tsx, inside <body>):\n{process.env.NODE_ENV === "development" && ${tag.replace("></script>", " />")}}\n\nVite (index.html, inside <body>): add the script tag, and make sure it isn't in the production build.\n\nPlain HTML with no build step (end of <body>), so that it never loads on the live site:\n<script>if (/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("script"), { src: "http://localhost:${port}/uiwise.js" }));</script>\n\nThen reload the app. The panel opens from the UIWise button at the bottom right.\n\nIt works with any React framework that runs in a browser: Next.js, Vite, React Router, Astro and others. It also works on plain HTML pages. The components use HTML and CSS, so don't add them to React Native screens.`));
+  }, async () => text(`Load this script only in development:\n\n${tag}\n\nNext.js (app/layout.tsx, inside <body>):\n{process.env.NODE_ENV === "development" && ${tag.replace("></script>", " />")}}\n\nVite (index.html, inside <body>): add the script tag, and make sure it isn't in the production build.\n\nPlain HTML with no build step (end of <body>), so that it never loads on the live site:\n<script>if (/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("script"), { src: "http://localhost:${port}/bluekit.js" }));</script>\n\nThen reload the app. The panel opens from the BlueKit button at the bottom right.\n\nIt works with any React framework that runs in a browser: Next.js, Vite, React Router, Astro and others. It also works on plain HTML pages. The components use HTML and CSS, so don't add them to React Native screens.`));
 
+  const topics = ["all", ...skills.map((s) => s.path.match(/references\/(\w+)\.md/)?.[1]).filter((t) => t !== undefined)] as [string, ...string[]];
   mcp.registerTool("get_guidelines", {
     title: "Get guidelines",
-    description: "Design rules to follow when building or changing a screen.",
+    description: "Design rules to read before building or changing a page or screen. Start without a topic, then ask for the topics you need.",
+    inputSchema: { topic: z.enum(topics).optional() },
     annotations: { readOnlyHint: true },
-  }, async () => text(guidelines));
+  }, async ({ topic }) => {
+    const chosen = topic === "all" ? skills : [skills.find((s) => s.path === `references/${topic}.md`) ?? skills[0]];
+    const more = topic ? "" : "\n\nGet a file in references by calling get_guidelines again with its name as the topic, such as layout.";
+    return text(chosen.map((s) => s.content).join("\n\n") + more);
+  });
 
   await mcp.connect(new StdioServerTransport());
   try { await ask("/agent/hello"); } catch (error) { console.error((error as Error).message); }

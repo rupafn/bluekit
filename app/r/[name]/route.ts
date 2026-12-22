@@ -1,5 +1,5 @@
-import library from "@/packages/uiwise/src/library.json";
-import { applyStyles, checkLine } from "@/packages/uiwise/src/styles.ts";
+import library from "@/packages/bluekit/src/library.json";
+import { applyStyles, checkLine } from "@/packages/bluekit/src/styles.ts";
 import { kinds, type KindId } from "@/registry/kinds";
 
 const describe = (c: (typeof library.components)[number]) => ({
@@ -7,14 +7,24 @@ const describe = (c: (typeof library.components)[number]) => ({
 });
 /** shadcn only turns TypeScript into JavaScript for files marked registry:component. */
 const files = ({ id, kind }: { id: string; kind: string }) => ["css", "tsx"].map((ext) => ({
-  path: `registry/components/${kinds[kind as KindId].folder}/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/uiwise/${id}.${ext}`,
+  path: `registry/components/${kinds[kind as KindId].folder}/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/bluekit/${id}.${ext}`,
 }));
 
-/** /r/registry.json, and /r/solid-button.json?styles={"border-radius":"12px"} */
+/** Where each agent looks for skills. ~/ is the top of the project in shadcn. */
+const SKILL_FOLDERS: Record<string, string> = { "bluekit-skills": ".claude/skills", "bluekit-skills-codex": ".agents/skills", "bluekit-skills-grok": ".grok/skills" };
+const skillItem = (name: string, content: boolean) => ({
+  name, type: "registry:item", title: "BlueKit skills", description: `Design rules for your coding agent, in ${SKILL_FOLDERS[name]}/bluekit.`,
+  files: library.skills.map((s) => ({ path: `skills/bluekit/${s.path}`, type: "registry:file", target: `~/${SKILL_FOLDERS[name]}/bluekit/${s.path}`, ...(content ? { content: s.content } : {}) })),
+});
+
+/** /r/registry.json, /r/bluekit-skills.json, and /r/solid-button.json?styles={"border-radius":"12px"} */
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
-    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "uiwise", homepage: new URL(request.url).origin, items: library.components.map((c) => ({ ...describe(c), files: files(c) })) });
+    return Response.json({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: new URL(request.url).origin, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
+
+  const skill = name.replace(/\.json$/, "");
+  if (Object.hasOwn(SKILL_FOLDERS, skill)) return Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });
 
   const component = library.components.find((c) => `${c.id}.json` === name);
   if (!component) return Response.json({ error: `There is no "${name}" here.` }, { status: 404 });

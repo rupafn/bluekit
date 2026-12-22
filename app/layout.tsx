@@ -3,7 +3,8 @@ import "@fontsource-variable/instrument-sans";
 import "./site.css";
 
 export const metadata: Metadata = {
-  title: { default: "UIWise", template: "%s | UIWise" },
+  metadataBase: new URL("https://bluekit.dev"),
+  title: { default: "BlueKit", template: "%s | BlueKit" },
   description: "Swap and adjust the components in your running React app, and let your coding agent update the code.",
 };
 

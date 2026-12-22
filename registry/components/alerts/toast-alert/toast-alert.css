@@ -1,4 +1,4 @@
-.uw-toast-alert {
+.bk-toast-alert {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #2453C9;
@@ -19,60 +19,60 @@
   overflow: hidden;
 }
 
-.uw-toast-alert .uw-alert-time {
+.bk-toast-alert .bk-alert-time {
   position: absolute;
   inset: auto 0 0;
   height: 3px;
   background-color: var(--tone-mark);
   transform-origin: left;
-  animation: uw-alert-time linear forwards;
+  animation: bk-alert-time linear forwards;
 }
 
-.uw-toast-alert:hover .uw-alert-time,
-.uw-toast-alert:focus-within .uw-alert-time {
+.bk-toast-alert:hover .bk-alert-time,
+.bk-toast-alert:focus-within .bk-alert-time {
   animation-play-state: paused;
 }
 
-@keyframes uw-alert-time {
+@keyframes bk-alert-time {
   to { transform: scaleX(0); }
 }
 
-.uw-toast-alert[data-tone="success"] {
+.bk-toast-alert[data-tone="success"] {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #0F7A5C;
 }
 
-.uw-toast-alert[data-tone="warning"] {
+.bk-toast-alert[data-tone="warning"] {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #8A6A00;
 }
 
-.uw-toast-alert[data-tone="error"] {
+.bk-toast-alert[data-tone="error"] {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #C0271F;
 }
 
-.uw-toast-alert svg {
+.bk-toast-alert svg {
   flex: none;
   width: 20px;
   height: 20px;
   color: var(--tone-mark);
 }
 
-.uw-toast-alert .uw-alert-words {
+.bk-toast-alert .bk-alert-words {
   flex: 1;
   min-width: 0;
 }
 
-.uw-toast-alert .uw-alert-title {
+.bk-toast-alert .bk-alert-title {
   display: block;
   font-weight: 600;
 }
 
-.uw-toast-alert .uw-alert-close {
+.bk-toast-alert .bk-alert-close {
   flex: none;
   display: grid;
   place-items: center;
@@ -87,22 +87,22 @@
   cursor: pointer;
 }
 
-.uw-toast-alert .uw-alert-close:hover {
+.bk-toast-alert .bk-alert-close:hover {
   background-color: #7F7F8A2B;
 }
 
-.uw-toast-alert .uw-alert-close:focus-visible {
+.bk-toast-alert .bk-alert-close:focus-visible {
   outline: 2px solid currentColor;
 }
 
-.uw-toast-alert .uw-alert-close svg {
+.bk-toast-alert .bk-alert-close svg {
   width: 14px;
   height: 14px;
   color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-toast-alert .uw-alert-time {
+  .bk-toast-alert .bk-alert-time {
     display: none;
   }
 }

@@ -24,13 +24,13 @@ export function LineInput({ label, hideLabel, hint, error, icon = search, id, cl
   const note = error || hint;
 
   return (
-    <div className={`uw-line-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
-      <label className="uw-line-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
-      <label className="uw-line-input" htmlFor={field}>
-        <span className="uw-line-input-icon" aria-hidden="true">{icon}</span>
+    <div className={`bk-line-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
+      <label className="bk-line-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
+      <label className="bk-line-input" htmlFor={field}>
+        <span className="bk-line-input-icon" aria-hidden="true">{icon}</span>
         <input id={field} aria-labelledby={`${field}-label`} aria-invalid={error ? true : undefined} aria-describedby={note ? `${field}-note` : undefined} {...props} />
       </label>
-      {note && <p className="uw-line-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
+      {note && <p className="bk-line-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
     </div>
   );
 }

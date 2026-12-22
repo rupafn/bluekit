@@ -16,28 +16,35 @@ export function Shell({ children }: { children: ReactNode }) {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
-        <Link href="/" className="brand"><Mark /> UIWise</Link>
+        <Link href="/" className="brand"><Mark /> BlueKit</Link>
         <nav aria-label="Main">
           <Link href="/components">Components</Link>
-          <Link href="/connect">Connect<span className="wide-only"> your agent</span></Link>
+          <Link href="/docs">Docs</Link>
         </nav>
       </header>
       <main id="main">{children}</main>
-      <footer className="foot"><span>UIWise</span><span>Components you can change in the app you already have.</span></footer>
+      <footer className="foot"><span>BlueKit</span><span>Components you can change in the app you already have.</span></footer>
     </>
   );
 }
-export function Library({ here, aside, children }: { here?: KindId; aside?: ReactNode; children: ReactNode }) {
+/** A list of pages on the left, the page, and an optional list of its sections on the right. */
+export function Frame({ label, side, aside, children }: { label: string; side: ReactNode; aside?: ReactNode; children: ReactNode }) {
   return (
     <div className="library" data-aside={aside ? "" : undefined}>
-      <nav className="side" aria-label="Components">
-        <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
-        {(Object.keys(kinds) as KindId[]).map((id) => (
-          <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} <small>{itemsOf(id).length}</small></Link>
-        ))}
-      </nav>
+      <nav className="side" aria-label={label}>{side}</nav>
       {aside}
       <div className="page">{children}</div>
     </div>
   );
+}
+export function Library({ here, aside, children }: { here?: KindId; aside?: ReactNode; children: ReactNode }) {
+  const links = (
+    <>
+      <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
+      {(Object.keys(kinds) as KindId[]).map((id) => (
+        <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} <small>{itemsOf(id).length}</small></Link>
+      ))}
+    </>
+  );
+  return <Frame label="Components" side={links} aside={aside}>{children}</Frame>;
 }

@@ -1,4 +1,4 @@
-.uw-confirm-action {
+.bk-confirm-action {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -19,45 +19,45 @@
   transition: border-color 140ms;
 }
 
-.uw-confirm-action:hover {
+.bk-confirm-action:hover {
   transform: none;
   box-shadow: none;
   border-color: currentColor;
 }
 
-.uw-confirm-action[data-asking] {
+.bk-confirm-action[data-asking] {
   background-color: #A3201A;
   color: #FFFFFF;
   border-color: #A3201A;
 }
 
-.uw-confirm-action .uw-words {
+.bk-confirm-action .bk-words {
   display: grid;
 }
 
-.uw-confirm-action .uw-words > span {
+.bk-confirm-action .bk-words > span {
   grid-area: 1 / 1;
   visibility: hidden;
 }
 
-.uw-confirm-action .uw-words > span[data-on] {
+.bk-confirm-action .bk-words > span[data-on] {
   visibility: visible;
 }
 
-.uw-confirm-action:focus-visible {
+.bk-confirm-action:focus-visible {
   outline: 2px solid #18181B;
   outline-offset: 2px;
 }
 
-.uw-confirm-action:disabled {
+.bk-confirm-action:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-confirm-action,
-  .uw-confirm-action *,
-  .uw-confirm-action::before {
+  .bk-confirm-action,
+  .bk-confirm-action *,
+  .bk-confirm-action::before {
     transition-duration: 0s;
   }
 }

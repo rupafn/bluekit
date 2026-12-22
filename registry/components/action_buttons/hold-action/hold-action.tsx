@@ -52,7 +52,7 @@ export function HoldAction({ onAction, holdMs = 1200, doneText = "Done", againTe
     <button
       type="button"
       {...props}
-      className={`uw-hold-action ${className}`.trim()}
+      className={`bk-hold-action ${className}`.trim()}
       style={{ ...style, "--hold": `${holdMs}ms` } as CSSProperties}
       data-holding={holding || undefined}
       onPointerDown={(e) => e.button === 0 && start()}

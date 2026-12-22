@@ -3,4 +3,4 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 # Compiled by npm install and npm run library
-packages/uiwise/bin
+packages/bluekit/bin

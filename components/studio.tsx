@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import library from "../packages/uiwise/src/library.json";
-import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/uiwise/src/styles.ts";
+import library from "../packages/bluekit/src/library.json";
+import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/bluekit/src/styles.ts";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { itemById, itemsOf, type Tone, type Words } from "../registry";
 import { kinds, type KindId } from "../registry/kinds";
 import { Code } from "./code";
+import { useSite } from "./site-code";
 
 const RULES = PROPERTIES;
 type Slot = { id: string; styles: Record<string, string>; words: Words };
@@ -25,9 +26,8 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
   });
   const [picked, setPicked] = useState<KindId>(kind ?? "button");
   const [pane, setPane] = useState<"swap" | "adjust">("swap");
-  const [origin, setOrigin] = useState("http://localhost:3000");
+  const origin = useSite();
   const stage = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (window.location.protocol.startsWith("http") && !document.documentElement.dataset.preview) setOrigin(window.location.origin); }, []);
 
   const slot = slots[picked];
   const item = itemById(slot.id);
@@ -123,7 +123,7 @@ export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode
           </section>
           <section className="after" id="use-it">
             <h2>How to use</h2>
-            <Code tabs={[{ name: `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/uiwise/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
+            <Code tabs={[{ name: `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/bluekit/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
           </section>
         </>
       )}

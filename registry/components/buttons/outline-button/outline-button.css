@@ -1,4 +1,4 @@
-.uw-outline-button {
+.bk-outline-button {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -19,27 +19,27 @@
   transition: border-color 140ms;
 }
 
-.uw-outline-button:hover {
+.bk-outline-button:hover {
   transform: none;
   box-shadow: none;
   border-color: currentColor;
 }
 
-.uw-outline-button:focus-visible {
+.bk-outline-button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-.uw-outline-button:disabled {
+.bk-outline-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uw-outline-button,
-  .uw-outline-button *,
-  .uw-outline-button::before,
-  .uw-outline-button::after {
+  .bk-outline-button,
+  .bk-outline-button *,
+  .bk-outline-button::before,
+  .bk-outline-button::after {
     transition: none;
   }
 }

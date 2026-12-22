@@ -1,10 +1,10 @@
 {
-  "name": "uiwise",
+  "name": "bluekit",
   "version": "0.1.0",
-  "description": "Pick any element in your running app, swap it for a UIWise component or adjust it, and let your coding agent change the code.",
+  "description": "Pick any element in your running app, swap it for a BlueKit component or adjust it, and let your coding agent change the code.",
   "type": "module",
   "bin": {
-    "uiwise": "bin/uiwise.mjs"
+    "bluekit": "bin/bluekit.mjs"
   },
   "files": [
     "bin"

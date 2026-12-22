@@ -16,13 +16,13 @@ export function FloatingInput({ label, hint, error, id, placeholder, className =
   const note = error || hint;
 
   return (
-    <div className={`uw-floating-input-field ${className}`.trim()}>
-      <label className="uw-floating-input" htmlFor={field}>
+    <div className={`bk-floating-input-field ${className}`.trim()}>
+      <label className="bk-floating-input" htmlFor={field}>
         <span data-label>{label}</span>
         {/* The CSS needs a placeholder to know when the field is empty. */}
         <input id={field} placeholder={placeholder || " "} aria-invalid={error ? true : undefined} aria-describedby={note ? `${field}-note` : undefined} {...props} />
       </label>
-      {note && <p className="uw-floating-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
+      {note && <p className="bk-floating-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
     </div>
   );
 }

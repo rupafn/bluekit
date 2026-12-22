@@ -22,14 +22,14 @@ export function PrefixInput({ label, hideLabel, hint, error, before, after, id, 
   const note = error || hint;
 
   return (
-    <div className={`uw-prefix-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
-      <label className="uw-prefix-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
-      <label className="uw-prefix-input" htmlFor={field}>
+    <div className={`bk-prefix-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
+      <label className="bk-prefix-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
+      <label className="bk-prefix-input" htmlFor={field}>
         {before && <span id={`${field}-before`}>{before}</span>}
         <input id={field} aria-labelledby={[`${field}-label`, before && `${field}-before`, after && `${field}-after`].filter(Boolean).join(" ")} aria-invalid={error ? true : undefined} aria-describedby={note ? `${field}-note` : undefined} {...props} />
         {after && <span id={`${field}-after`}>{after}</span>}
       </label>
-      {note && <p className="uw-prefix-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
+      {note && <p className="bk-prefix-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-.uw-outline-alert {
+.bk-outline-alert {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #2453C9;
@@ -14,42 +14,42 @@
   line-height: 22px;
 }
 
-.uw-outline-alert[data-tone="success"] {
+.bk-outline-alert[data-tone="success"] {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #0F7A5C;
 }
 
-.uw-outline-alert[data-tone="warning"] {
+.bk-outline-alert[data-tone="warning"] {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #8A6A00;
 }
 
-.uw-outline-alert[data-tone="error"] {
+.bk-outline-alert[data-tone="error"] {
   --tone-back: #FFFFFF;
   --tone-text: #18181B;
   --tone-mark: #C0271F;
 }
 
-.uw-outline-alert svg {
+.bk-outline-alert svg {
   flex: none;
   width: 20px;
   height: 20px;
   color: var(--tone-mark);
 }
 
-.uw-outline-alert .uw-alert-words {
+.bk-outline-alert .bk-alert-words {
   flex: 1;
   min-width: 0;
 }
 
-.uw-outline-alert .uw-alert-title {
+.bk-outline-alert .bk-alert-title {
   display: block;
   font-weight: 600;
 }
 
-.uw-outline-alert .uw-alert-close {
+.bk-outline-alert .bk-alert-close {
   flex: none;
   display: grid;
   place-items: center;
@@ -64,15 +64,15 @@
   cursor: pointer;
 }
 
-.uw-outline-alert .uw-alert-close:hover {
+.bk-outline-alert .bk-alert-close:hover {
   background-color: #7F7F8A2B;
 }
 
-.uw-outline-alert .uw-alert-close:focus-visible {
+.bk-outline-alert .bk-alert-close:focus-visible {
   outline: 2px solid currentColor;
 }
 
-.uw-outline-alert .uw-alert-close svg {
+.bk-outline-alert .bk-alert-close svg {
   width: 14px;
   height: 14px;
   color: inherit;

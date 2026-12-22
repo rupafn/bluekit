@@ -1,13 +1,14 @@
+import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { components, kinds } from "../src/catalog.mjs";
-import { brief, cleanChange, filesFor } from "../src/brief.mjs";
-import { createBridge } from "../src/bridge.mjs";
+import { components, kinds } from "../src/catalog.ts";
+import { brief, cleanChange, filesFor } from "../src/brief.ts";
+import { createBridge } from "../src/bridge.ts";
 
 test("every component has balanced CSS and one main rule", () => {
   for (const c of components) {
     assert.equal(c.css.split("{").length, c.css.split("}").length, c.id);
-    assert.equal(c.css.match(new RegExp(`^\\.${c.className} \\{`, "gm")).length, 1, c.id);
+    assert.equal(c.css.match(new RegExp(`^\\.${c.className} \\{`, "gm"))?.length, 1, c.id);
     assert.ok(kinds[c.kind], c.id);
     assert.doesNotMatch(c.css, /\bInter\b|border-left:/);
   }
@@ -15,7 +16,7 @@ test("every component has balanced CSS and one main rule", () => {
 });
 test("edits go into the component's own rule", () => {
   const [css] = filesFor("solid-button", { "background-color": "#0A014F", "margin-left": "10px" });
-  assert.match(css.content, /^\.uw-solid-button \{[^}]*background-color: #0A014F;[^}]*margin-left: 10px;\n\}/);
+  assert.match(css.content, /^\.bk-solid-button \{[^}]*background-color: #0A014F;[^}]*margin-left: 10px;\n\}/);
 });
 test("bad edits and empty changes are refused", () => {
   assert.throws(() => cleanChange({ styles: { color: "red; } body {" } }));
@@ -25,10 +26,10 @@ test("bad edits and empty changes are refused", () => {
   assert.match(brief(cleanChange({ target: { tag: "button" }, component: "key-button" })), /KeyButton/);
 });
 test("other websites can't reach the bridge, and pages can't act as the agent", async () => {
-  const server = createBridge();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const base = `http://127.0.0.1:${server.address().port}`;
-  const post = (path, body, origin) => fetch(base + path, { method: "POST", headers: { "content-type": "application/json", ...(origin ? { origin } : {}) }, body: JSON.stringify(body) });
+  const server = createBridge("");
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const post = (path: string, body: object, origin?: string) => fetch(base + path, { method: "POST", headers: { "content-type": "application/json", ...(origin ? { origin } : {}) }, body: JSON.stringify(body) });
   const changes = [{ target: { tag: "button" }, styles: { color: "#FFFFFF" } }];
   assert.equal((await post("/changes", { changes }, "https://evil.test")).status, 403);
   assert.equal((await post("/changes", { changes }, "http://localhost.evil.test")).status, 403);
@@ -44,8 +45,16 @@ test("other websites can't reach the bridge, and pages can't act as the agent", 
 });
 test("moving a button's text also moves its flex content", () => {
   const [css] = filesFor("solid-button", { "text-align": "left", width: "240px" });
-  assert.match(css.content, /^\.uw-solid-button \{[^}]*justify-content: flex-start;[^}]*text-align: left;/);
-  assert.equal(css.content.match(/^\.uw-solid-button \{[^}]*/)[0].match(/justify-content/g).length, 1);
-  assert.doesNotMatch(filesFor("note-alert", { "text-align": "right" })[0].content.match(/^[^}]*/)[0], /justify-content/);
+  assert.match(css.content, /^\.bk-solid-button \{[^}]*justify-content: flex-start;[^}]*text-align: left;/);
+  assert.equal(css.content.match(/^\.bk-solid-button \{[^}]*/)?.[0].match(/justify-content/g)?.length, 1);
+  assert.doesNotMatch(filesFor("note-alert", { "text-align": "right" })[0].content.match(/^[^}]*/)![0], /justify-content/);
   assert.throws(() => filesFor("solid-button", { "text-align": "middle" }));
+});
+test("every component has a JavaScript version without types", () => {
+  for (const c of components) {
+    const [, file] = filesFor(c.id, {}, "js");
+    assert.match(file.path, /\.jsx$/);
+    assert.doesNotMatch(file.content, /\binterface\b|^(export )?type |import type|: (string|ReactNode|Props)\b|useState</m, c.id);
+    assert.match(file.content, /export function \w+\(/);
+  }
 });

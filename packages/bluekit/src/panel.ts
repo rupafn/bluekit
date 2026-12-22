@@ -6,7 +6,7 @@ import type { BridgeStatus, Change, KindId, PanelData, SentChange, Styles, Targe
 
 declare const DATA: PanelData;
 declare global {
-  interface Window { __uiwise?: boolean }
+  interface Window { __bluekit?: boolean }
 }
 
 type Item = PanelData["components"][number];
@@ -163,11 +163,11 @@ function run() {
   let madeIds = 0;
   function build(component: Item, words: Words, tone: Tone) {
     const holder = document.createElement("template");
-    holder.innerHTML = component.html.replaceAll("{{label}}", escape(words.label)).replaceAll("{{body}}", escape(words.body ?? "")).replaceAll("{{id}}", `uiwise-${++madeIds}`);
+    holder.innerHTML = component.html.replaceAll("{{label}}", escape(words.label)).replaceAll("{{body}}", escape(words.body ?? "")).replaceAll("{{id}}", `bluekit-${++madeIds}`);
     const node = holder.content.firstElementChild as HTMLElement;
     if (component.kind === "alert") {
       setTone(node, tone);
-      if (words.close === false) node.querySelector(".uw-alert-close")?.remove();
+      if (words.close === false) node.querySelector(".bk-alert-close")?.remove();
       if (!words.body) node.querySelector("[data-body]")?.remove();
     }
     if (component.kind === "input" && words.hidden) node.setAttribute("data-hide-label", "");
@@ -257,14 +257,14 @@ function run() {
 
   /* ---------- The panel ---------- */
 
-  const host = h("div", { id: "uiwise" });
+  const host = h("div", { id: "bluekit" });
   const root = host.attachShadow({ mode: "open" });
-  const hoverable = (css: string) => css + (css.match(/^\.uw-[^{]*:hover[^{]*\{[^}]*\}/gm) ?? []).map((r) => r.replace(/^\.(uw-[\w-]+):hover/, ".tile:hover .$1")).join("\n");
+  const hoverable = (css: string) => css + (css.match(/^\.bk-[^{]*:hover[^{]*\{[^}]*\}/gm) ?? []).map((r) => r.replace(/^\.(bk-[\w-]+):hover/, ".tile:hover .$1")).join("\n");
   const libraryCss = DATA.components.map((c) => c.css).join("\n");
-  const panel = h("aside", { class: "panel", "aria-label": "UIWise" });
+  const panel = h("aside", { class: "panel", "aria-label": "BlueKit" });
   const boxName = h("span");
   const box = h("div", { class: "box", hidden: true }, boxName);
-  const launcher = h("button", { class: "launcher", type: "button", onclick: () => toggle(true) }, "UIWise");
+  const launcher = h("button", { class: "launcher", type: "button", onclick: () => toggle(true) }, "BlueKit");
   root.append(h("style", {}, `
   :host { all: initial; }
   * { box-sizing: border-box; }
@@ -367,12 +367,12 @@ function run() {
     const at = panel.querySelector(".scroll")?.scrollTop ?? 0;
     const count = drafts.length;
     panel.replaceChildren(
-      h("div", { class: "top" }, h("strong", {}, "UIWise"),
+      h("div", { class: "top" }, h("strong", {}, "BlueKit"),
         h("button", { class: "pick", type: "button", "aria-pressed": String(selecting), onclick: () => { selecting = !selecting; render(); } }, selecting ? "Picking…" : "Pick element"),
         h("button", { class: "quiet", type: "button", onclick: () => toggle(false) }, "Close")),
       h("div", { class: "scroll" }, picked ? editor() : emptyView(), sentView()),
       h("div", { class: "foot" },
-        h("p", { role: "status" }, sending || { off: "UIWise isn't running. Start your agent, or run: uiwise bridge", ready: "UIWise is running. Tell your agent: apply my UIWise changes", agent: "Agent connected. Tell it: apply my UIWise changes", listening: "Your agent is watching for changes." }[bridge]),
+        h("p", { role: "status" }, sending || { off: "BlueKit isn't running. Start your agent, or run: bluekit bridge", ready: "BlueKit is running. Tell your agent: apply my BlueKit changes", agent: "Agent connected. Tell it: apply my BlueKit changes", listening: "Your agent is watching for changes." }[bridge]),
         h("div", { class: "row" },
           h("button", { class: "main", type: "button", disabled: !count || bridge === "off", onclick: send }, `Send to agent${count ? ` (${count})` : ""}`),
           count > 0 && h("button", { class: "quiet", type: "button", onclick: () => { [...drafts].forEach(discard); picked = null; render(); } }, "Discard"))),
@@ -447,15 +447,15 @@ function run() {
   }
   function textLine() {
     const draft = current();
-    const input = h("input", { type: "text", id: "uw-text", value: draft.component ? words(DATA.components.find((c) => c.id === draft.component)?.kind ?? "button").label : draft.text ?? draft.original, oninput: (e) => { setText(e.target.value); foot(); refresh(); } });
-    return h("div", { class: "line" }, h("div", { class: "row" }, h("label", { for: "uw-text" }, draft.component?.endsWith("-input") ? "label" : "text"), input));
+    const input = h("input", { type: "text", id: "bk-text", value: draft.component ? words(DATA.components.find((c) => c.id === draft.component)?.kind ?? "button").label : draft.text ?? draft.original, oninput: (e) => { setText(e.target.value); foot(); refresh(); } });
+    return h("div", { class: "line" }, h("div", { class: "row" }, h("label", { for: "bk-text" }, draft.component?.endsWith("-input") ? "label" : "text"), input));
   }
   function alignLine() {
     const draft = current();
     const now = draft.styles["text-align"] ?? getComputedStyle(styled()).textAlign.replace(/^-webkit-/, "").replace("start", "left").replace("end", "right");
     return h("div", { class: "line", "data-on": "text-align" in draft.styles },
-      h("div", { class: "row" }, h("label", { id: "uw-align" }, "text-align"),
-        h("div", { class: "tabs aligns", role: "group", "aria-labelledby": "uw-align" },
+      h("div", { class: "row" }, h("label", { id: "bk-align" }, "text-align"),
+        h("div", { class: "tabs aligns", role: "group", "aria-labelledby": "bk-align" },
           ["left", "center", "right"].map((side) => h("button", { type: "button", "aria-pressed": String(now === side), onclick: () => { setStyle("text-align", side); render(); } }, side[0].toUpperCase() + side.slice(1)))),
         "text-align" in draft.styles && h("button", { class: "quiet", type: "button", "aria-label": "Reset text-align", onclick: () => { setStyle("text-align", null); render(); } }, "Reset")),
       "text-align" in draft.styles && kindOf(draft.el) !== "input" && isSnug() && h("p", { class: "hint" }, "The text already fills this. Make the width bigger to see it move."));
@@ -464,7 +464,7 @@ function run() {
     const draft = current();
     if (PROPERTIES[property].type === "align") return alignLine();
     const { type, min = 0, max = 100 } = PROPERTIES[property];
-    const id = `uw-${property}`;
+    const id = `bk-${property}`;
     const now = draft.styles[property] ?? hex(getComputedStyle(styled()).getPropertyValue(property));
     const bad = h("p", { class: "bad", hidden: true });
     const wrap = h("div", { class: "line", "data-on": property in draft.styles });
@@ -567,7 +567,7 @@ function run() {
   setInterval(refresh, 400);
 
   function start() {
-    document.head.append(h("style", { "data-uiwise": "" }, libraryCss));
+    document.head.append(h("style", { "data-bluekit": "" }, libraryCss));
     document.documentElement.append(host);
     toggle(false);
     poll();
@@ -576,7 +576,7 @@ function run() {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 }
 
-if (!window.__uiwise) {
-  window.__uiwise = true;
+if (!window.__bluekit) {
+  window.__bluekit = true;
   run();
 }

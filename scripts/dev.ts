@@ -1,4 +1,4 @@
-// Runs the website, and rebuilds the library whenever a component changes.
+// Runs the website, and rebuilds the library whenever a component or skill changes.
 import { spawn, spawnSync } from "node:child_process";
 import { watch } from "node:fs";
 
@@ -16,7 +16,8 @@ function rebuild() {
   building = true;
   spawn(process.execPath, build, { stdio: "inherit" }).on("exit", () => { building = false; });
 }
-watch("registry", { recursive: true }, () => {
-  clearTimeout(timer);
-  timer = setTimeout(rebuild, 200);
-});
+for (const folder of ["registry", "skills"])
+  watch(folder, { recursive: true }, () => {
+    clearTimeout(timer);
+    timer = setTimeout(rebuild, 200);
+  });

@@ -24,13 +24,13 @@ export function RevealInput({ label, hideLabel, hint, error, icon = search, id, 
   const note = error || hint;
 
   return (
-    <div className={`uw-reveal-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
-      <label className="uw-reveal-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
-      <label className="uw-reveal-input" htmlFor={field}>
-        <span className="uw-reveal-input-icon" aria-hidden="true">{icon}</span>
+    <div className={`bk-reveal-input-field ${className}`.trim()} data-hide-label={hideLabel || undefined}>
+      <label className="bk-reveal-input-label" id={`${field}-label`} htmlFor={field} data-label>{label}</label>
+      <label className="bk-reveal-input" htmlFor={field}>
+        <span className="bk-reveal-input-icon" aria-hidden="true">{icon}</span>
         <input id={field} aria-labelledby={`${field}-label`} aria-invalid={error ? true : undefined} aria-describedby={note ? `${field}-note` : undefined} {...props} />
       </label>
-      {note && <p className="uw-reveal-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
+      {note && <p className="bk-reveal-input-note" id={`${field}-note`} role={error ? "alert" : undefined}>{note}</p>}
     </div>
   );
 }
