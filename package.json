@@ -7,11 +7,13 @@
     "packages/*"
   ],
   "scripts": {
-    "library": "node scripts/build-library.mjs",
+    "prepare": "npm run library",
+    "library": "node --experimental-strip-types --no-warnings scripts/build.ts",
     "dev": "npm run library && next dev",
     "build": "npm run library && next build",
     "start": "next start",
-    "test": "npm run library && npm test -w uiwise"
+    "typecheck": "tsc --noEmit",
+    "test": "npm run library && npm run typecheck && npm test -w uiwise"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
@@ -24,6 +26,11 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "sucrase": "^3.35.1",
     "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.6"
   }
 }

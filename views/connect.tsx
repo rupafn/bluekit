@@ -48,7 +48,7 @@ export function Connect() {
         </dl>
 
         <h2>Where it works</h2>
-        <p>UIWise works with React apps that run in a browser, including Next.js, Vite, React Router and Astro. The components use HTML and CSS, so they don't work in React Native screens.</p>
+        <p>UIWise works with React apps that run in a browser, including Next.js, Vite, React Router and Astro. Your project can use TypeScript or plain JavaScript, and your agent gets the files that match. The components use HTML and CSS, so they don't work in React Native screens.</p>
       </div>
     </Shell>
   );

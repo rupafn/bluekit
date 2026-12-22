@@ -1,23 +1,43 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { OnThisPage } from "../components/on-this-page";
 import { Library, Shell } from "../components/shell";
 import { Studio } from "../components/studio";
 import { kinds, type KindId } from "../registry/kinds";
 
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return <section className="after" id={id}><h2>{title}</h2>{children}</section>;
+}
+const List = ({ lines }: { lines: string[] }) => <ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul>;
+
 export function Component({ kind }: { kind: KindId }) {
-  const { title, about, props, access } = kinds[kind];
+  const k = kinds[kind];
   return (
     <Shell>
-      <Library here={kind}>
-        <h1>{title}</h1>
-        <p className="lead">{about}</p>
-        <Studio key={kind} kind={kind} />
-        <section className="after">
-          <h2>Props</h2>
-          <dl className="props">{props.map(([name, type, what]) => <div key={name}><dt><code>{name}</code></dt><dd><code>{type}</code><p>{what}</p></dd></div>)}</dl>
-        </section>
-        <section className="after">
-          <h2>Accessibility</h2>
-          <ul>{access.map((line) => <li key={line}>{line}</li>)}</ul>
-        </section>
+      <Library here={kind} aside={<OnThisPage key={kind} />}>
+        <h1>{k.title}</h1>
+        <p className="lead">{k.about}</p>
+        <Studio key={kind} kind={kind}>
+          <Section id="good-for" title="Good for"><List lines={k.when} /></Section>
+          <Section id="not-for" title="Not for"><List lines={k.whenNot} /></Section>
+        </Studio>
+        <Section id="options" title="Options">
+          <dl className="props">{k.props.map(([name, type, what]) => <div key={name}><dt><code>{name}</code></dt><dd><code>{type}</code><p>{what}</p></dd></div>)}</dl>
+        </Section>
+        <Section id="keys" title="Keys">
+          <dl className="props">{k.keyboard.map(([keys, what]) => <div key={keys}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl>
+        </Section>
+        <Section id="for-everyone" title="For everyone"><List lines={k.access} /></Section>
+        <Section id="movement" title="Movement"><List lines={k.motion} /></Section>
+        <Section id="small-screens" title="Small screens"><List lines={k.responsive} /></Section>
+        <Section id="speed" title="Speed"><List lines={k.performance} /></Section>
+        <Section id="for-your-agent" title="For your agent">
+          <p>Your agent gets these with the component.</p>
+          <List lines={k.ai} />
+        </Section>
+        <Section id="see-also" title="See also">
+          <ul className="related">{k.related.map(([id, what]) => <li key={id}><Link href={`/components/${id}`}>{kinds[id].title}</Link> {what}</li>)}</ul>
+        </Section>
       </Library>
     </Shell>
   );

@@ -2,20 +2,19 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import library from "../packages/uiwise/src/library.json";
-import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/uiwise/src/styles.mjs";
+import { applyStyles, checkLine, PROPERTIES, withAlign } from "../packages/uiwise/src/styles.ts";
 import { itemById, itemsOf, type Tone, type Words } from "../registry";
 import { kinds, type KindId } from "../registry/kinds";
 import { Code } from "./code";
 
-type Rule = { type: string; min?: number; max?: number; main?: boolean };
-const RULES = PROPERTIES as Record<string, Rule>;
+const RULES = PROPERTIES;
 type Slot = { id: string; styles: Record<string, string>; words: Words };
 const start = (id: string, words?: Words): Slot => ({ id, styles: {}, words: words ?? itemById(id).sample });
 const TONES: [Tone, string][] = [["info", "Info"], ["success", "Success"], ["warning", "Warning"], ["error", "Error"]];
 const source = (id: string) => library.components.find((c) => c.id === id)!;
 
 /** The live preview with the side panel. Shows one kind of component, or a small app with all three. */
-export function Studio({ kind }: { kind?: KindId }) {
+export function Studio({ kind, children }: { kind?: KindId; children?: ReactNode }) {
   const [slots, setSlots] = useState<Record<KindId, Slot>>({
     button: start("outline-button", kind ? undefined : { label: "Invite a friend" }),
     "action-button": start("status-action", kind ? undefined : { label: "Book a place" }),
@@ -29,7 +28,7 @@ export function Studio({ kind }: { kind?: KindId }) {
 
   const slot = slots[picked];
   const item = itemById(slot.id);
-  const { className, css, tsx } = source(slot.id);
+  const { className, css, tsx, jsx } = source(slot.id);
   const update = (change: Partial<Slot>) => setSlots((all) => ({ ...all, [picked]: { ...all[picked], ...change } }));
 
   const edited = Object.entries(slots).map(([, s]) => {
@@ -50,7 +49,7 @@ export function Studio({ kind }: { kind?: KindId }) {
   const query = Object.keys(slot.styles).length ? `?styles=${encodeURIComponent(JSON.stringify(slot.styles))}` : "";
   return (
     <>
-      <div className="studio">
+      <div className="studio" id={kind ? "try-it" : undefined}>
         <div className="stage" ref={stage} data-single={kind ? "" : undefined}>
           <style>{edited}</style>
           {kind ? place(kind) : (
@@ -93,17 +92,24 @@ export function Studio({ kind }: { kind?: KindId }) {
           </div>
         </aside>
       </div>
+      {children}
       {kind && (
-        <section className="after">
-          <h2>Add it to your project</h2>
-          <p>Your changes from the side panel are already in this code.</p>
-          <Code key={slot.id} tabs={[
-            { name: "Install", code: `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"` },
-            { name: "Use it", code: `import { ${name(slot.id)} } from "@/components/uiwise/${slot.id}";\n\n${item.usage(slot.words)}` },
-            { name: `${slot.id}.tsx`, code: tsx },
-            { name: `${slot.id}.css`, code: applyStyles(css, className, slot.styles) },
-          ]} />
-        </section>
+        <>
+          <section className="after" id="add-it">
+            <h2>Add it</h2>
+            <p>Run this in your project, or copy the files. Your changes from the side panel are included.</p>
+            <Code key={slot.id} tabs={[
+              { name: "Install", code: `npx shadcn@latest add "${origin}/r/${slot.id}.json${query}"` },
+              { name: `${slot.id}.tsx`, code: tsx },
+              { name: `${slot.id}.jsx`, code: jsx },
+              { name: `${slot.id}.css`, code: applyStyles(css, className, slot.styles) },
+            ]} />
+          </section>
+          <section className="after" id="use-it">
+            <h2>Use it</h2>
+            <Code tabs={[{ name: `${item.name} ${kinds[picked].one}`, code: `import { ${name(slot.id)} } from "@/components/uiwise/${slot.id}";\n\n${item.usage(slot.words)}` }]} />
+          </section>
+        </>
       )}
     </>
   );

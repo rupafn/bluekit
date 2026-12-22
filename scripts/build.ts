@@ -1,0 +1,61 @@
+// 1. Turns registry/ into packages/uiwise/src/library.json, which the website,
+//    the install links, the MCP server and the in-app panel all read.
+// 2. Compiles the MCP server and the panel into packages/uiwise/bin/uiwise.mjs.
+import { build, type Plugin } from "esbuild";
+import prettier from "prettier";
+import { transform } from "sucrase";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import type { Library, LibraryComponent, PanelData } from "../packages/uiwise/src/types.ts";
+
+type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
+
+const PACKAGE = "packages/uiwise";
+const CACHE = "node_modules/.cache/uiwise-registry.mjs";
+mkdirSync("node_modules/.cache", { recursive: true });
+
+await build({
+  stdin: { contents: `export { items } from "./registry/index"; export { kinds } from "./registry/kinds"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
+  bundle: true, platform: "node", format: "esm", outfile: CACHE, jsx: "automatic", loader: { ".css": "empty" }, logLevel: "error",
+  banner: { js: `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` },
+});
+const { items, kinds, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
+
+const read = (id: string, type: "css" | "tsx") => readFileSync(`registry/${id}/${id}.${type}`, "utf8");
+
+/** The same component without types, for projects that use JavaScript. */
+async function toJavaScript(tsx: string) {
+  const { code } = transform(tsx, { transforms: ["typescript", "jsx"], jsxRuntime: "preserve", disableESTransforms: true });
+  return prettier.format(code, { parser: "babel", printWidth: 140 });
+}
+const components: LibraryComponent[] = await Promise.all(items.map(async ({ id, name, kind, note, sample, render, usage }) => ({
+  id, name, kind, note, className: `uw-${id}`, css: read(id, "css"), tsx: read(id, "tsx"), jsx: await toJavaScript(read(id, "tsx")), usage: usage(sample),
+  html: renderToStaticMarkup(render({ ...sample, label: "{{label}}", body: sample.body && "{{body}}" })),
+})));
+const library: Library = {
+  kinds: Object.fromEntries(Object.entries(kinds).map(([id, k]) => [id, { title: k.title, advice: k.ai.join(" ") }])) as Library["kinds"],
+  components,
+};
+writeFileSync(`${PACKAGE}/src/library.json`, JSON.stringify(library, null, 2) + "\n");
+
+const data: PanelData = {
+  components: components.map(({ id, name, kind, note, className, css, html }) => ({ id, name, kind, note, className, css, html })),
+  kinds: Object.fromEntries(Object.entries(kinds).map(([id, k]) => [id, { label: `${k.title}s` }])) as PanelData["kinds"],
+};
+const panel = await build({
+  entryPoints: [`${PACKAGE}/src/panel.ts`], bundle: true, write: false, format: "iife", target: "es2022", logLevel: "error",
+  define: { DATA: JSON.stringify(data) },
+});
+const virtualPanel: Plugin = {
+  name: "virtual-panel",
+  setup(b) {
+    b.onResolve({ filter: /^virtual:panel$/ }, () => ({ path: "panel", namespace: "virtual" }));
+    b.onLoad({ filter: /.*/, namespace: "virtual" }, () => ({ contents: panel.outputFiles[0].text, loader: "text" }));
+  },
+};
+await build({
+  entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/bin/uiwise.mjs`,
+  bundle: true, packages: "external", platform: "node", format: "esm", target: "node20", logLevel: "error",
+  loader: { ".md": "text" }, plugins: [virtualPanel],
+});
+console.log(`Built ${components.length} components, the panel and the MCP server.`);

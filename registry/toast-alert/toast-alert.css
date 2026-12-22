@@ -100,3 +100,9 @@
   height: 14px;
   color: inherit;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-toast-alert .uw-alert-time {
+    display: none;
+  }
+}

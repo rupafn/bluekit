@@ -1,10 +1,13 @@
 import library from "@/packages/uiwise/src/library.json";
-import { applyStyles, checkLine } from "@/packages/uiwise/src/styles.mjs";
+import { applyStyles, checkLine } from "@/packages/uiwise/src/styles.ts";
 
 const describe = (c: (typeof library.components)[number]) => ({
   name: c.id, type: "registry:component", title: `${c.name} ${library.kinds[c.kind as keyof typeof library.kinds].title.toLowerCase()}`, description: c.note,
 });
-const files = (id: string) => ["css", "tsx"].map((ext) => ({ path: `registry/${id}/${id}.${ext}`, type: "registry:file", target: `components/uiwise/${id}.${ext}` }));
+/** shadcn only turns TypeScript into JavaScript for files marked registry:component. */
+const files = (id: string) => ["css", "tsx"].map((ext) => ({
+  path: `registry/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/uiwise/${id}.${ext}`,
+}));
 
 /** /r/registry.json, and /r/solid-button.json?styles={"border-radius":"12px"} */
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {

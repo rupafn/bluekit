@@ -27,15 +27,16 @@ export function Shell({ children }: { children: ReactNode }) {
     </>
   );
 }
-export function Library({ here, children }: { here?: KindId; children: ReactNode }) {
+export function Library({ here, aside, children }: { here?: KindId; aside?: ReactNode; children: ReactNode }) {
   return (
-    <div className="library">
+    <div className="library" data-aside={aside ? "" : undefined}>
       <nav className="side" aria-label="Components">
         <Link href="/components" aria-current={here ? undefined : "page"}>All components</Link>
         {(Object.keys(kinds) as KindId[]).map((id) => (
           <Link key={id} href={`/components/${id}`} aria-current={here === id ? "page" : undefined}>{kinds[id].title} <small>{itemsOf(id).length}</small></Link>
         ))}
       </nav>
+      {aside}
       <div className="page">{children}</div>
     </div>
   );
