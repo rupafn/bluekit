@@ -32,6 +32,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 24px !important; font-size: 16px !important; }
 .go { background: var(--ink); color: var(--paper); padding: 11px 18px; border-radius: 9px; text-decoration: none; font-weight: 550; line-height: 22px; }
 .go:hover { opacity: 0.86; }
+.hero .start { margin: 24px 0 10px; }
+.hero .start p { color: var(--ink); font-size: 16px; }
+.hero .start-note { font-size: 15px; line-height: 23px; }
+.hero .start-note a { color: var(--ink); }
 .under { margin-top: 14px; color: var(--soft); }
 
 .studio { display: grid; grid-template-columns: minmax(0, 1fr) 344px; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }

@@ -15,7 +15,7 @@ Everything runs on your computer. There's no account, API key or extra AI servic
 
 You need Node.js 22.6 or newer. You don't need to download this repository.
 
-1. In your app's folder, run `npx bluekitmcp init`. It asks which agents you use, shows every change, and writes nothing until you say yes. See [Connect your agent](#connect-your-agent).
+1. In your app's folder, run `npx bluekitmcp init`. It asks which agents you use, shows every change, and writes nothing until you say yes. The [full guide](https://bluekit.dev/docs/agents) has steps for each one.
 2. In your app's project, tell your agent: "Set up BlueKit." It adds one script that only loads in development.
 3. Start your app, choose BlueKit at the bottom right, pick something and choose **Send to agent**.
 4. Tell your agent: "Apply my BlueKit changes." Or say "Watch BlueKit" once, and it keeps going.
@@ -59,7 +59,7 @@ Once BlueKit is connected, use your own words. Your agent decides which tools to
 
 The same words suit Claude Code, Cursor, Codex and other agents that support MCP.
 
-Connecting a server doesn't make an agent use it every time. The [Design intelligence](http://localhost:3000/design#always-on) page has lines to add to `CLAUDE.md`, `AGENTS.md` or a Cursor rule.
+Connecting a server doesn't make an agent use it every time. The [Design intelligence](https://bluekit.dev/design#always-on) page has lines to add to `CLAUDE.md`, `AGENTS.md` or a Cursor rule.
 
 | Tool | What it does |
 | --- | --- |
@@ -106,7 +106,7 @@ The BlueKit skills in `skills/bluekit` are design rules your agent reads before 
 npx skills add rupafn/bluekit
 ```
 
-With the website running, `npx shadcn@latest add "http://localhost:3000/r/bluekit-skills.json"` does the same for Claude Code. The full guide is at http://localhost:3000/docs/skills.
+`npx shadcn@latest add "https://bluekit.dev/r/bluekit-skills.json"` does the same for Claude Code. The full guide is at https://bluekit.dev/docs/skills.
 
 ## Work on BlueKit itself
 
@@ -194,6 +194,7 @@ Only `packages/bluekit` goes on npm. `npm test` packs it, installs it in an empt
 1. Sign in with `npm login`. npm asks for two-factor authentication when you publish.
 2. Set the version with `npm version patch -w packages/bluekit --no-git-tag-version`. Use `minor` for new features and `major` for changes that break things.
 3. Look at it with `npm publish -w packages/bluekit --dry-run`, then publish with `npm publish -w packages/bluekit`.
-4. After the first time, set `ON_NPM` to `true` in `components/config.ts`, so the website shows the short instructions.
+4. Wait a few minutes. npm scans each upload before people can install it. Until then, `npm view` shows the old version (`0.0.0-stage` for a brand new package), and publishing again fails with “previously staged version”. If it takes much longer, look under **Staged Packages** on npmjs.com.
+5. Check what people get with `npm view bluekitmcp version`.
 
 To use another name, run `npm run name-package -- the-new-name`, then `npm install`.
