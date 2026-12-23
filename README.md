@@ -47,6 +47,7 @@ The files go into your project, so you can change them. TypeScript and JavaScrip
 - **[Motion](https://bluekit.dev/motion).** 40 interactive animations that need only React, and advice on when to use none.
 - **[Bloom](https://bluekit.dev/bloom).** 20 more decorative components in eight aesthetics, with flowers drawn by hand.
 - **[Design intelligence](https://bluekit.dev/design).** 25 principles and 23 audit rules that help an agent choose a direction, then check its own work.
+- **[Mobile apps](https://bluekit.dev/design/mobile).** The same for React Native and Expo: directions for 22 kinds of app, themes with checked contrast, and 49 audit rules that read native code. Advice and checks only. There are no native components.
 - **[Codebase intelligence](https://bluekit.dev/codebase).** Reads how a React project is organised and plans the smallest useful tidy-up. You approve it first.
 
 | Motion | Bloom |

@@ -24,6 +24,7 @@ export function DesignHome() {
         <li><h2><Link href="/design/directions">Choose a direction</Link></h2><p>Layout, density, type and colour roles that fit the product and the people. A clinic and a code tool get different answers.</p></li>
         <li><h2><Link href="/design/recommendations">Find the right components</Link></h2><p>What suits the task, how to put it together, and what BlueKit doesn't have.</p></li>
         <li><h2><Link href="/design/audit">Check the code</Link></h2><p>{Object.keys(RULES).length} rules for accessibility, usability and consistency. Each finding shows the line, the evidence and a fix.</p></li>
+        <li><h2><Link href="/design/mobile">Design for phones</Link></h2><p>For React Native and Expo: directions for 22 kinds of app, a theme with checked contrast, and an audit that reads native code.</p></li>
         <li><h2><Link href="/design/principles">Look up the reason</Link></h2><p>{principles.length} principles, with how strong the evidence is and where each one stops being useful.</p></li>
       </ul>
       <h2 id="just-ask">Just ask</h2>

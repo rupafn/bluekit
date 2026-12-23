@@ -1,12 +1,13 @@
 {
   "name": "bluekitmcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "MCP server for BlueKit: React components, animations, design guidance and a visual editor for your AI coding agent.",
   "keywords": [
     "mcp",
     "mcp-server",
     "model-context-protocol",
     "react",
+    "react-native",
     "ui",
     "components",
     "design-system",

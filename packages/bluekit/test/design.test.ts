@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { guides, MOBILE_RULES, mobilePrinciples, platforms } from "../src/intelligence/mobile/index.ts";
 import assert from "node:assert/strict";
 import { components, kinds } from "../src/catalog.ts";
 import { EVIDENCE, getDesignDirection, getDesignGuidelines, guidanceText, principleById, principles, recommendComponents, referenceById, references, RULES } from "../src/intelligence/design/index.ts";
@@ -17,7 +18,7 @@ test("knowledge: all 25 principles are complete", () => {
   }
 });
 test("knowledge: every reference exists, is used, and says whether it was checked", () => {
-  const used = new Set(principles.flatMap((p) => p.references));
+  const used = new Set([...principles, ...mobilePrinciples].flatMap((p) => p.references).concat(guides.flatMap((g) => g.refs ?? []), Object.values(MOBILE_RULES).flatMap((r) => (r as { ref: string | null }).ref ?? []), Object.values(platforms).flatMap((p) => p.refs)));
   for (const id of used) assert.ok(referenceById(id), id);
   for (const r of references) {
     assert.ok(used.has(r.id), `${r.id} isn't used`);

@@ -26,6 +26,8 @@ export type Element = {
   dynamicStyle: boolean;
   children: Element[];
   parent: Element | null;
+  /** The element it was passed to as a prop, such as a list with renderItem. */
+  host: { el: Element; prop: string } | null;
   /** Text directly inside it. */
   text: string;
   /** Has {something} inside that could be text. */
@@ -137,14 +139,14 @@ export function parseFile(path: string, source: string): Parsed {
   const elements: Element[] = [];
   const roots: Element[] = [];
   const components: Component[] = [];
-  type Context = { parent: Element | null; branches: string[]; inLoop: boolean; component: Component | null };
+  type Context = { parent: Element | null; host?: Element["host"]; branches: string[]; inLoop: boolean; component: Component | null };
 
   function element(node: Node, context: Context) {
     const opening = node.openingElement ?? null;
     const name = opening ? tagName(opening.name) : "";
     const attrs = new Map<string, Value>();
     const el: Element = {
-      name, native: /^[a-z]/.test(name), attrs, spread: false, classes: [], dynamicClasses: false, style: new Map(), dynamicStyle: false, children: [], parent: context.parent,
+      name, native: /^[a-z]/.test(name), attrs, spread: false, classes: [], dynamicClasses: false, style: new Map(), dynamicStyle: false, children: [], parent: context.parent, host: context.parent ? null : context.host ?? null,
       text: "", dynamicText: false, branches: context.branches, inLoop: context.inLoop, component: context.component, node, line: node.loc.start.line, column: node.loc.start.column + 1, from: imports.get(name.split(".")[0]) ?? null,
     };
     for (const attribute of (opening?.attributes ?? []) as Node[]) {
@@ -164,7 +166,7 @@ export function parseFile(path: string, source: string): Parsed {
         } else el.dynamicStyle = true;
       }
       // Elements passed as props, such as icon={<Plus />}, are checked on their own.
-      if (attribute.value && key !== "className") visit(attribute.value, { ...context, parent: null });
+      if (attribute.value && key !== "className") visit(attribute.value, { ...context, parent: null, host: { el, prop: key } });
     }
     (context.parent ? context.parent.children : roots).push(el);
     elements.push(el);
@@ -209,7 +211,7 @@ export function parseFile(path: string, source: string): Parsed {
       const init = node.init.type === "CallExpression" ? node.init.arguments[0] : node.init;
       if (init && /^(ArrowFunctionExpression|FunctionExpression)$/.test(init.type)) declare(node.id.name, init);
     }
-    if (component !== context.component) context = { ...context, component, parent: null };
+    if (component !== context.component) context = { ...context, component, parent: null, host: null };
     for (const child of childNodes(node)) visit(child, context);
   }
   visit(ast, { parent: null, branches: [], inLoop: false, component: null });

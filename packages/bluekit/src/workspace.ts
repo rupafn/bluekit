@@ -74,8 +74,19 @@ export function readWorkspace(options: WorkspaceOptions, wanted?: string): Proje
   return { files, partial, notes, root: basename(top) };
 }
 
+const NATIVE = /from ["'](react-native|expo[-/\w]*)["']|require\(["']react-native["']\)/;
+const ENDS = ["", ".ts", ".tsx", ".js", ".jsx", ".json", "/index.ts", "/index.tsx", "/index.js"];
+/** "../ui/colors" or "@/ui/colors", as a path in the project. */
+function resolveImport(from: string, spec: string, files: Map<string, string>): string | null {
+  if (spec.startsWith(".")) { const base = join("/", from, "..", spec).split(sep).join("/").slice(1); return ENDS.map((e) => base + e).find((p) => files.has(p)) ?? null; }
+  const rest = spec.match(/^[@~]\/(.+)$/)?.[1];
+  if (!rest) return null;
+  for (const path of files.keys()) if (ENDS.some((e) => path === rest + e || path.endsWith(`/${rest}${e}`))) return path;
+  return null;
+}
+
 /** Reads the code files to audit, and the project's stylesheets so that tokens are known. */
-export function readForAudit(options: WorkspaceOptions, paths: string[], max: number): { files: { path: string; content: string }[]; skipped: number } {
+export function readForAudit(options: WorkspaceOptions, paths: string[], max: number): { files: { path: string; content: string; lookup?: boolean }[]; skipped: number } {
   const chosen = new Map<string, string>();
   let skipped = 0;
   const roots = new Set<string>();
@@ -85,16 +96,30 @@ export function readForAudit(options: WorkspaceOptions, paths: string[], max: nu
     const local = relative(root, path).split(sep).join("/");
     if (lstatSync(path).isDirectory()) {
       const prefix = local ? `${local}/` : "";
-      for (const f of readWorkspace(options, path).files) if (f.content !== undefined && /\.[jt]sx$/.test(f.path) && !/\.(test|spec|stories)\./.test(f.path)) { if (chosen.size < max) chosen.set(prefix + f.path, f.content); else skipped++; }
+      for (const f of readWorkspace(options, path).files) if (f.content !== undefined && (/\.[jt]sx$/.test(f.path) || (/\.js$/.test(f.path) && NATIVE.test(f.content) && /<[A-Z]/.test(f.content))) && !/\.(test|spec|stories)\./.test(f.path)) { if (chosen.size < max) chosen.set(prefix + f.path, f.content); else skipped++; }
     } else {
       if (!/\.([cm]?[jt]sx?|css|scss)$/.test(path)) throw new Error(`${wanted} isn't a React or CSS file.`);
       if (lstatSync(path).size > options.maxFileSize) throw new Error(`${wanted} is too large to check.`);
       chosen.set(local, readFileSync(path, "utf8"));
     }
   }
+  const lookup = new Map<string, string>();
+  if ([...chosen.values()].some((c) => NATIVE.test(c))) for (const root of roots) {
+    // Themes and shared styles of a React Native app are in code, so follow the imports to find them.
+    const all = new Map(readWorkspace(options, root).files.flatMap((f) => (f.content !== undefined && /\.([cm]?[jt]sx?|json)$/.test(f.path) ? [[f.path, f.content] as const] : [])));
+    let edge = [...chosen].filter(([, c]) => NATIVE.test(c));
+    for (let depth = 0; depth < 3 && edge.length; depth++) {
+      const next: [string, string][] = [];
+      for (const [path, content] of edge) for (const [, spec] of content.matchAll(/(?:from|require\()\s*["']([^"']+)["']/g)) {
+        const hit = resolveImport(path, spec, all);
+        if (hit && !chosen.has(hit) && !lookup.has(hit) && chosen.size + lookup.size < 58) { lookup.set(hit, all.get(hit)!); next.push([hit, all.get(hit)!]); }
+      }
+      edge = next;
+    }
+  }
   for (const root of roots) {
     let styles = 0;
     for (const f of readWorkspace(options, root).files) if (f.content !== undefined && /\.(css|scss)$/.test(f.path) && /--[\w-]+\s*:/.test(f.content) && !chosen.has(f.path) && styles++ < 15) chosen.set(f.path, f.content);
   }
-  return { files: [...chosen].map(([path, content]) => ({ path, content })), skipped };
+  return { files: [...[...chosen].map(([path, content]) => ({ path, content })), ...[...lookup].map(([path, content]) => ({ path, content, lookup: true }))], skipped };
 }

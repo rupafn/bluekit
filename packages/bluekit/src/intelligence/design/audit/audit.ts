@@ -1,4 +1,5 @@
 import { readCss } from "./css.ts";
+import { isNativeFile } from "./native.ts";
 import { nameFromContent, parseFile, type Parsed } from "./parse.ts";
 import { checks, openingTag, RULES, type RuleId } from "./rules.ts";
 import type { AuditInput, AuditResult, Finding, FindingCategory } from "./types.ts";
@@ -22,7 +23,11 @@ export function auditUi({ files, tokens = {} }: AuditInput): AuditResult {
     if (/\.(css|scss|pcss)$/.test(path)) continue;
     if (!CODE.test(path) && /\.\w+$/.test(path)) { unread.push({ file: path, reason: "Only .jsx, .tsx, .js, .ts and .css files are checked." }); continue; }
     if (content.length > LIMITS.characters) { unread.push({ file: path, reason: `It's longer than ${LIMITS.characters.toLocaleString("en")} characters.` }); continue; }
-    try { parsed.push(parseFile(path, content)); } catch (error) { unread.push({ file: path, reason: `The code couldn't be read: ${(error as Error).message.split("\n")[0]}` }); }
+    try {
+      const file = parseFile(path, content);
+      // The rules here are about HTML. Saying that a native screen is fine would be wrong.
+      if (isNativeFile(file)) unread.push({ file: path, reason: "This is React Native, and these rules are for the web. audit_ui checks it with the mobile rules." }); else parsed.push(file);
+    } catch (error) { unread.push({ file: path, reason: `The code couldn't be read: ${(error as Error).message.split("\n")[0]}` }); }
   }
   for (const file of parsed) {
     const report = (rule: RuleId, el: Parsed["elements"][number], draft: Partial<Finding> & { issue: string }) => {

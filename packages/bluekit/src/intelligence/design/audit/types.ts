@@ -33,7 +33,7 @@ export type Finding = {
   alsoAt?: { file: string; line: number }[];
 };
 
-export type AuditFile = { path: string; content: string };
+export type AuditFile = { path: string; content: string; /** Only used to look up styles and values, and not checked itself. */ lookup?: boolean };
 export type AuditInput = {
   files: AuditFile[];
   /** Tokens that aren't in the CSS files, such as { "--text-muted": "#5B5B66" }. */

@@ -105,7 +105,7 @@ export function Agents() {
           <Agent name="JSON" code={file({ format: "json", key: "mcpServers", extra: { type: "stdio" } })}
             yours="Any agent that can start a local MCP server can use BlueKit. Most use settings like these. Your agent's guide says which file they go in."
             note={<>If your agent has a form instead, choose <strong>stdio</strong> as the type, <code>{command}</code> as the command and <code>{args.join(" ")}</code> as the arguments.</>}
-            works={<p>bluekit is in your agent's list of MCP servers, with 25 tools.</p>}
+            works={<p>bluekit is in your agent's list of MCP servers, with 27 tools.</p>}
             trouble={[["Your agent only takes a web address", <>BlueKit runs on your computer, so it has no web address to connect to. Agents that only run in a browser can't use it, but you can still <Link href="/docs/install#with-shadcn">add components with shadcn</Link>.</>]]} />
         ) },
       ]} />

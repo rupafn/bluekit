@@ -25,7 +25,7 @@ before(async () => { [client, hosted] = await Promise.all([start(4871), start(48
 after(async () => { await Promise.all([client.close(), hosted.close()]); });
 
 const OLD = ["get_changes", "finish_change", "search_components", "get_component", "get_setup", "get_guidelines"];
-const NEW = ["get_design_guidelines", "recommend_components", "get_design_direction", "search_motion", "get_motion_component", "recommend_motion", "search_bloom", "get_bloom_aesthetic", "recommend_bloom", "search_blocks", "get_block", "recommend_blocks", "audit_ui", "suggest_ui_improvements", "analyze_project_structure", "detect_structure_issues", "suggest_restructuring", "preview_restructuring", "validate_restructuring"];
+const NEW = ["get_design_guidelines", "recommend_components", "get_design_direction", "search_motion", "get_motion_component", "recommend_motion", "search_bloom", "get_bloom_aesthetic", "recommend_bloom", "search_blocks", "get_block", "recommend_blocks", "audit_ui", "suggest_ui_improvements", "generate_mobile_theme", "audit_mobile_consistency", "analyze_project_structure", "detect_structure_issues", "suggest_restructuring", "preview_restructuring", "validate_restructuring"];
 test("mcp: all tools are there, described, and the new ones are read-only", async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), [...OLD, ...NEW].sort());
@@ -103,7 +103,7 @@ test("mcp: resources and prompts", async () => {
   assert.ok(uris.includes("bluekit://principles/wcag") && uris.includes("bluekit://visual-review"));
   const one = JSON.parse(((await client.readResource({ uri: "bluekit://principles/wcag" })).contents[0] as { text: string }).text);
   assert.equal(one.references[0].status, "verified");
-  assert.deepEqual((await client.listPrompts()).prompts.map((p) => p.name).sort(), ["build_page", "improve_page", "organise_project", "watch"]);
+  assert.deepEqual((await client.listPrompts()).prompts.map((p) => p.name).sort(), ["build_page", "improve_app", "improve_page", "organise_project", "watch"]);
   assert.match(JSON.stringify(await client.getPrompt({ name: "improve_page", arguments: { page: "src/App.tsx" } })), /Wait for my answer/);
 });
 test("mcp: long answers are shortened, and say so", async () => {
@@ -136,4 +136,24 @@ test("mcp: lists can be short, in pages, and never hold source code", async () =
   const page = (await call("search_motion", { limit: 10, offset: 10, detail: "names" })).structuredContent;
   assert.equal(page.animations.length, 10); assert.equal(page.nextOffset, 20); assert.deepEqual(Object.keys(page.animations[0]), ["id", "about"]);
   for (const name of ["search_components", "search_motion"]) assert.doesNotMatch((await call(name)).content[0].text, /export function|useEffect/);
+});
+test("mcp: mobile apps, from direction to audit, with the tools that were there", async () => {
+  const spec = { platform: ["ios", "android"], framework: "react-native", appType: "productivity", screenType: "today", objective: "Help users resume incomplete goals", aesthetic: "calm-minimal", preserveBrand: true, checkAntiSlop: true, checkAccessibility: true, checkPerformance: true };
+  const d = (await call("get_design_direction", spec)).structuredContent; assert.equal(d.basedOn.app, "Productivity"); assert.equal(d.basedOn.screen, "Today"); assert.equal(d.otherLooks.length, 2);
+  const g = (await call("get_design_guidelines", { useCase: "Bottom tabs and back", platform: "android", framework: "expo", topics: ["navigation"] })).structuredContent; assert.ok(g.guidance.every((x: any) => x.topic === "navigation")); assert.deepEqual(g.target.platforms, ["android"]);
+  const parts = (await call("recommend_components", { useCase: "Settings screen", framework: "react-native" })).structuredContent; assert.deepEqual(parts.recommended, []); assert.match(parts.native.note, /can't be imported into React Native/);
+  assert.match((await call("recommend_motion", { request: "confetti when a task is done", framework: "react-native", frequency: "many-times-a-day" })).structuredContent.verdict, /leave it out/); assert.match((await call("recommend_bloom", { request: "a botanical checkbox", platform: "ios" })).structuredContent.status, /no native Bloom/);
+  const t = (await call("generate_mobile_theme", { brandColor: "#3F5F4B" })).structuredContent; assert.match(t.code, /useColorScheme/); assert.match((await call("generate_mobile_theme", {})).content[0].text, /it would be a guess/);
+  const screen = `import { Pressable } from "react-native"; import { X } from "lucide-react-native"; export const Close = ({ close }) => <Pressable onPress={close} style={{ width: 20, height: 20 }}><X size={20} /></Pressable>;`;
+  const a = (await call("audit_ui", { code: screen })).structuredContent; assert.equal(a.kind, "react-native"); assert.equal(a.findings[0].rule, "control-name"); assert.equal(a.findings[0].severity, "critical"); assert.ok(a.rules["touch-target"].reference.url);
+  assert.ok(!(await call("audit_ui", { code: screen, config: { rules: { "touch-target": "off" } } })).structuredContent.findings.some((f: any) => f.rule === "touch-target"));
+  const plan = (await call("suggest_ui_improvements", { code: screen })).structuredContent; assert.equal(plan.kind, "react-native"); assert.equal(plan.recommendations[0].rule, "control-name");
+  assert.ok((await call("audit_mobile_consistency", { files: [{ path: "a.tsx", content: screen }] }, hosted)).structuredContent.summary);
+  assert.ok(JSON.parse(((await client.readResource({ uri: "bluekit://mobile-review" })).contents[0] as any).text).devices.length); assert.equal(JSON.parse(((await client.readResource({ uri: "bluekit://mobile/screens/today" })).contents[0] as any).text).checklist.screen, "Today"); await assert.rejects(client.readResource({ uri: "bluekit://mobile/principles/nope" }));
+  assert.match(((await client.getPrompt({ name: "improve_app", arguments: { screens: "src/screens" } })).messages[0].content as any).text, /audit_mobile_consistency/);
+});
+test("mcp: web requests are answered as before", async () => {
+  const d = (await call("get_design_direction", { productType: "Clinic booking", pageType: "Appointment form", platform: "mobile" })).structuredContent; assert.ok(d.layout && d.density && !d.target);
+  const a = (await call("audit_ui", { code: `<button><svg /></button>` })).structuredContent; assert.equal(a.kind, undefined); assert.equal(a.findings[0].rule, "button-name");
+  assert.ok((await call("recommend_components", { useCase: "Settings page" })).structuredContent.recommended.length); assert.ok((await call("get_design_guidelines", { useCase: "Pricing page" })).structuredContent.principles.length);
 });

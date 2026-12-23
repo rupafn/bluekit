@@ -1,6 +1,6 @@
 ---
 name: bluekit
-description: Design rules for building or changing web pages, screens and components. Use for any task that affects how something looks or reads, including new pages, redesigns, forms, buttons and "make this look better".
+description: Design rules for building or changing web pages, React Native and Expo apps, screens and components. Use for any task that affects how something looks or reads, including new pages, redesigns, forms, buttons and "make this look better".
 ---
 
 # BlueKit design skills
@@ -24,6 +24,7 @@ Your job is to make something that looks like a person designed it for this app.
 | Headings, buttons, errors, empty screens | `references/words.md` |
 | Forms, inputs, buttons, keyboard use | `references/controls.md` |
 | Hover, loading, transitions, animation | `references/motion.md` |
+| A React Native or Expo app | `references/mobile.md` |
 
 For a whole page, read layout, type, color and words.
 
@@ -52,6 +53,7 @@ These rules are for the page and for each component in it. If the person asks fo
 - Animation or effects: call `recommend_motion` first, and say why it fits. Add one only if the person wants it.
 - BlueKit Bloom, or a look such as botanical, coquette, porcelain or quiet luxury: call `recommend_bloom`. Set the variables it gives you once, build the page, and add one decorative piece last. Never choose this look because of someone's gender.
 - Finished: call `audit_ui` on the files you changed, and fix confirmed issues.
+- A React Native or Expo app: read `references/mobile.md`, and pass `framework: "react-native"`. Never import BlueKit's web components there.
 - Moving files: always show `preview_restructuring` and wait for a clear yes.
 
 Call `search_components` before you write a button, input or alert yourself. Use `get_component` with styles that match the app.

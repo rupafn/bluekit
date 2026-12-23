@@ -202,7 +202,7 @@ export function DocsInstall() {
   );
 }
 
-const tree = (folder: string) => `your-project/\n└── ${folder}/\n    └── skills/\n        └── bluekit/\n            ├── SKILL.md         start here, read every time\n            └── references/\n                ├── layout.md    structure and spacing\n                ├── type.md      fonts and headings\n                ├── color.md     colour, borders and shadows\n                ├── words.md     headings, buttons and errors\n                ├── controls.md  forms and keyboard use\n                └── motion.md    movement`;
+const tree = (folder: string) => `your-project/\n└── ${folder}/\n    └── skills/\n        └── bluekit/\n            ├── SKILL.md         start here, read every time\n            └── references/\n                ├── layout.md    structure and spacing\n                ├── type.md      fonts and headings\n                ├── color.md     colour, borders and shadows\n                ├── words.md     headings, buttons and errors\n                ├── controls.md  forms and keyboard use\n                ├── motion.md    movement\n                └── mobile.md    React Native and Expo apps`;
 
 export function DocsSkills() {
   return (
