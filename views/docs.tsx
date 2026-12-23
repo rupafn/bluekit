@@ -1,17 +1,17 @@
 import { QuietLink as Link } from "../components/link";
 import type { ReactNode } from "react";
 import { OnThisPage, type Sections } from "../components/on-this-page";
-import { REPO } from "../components/config";
+import { PACKAGE, REPO } from "../components/config";
 import { Frame, Shell } from "../components/shell";
 import { SiteCode } from "../components/site-code";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 
 const pages = [
   ["/docs", "Start here"],
-  ["/docs/install", "Install with shadcn"],
+  ["/docs/install", "Install BlueKit"],
   ["/docs/skills", "Teach your agent"],
   ["/docs/agents", "Connect your agent"],
-  ["/docs/connect", "Change your running app"],
+  ["/docs/connect", "Make visual edits"],
 ] as const;
 
 export function Docs({ here, title, lead, sections, children }: { here: (typeof pages)[number][0]; title: string; lead: string; sections?: Sections; children: ReactNode }) {
@@ -33,7 +33,7 @@ export function DocsHome() {
     <Docs here="/docs" title="Start here" lead="BlueKit helps you and your coding agent build React apps that don't look generated. There are four ways to use it. Each works without the others.">
       <ul className="ways">
         <li>
-          <h2><Link href="/docs/install">Add a component</Link></h2>
+          <h2><Link href="/docs/install#with-shadcn">Add a component</Link></h2>
           <p>Pick a button, alert or input on this site, change it, and add it to your project with one shadcn command. No agent needed.</p>
           <p className="time">Best if you want one good component now.</p>
         </li>
@@ -43,7 +43,7 @@ export function DocsHome() {
           <p className="time">Best if your agent's pages all look the same.</p>
         </li>
         <li>
-          <h2><Link href="/docs/connect">Change your running app</Link></h2>
+          <h2><Link href="/docs/connect">Make visual edits</Link></h2>
           <p>Click a button in your own app, swap or restyle it in a side panel, and your agent updates the code.</p>
           <p className="time">Best if you already have an app and want to improve it.</p>
         </li>
@@ -66,12 +66,87 @@ export function DocsHome() {
 
 export function DocsInstall() {
   return (
-    <Docs here="/docs/install" title="Install with shadcn" lead="Add a BlueKit component to your project with the shadcn command line tool. The code goes into your own folder, so you can change anything."
-      sections={[["add-your-first", "Add your first one"], ["what-you-get", "What you get"], ["short-names", "Use short names"], ["javascript", "Without TypeScript"], ["install-help", "If something goes wrong"]]}>
-      <h2 id="add-your-first">Add your first one</h2>
+    <Docs here="/docs/install" title="Install BlueKit" lead="There are two ways to add BlueKit to your project: with npm, through your coding agent, or with shadcn, one component at a time. Both put the code in your own folder, so you can change anything."
+      sections={[["choose", "Which one to use"], ["with-npm", "Install with npm"], ["visual-edits", "Make visual edits"], ["one-version", "Keep one version"], ["with-shadcn", "Install with shadcn"], ["what-you-get", "What you get"], ["short-names", "Use short names"], ["javascript", "Without TypeScript"], ["install-help", "If something goes wrong"]]}>
+      <h2 id="choose">Which one to use</h2>
+      <dl className="notes">
+        <div><dt><a href="#with-npm">npm</a>, if you build with a coding agent</dt><dd>Claude Code, Cursor, Codex or VS Code can then find components, add them and change them for you. It also gives your agent animations, design advice and the visual editor.</dd></div>
+        <div><dt><a href="#with-shadcn">shadcn</a>, if you want to add components yourself</dt><dd>You copy a command from this site and run it. You don't need an agent.</dd></div>
+      </dl>
+      <p>You can use both in the same project.</p>
+
+      <h2 id="with-npm">Install with npm</h2>
+      <Steps>
+        <Step title="Check Node.js">
+          <p>You need version 22.6 or newer. If yours is older, get a new one from <a href="https://nodejs.org">nodejs.org</a>.</p>
+          <SiteCode tabs={[{ name: "Terminal", code: "node -v" }]} />
+        </Step>
+        <Step title="Open your project">
+          <p>In a terminal, go to the folder that has your app's <code>package.json</code>.</p>
+          <SiteCode tabs={[{ name: "Terminal", code: "cd your-project" }]} />
+        </Step>
+        <Step title="Run the set-up command">
+          <SiteCode tabs={[{ name: "Terminal", code: `npx ${PACKAGE} init` }]} />
+          <p>npx comes with Node.js. It downloads BlueKit from npm and starts it, so there's nothing to install first. If it asks to install <code>{PACKAGE}</code>, type <code>y</code>.</p>
+        </Step>
+        <Step title="Answer its questions">
+          <p>Choose your agent, then press Enter to set up only this project. It shows the change it will make. Type <code>y</code> to write it.</p>
+        </Step>
+        <Step title="Start your agent in this folder">
+          <p>If your agent is already open, quit it first. It only looks for BlueKit when it starts. Then do this for the agent you chose:</p>
+          <dl className="notes">
+            <div><dt>Claude Code</dt><dd>In the same terminal, type <code>claude</code> and press Enter. When it says it found a new MCP server, choose <strong>Use this MCP server</strong>. This is Claude Code in the terminal, not the Claude desktop app.</dd></div>
+            <div><dt>Codex</dt><dd>In the same terminal, type <code>codex</code> and press Enter. If it asks whether you trust the project, say yes.</dd></div>
+            <div><dt>Cursor</dt><dd>Open your project's folder. In the sidebar, choose <strong>Customize</strong>, then <strong>MCPs</strong>, and turn bluekit on if it's off.</dd></div>
+            <div><dt>VS Code</dt><dd>Open your project's folder, and trust it if it asks.</dd></div>
+          </dl>
+        </Step>
+        <Step title="Check that it works">
+          <p>Type this in your agent's chat, not in the terminal's command line:</p>
+          <Ask>Use BlueKit to list available button components.</Ask>
+          <p>You should get a list with Solid button, Outline button and others. If your agent asks to use a BlueKit tool, allow it.</p>
+        </Step>
+        <Step title="Add your first component">
+          <p>Say what you want and where:</p>
+          <Ask>Add the BlueKit solid button to my home page.</Ask>
+          <p>Your agent adds the files to your project and uses the button on the page.</p>
+        </Step>
+      </Steps>
+      <p>For manual settings and help with each agent, see <Link href="/docs/agents">Connect your agent</Link>.</p>
+
+      <h2 id="visual-edits">Make visual edits</h2>
+      <p>You can change things by clicking them in your own app instead of describing them. Finish <a href="#with-npm">Install with npm</a> first, because your agent runs the side panel.</p>
+      <Steps>
+        <Step title="Add the panel to your app, once">
+          <p>Ask your agent:</p>
+          <Ask>Set up BlueKit in this project.</Ask>
+          <p>It adds one script that only loads while you're developing. People who visit your live site never see it.</p>
+        </Step>
+        <Step title="Open your app in the browser">
+          <p>Start your app the way you usually do, such as <code>npm run dev</code>, in a second terminal window. Keep your agent open in the first. Then open the app, or reload it, and choose <strong>BlueKit</strong> at the bottom right.</p>
+        </Step>
+        <Step title="Click something and change it">
+          <p><strong>Replace</strong> swaps it for a BlueKit component. <strong>Adjust</strong> changes its size, colour, corners or text. You see the change straight away, but your code stays the same for now.</p>
+        </Step>
+        <Step title="Send it to your agent">
+          <p>Choose <strong>Send to agent</strong> in the panel. Then tell your agent:</p>
+          <Ask>Apply my BlueKit changes.</Ask>
+          <p>The panel says <strong>Done</strong> when your code is updated.</p>
+        </Step>
+      </Steps>
+      <p>The <Link href="/docs/connect">visual edits guide</Link> shows how to add the panel yourself, and what to do if it doesn't appear.</p>
+
+      <h2 id="one-version">Keep one version</h2>
+      <p><a href="#with-npm">Install with npm</a> uses the newest BlueKit. If you want everyone on your team to use the same version, install it in the project before you run the set-up command:</p>
+      <SiteCode tabs={[{ name: "npm", code: `npm install --save-dev ${PACKAGE}\nnpx ${PACKAGE} init` }]} />
+      <p>Your agent then starts the version in your <code>package.json</code>. To move to the newest one:</p>
+      <SiteCode tabs={[{ name: "npm", code: `npm install --save-dev ${PACKAGE}@latest` }]} />
+      <p>Installing the package doesn't let you import components from it. <code>{`import { SolidButton } from "${PACKAGE}"`}</code> won't work. Components are copied into your project, by your agent or by shadcn.</p>
+
+      <h2 id="with-shadcn">Install with shadcn</h2>
       <Steps>
         <Step title="Open your project">
-          <p>In a terminal, go to the folder that has your <code>package.json</code>.</p>
+          <p>In a terminal, go to the folder that has your app's <code>package.json</code>.</p>
           <SiteCode tabs={[{ name: "Terminal", code: "cd your-project" }]} />
         </Step>
         <Step title="Set up shadcn, once">
@@ -94,24 +169,27 @@ export function DocsInstall() {
       </Steps>
 
       <h2 id="what-you-get">What you get</h2>
-      <p>Two files for each component, and no extra packages.</p>
+      <p>Both ways give you two files for each component, and no extra packages.</p>
       <SiteCode tabs={[{ name: "Your project", code: `components/\n└── bluekit/\n    ├── solid-button.tsx   the component\n    └── solid-button.css   how it looks` }]} />
       <p>To change the look later, edit the <code>.css</code> file. It's ordinary CSS with one class for each part.</p>
 
       <h2 id="short-names">Use short names</h2>
-      <p>If you'll add several components, tell shadcn where BlueKit is. Add this to your <code>components.json</code>, next to the settings already there:</p>
+      <p>This is for shadcn. If you'll add several components, tell shadcn where BlueKit is. Add this to your <code>components.json</code>, next to the settings already there:</p>
       <SiteCode tabs={[{ name: "components.json", code: `"registries": {\n  "@bluekit": "{site}/r/{name}.json"\n}` }]} />
       <p>Then you can add them by name:</p>
       <SiteCode tabs={[{ name: "Terminal", code: "npx shadcn@latest add @bluekit/solid-button @bluekit/note-alert @bluekit/basic-input" }]} />
 
       <h2 id="javascript">Without TypeScript</h2>
-      <p>Set <code>{`"tsx": false`}</code> in <code>components.json</code>. The same command then gives you <code>.jsx</code> files with no types.</p>
+      <p>With npm, your agent gets <code>.jsx</code> files if your project has no <code>tsconfig.json</code>. With shadcn, set <code>{`"tsx": false`}</code> in <code>components.json</code>, and the same command gives you <code>.jsx</code> files.</p>
 
       <h2 id="install-help">If something goes wrong</h2>
       <dl className="notes">
-        <div><dt>It asks to create components.json</dt><dd>shadcn isn't set up in this project yet. Do step 2 first.</dd></div>
+        <div><dt>npx says “could not determine executable to run”</dt><dd>npx is using an old or empty copy of BlueKit. Run <code>npx {PACKAGE}@latest init</code>.</dd></div>
+        <div><dt>BlueKit says there's no project here</dt><dd>Go to the folder that has your app's <code>package.json</code>, and run the command again.</dd></div>
+        <div><dt>Your agent doesn't list the buttons</dt><dd><Link href="/docs/agents#agent-help">Check the connection</Link>.</dd></div>
+        <div><dt>shadcn asks to create components.json</dt><dd>shadcn isn't set up in this project yet. Do step 2 of <a href="#with-shadcn">Install with shadcn</a> first.</dd></div>
         <div><dt>Your app can't find @/components</dt><dd>Your project uses a different path. Look at <code>aliases</code> in <code>components.json</code>, or import the file with a relative path such as <code>../components/bluekit/solid-button</code>.</dd></div>
-        <div><dt>It can't reach the address</dt><dd>If the address starts with <code>http://localhost</code>, the BlueKit website has to be running on your computer.</dd></div>
+        <div><dt>shadcn can't reach the address</dt><dd>If the address starts with <code>http://localhost</code>, the BlueKit website has to be running on your computer.</dd></div>
         <div><dt>The button looks different in your app</dt><dd>Your own CSS may be changing every button. Look for a rule such as <code>.form button</code> and make it more specific.</dd></div>
       </dl>
     </Docs>

@@ -106,7 +106,7 @@ export function Agents() {
             yours="Any agent that can start a local MCP server can use BlueKit. Most use settings like these. Your agent's guide says which file they go in."
             note={<>If your agent has a form instead, choose <strong>stdio</strong> as the type, <code>{command}</code> as the command and <code>{args.join(" ")}</code> as the arguments.</>}
             works={<p>bluekit is in your agent's list of MCP servers, with 19 tools.</p>}
-            trouble={[["Your agent only takes a web address", <>BlueKit runs on your computer, so it has no web address to connect to. Agents that only run in a browser can't use it, but you can still <Link href="/docs/install">add components with shadcn</Link>.</>]]} />
+            trouble={[["Your agent only takes a web address", <>BlueKit runs on your computer, so it has no web address to connect to. Agents that only run in a browser can't use it, but you can still <Link href="/docs/install#with-shadcn">add components with shadcn</Link>.</>]]} />
         ) },
       ]} />
 
@@ -115,7 +115,7 @@ export function Agents() {
       <Ask>Use BlueKit to list available button components.</Ask>
       <p>It should use the tool <code>search_components</code> and name seven buttons, including Solid button, Outline button and Key button. If it lists buttons without using that tool, it's guessing.</p>
       <p>Your agent decides for itself when to use a tool, so say “BlueKit” when you want to be sure. To make it a habit, <Link href="/design#always-on">add a few lines to your agent's instructions</Link>.</p>
-      <p>Next, you can <Link href="/docs/connect">pick and change things in your running app</Link>, or <Link href="/design">ask for design advice</Link>.</p>
+      <p>Next, you can <Link href="/docs/connect">make visual edits in your own app</Link>, or <Link href="/design">ask for design advice</Link>.</p>
 
       <h2 id="options">Command options</h2>
       <dl className="props">

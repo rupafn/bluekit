@@ -5,9 +5,10 @@ import { QuietLink as Link } from "../components/link";
 
 export function Connect() {
   return (
-    <Docs here="/docs/connect" title="Change your running app" lead="Click things in your own app, change them in a side panel, and have your agent update the code."
-      sections={[["set-it-up", "Set it up"], ["make-a-change", "Make a change"], ["agent-tools", "What your agent can do"], ["where-it-works", "Where it works"], ["connect-help", "If something goes wrong"]]}>
+    <Docs here="/docs/connect" title="Make visual edits" lead="Click something in your own app, change it in a side panel, and have your agent update the code."
+      sections={[["set-it-up", "Set it up"], ["make-a-change", "Make an edit"], ["agent-tools", "What your agent can do"], ["where-it-works", "Where it works"], ["connect-help", "If something goes wrong"]]}>
       <h2 id="set-it-up">Set it up</h2>
+      <p>You do this once for each project.</p>
       <Steps>
         <Step title="Connect your agent">
           <p>If you haven't yet, <Link href="/docs/agents">connect BlueKit to Claude Code, Cursor, Codex or VS Code</Link>. One command does it.</p>
@@ -21,18 +22,22 @@ export function Connect() {
           { name: "Vite", code: `// src/main.tsx\nif (import.meta.env.DEV) {\n  const script = document.createElement("script");\n  script.src = "${PANEL_URL}";\n  document.head.append(script);\n}` },
           { name: "React Router", code: `// app/root.tsx, inside <body>\n{import.meta.env.DEV && <script src="${PANEL_URL}" async />}` },
         ]} />
-
+        </Step>
+        <Step title="Open your app in the browser">
+          <p>Start your app the way you usually do, such as <code>npm run dev</code>, in a second terminal window. Keep your agent open in the first, because it runs the panel. Then open the app, or reload it. There's a <strong>BlueKit</strong> button at the bottom right.</p>
         </Step>
       </Steps>
 
-      <h2 id="make-a-change">Make a change</h2>
+      <h2 id="make-a-change">Make an edit</h2>
       <Steps>
-        <Step title="Pick something"><p>Open your app in the browser and choose <strong>BlueKit</strong> at the bottom right. Then click the button, alert or anything else you want to change.</p></Step>
-        <Step title="Change it"><p><strong>Replace</strong> swaps it for a BlueKit component. <strong>Adjust</strong> changes the size, colour, corners or text of what's there. Nothing is saved yet.</p></Step>
+        <Step title="Pick something"><p>Choose <strong>BlueKit</strong> at the bottom right of your app. Then click the button, alert or anything else you want to change.</p></Step>
+        <Step title="Change it"><p><strong>Replace</strong> swaps it for a BlueKit component. <strong>Adjust</strong> changes the size, colour, corners or text of what's there. You see it on the page, but your code stays the same for now.</p></Step>
         <Step title="Send it">
           <p>Choose <strong>Send to agent</strong>, then tell your agent:</p>
           <Ask>Apply my BlueKit changes.</Ask>
-          <p>The panel says <strong>Done</strong> when the code is updated. To skip this message each time, say “watch BlueKit” once.</p>
+          <p>The panel says <strong>Done</strong> when the code is updated. To skip this message each time, say this once:</p>
+          <Ask>Watch BlueKit.</Ask>
+          <p>It then applies each change as you send it, until you tell it to stop.</p>
         </Step>
       </Steps>
 
