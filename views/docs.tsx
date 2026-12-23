@@ -149,6 +149,7 @@ export function DocsInstall() {
       <p>Installing the package doesn't let you import components from it. <code>{`import { SolidButton } from "${PACKAGE}"`}</code> won't work. Components are copied into your project, by your agent or by shadcn.</p>
 
       <h2 id="with-shadcn">Install with shadcn</h2>
+      <p>BlueKit's components are its own code, written in React and CSS. They install with the shadcn CLI and use its registry format. BlueKit isn't affiliated with shadcn.</p>
       <Steps>
         <Step title="Open your project">
           <p>In a terminal, go to the folder that has your app's <code>package.json</code>.</p>

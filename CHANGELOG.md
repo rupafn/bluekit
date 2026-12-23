@@ -2,7 +2,7 @@
 
 What changed in [`bluekitmcp`](https://www.npmjs.com/package/bluekitmcp). The website changes more often.
 
-## Not on npm yet (0.1.3)
+## 0.1.3
 
 - **Mobile design intelligence**, for React Native and Expo. Pass `framework: "react-native"` to the design tools you already have, and they answer for apps: 22 kinds of app, 22 kinds of screen, 30 principles and 117 guides, with sources.
 - **`audit_ui` reads React Native.** Until now it said there was nothing to fix, because it only understood HTML. It now has 49 rules for native code. It follows themes, dark mode, `Platform.select` and NativeWind, and lists what it couldn't work out.

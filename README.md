@@ -40,6 +40,8 @@ npx shadcn@latest add "https://bluekit.dev/r/solid-button.json"
 
 The files go into your project, so you can change them. TypeScript and JavaScript both work.
 
+BlueKit's components are its own code, written in React and CSS. They install with the shadcn CLI and use its registry format. BlueKit isn't affiliated with shadcn.
+
 ## What's in it
 
 - **[Components](https://bluekit.dev/components).** 55 React components in 81 styles, from buttons to tables.
