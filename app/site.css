@@ -54,6 +54,17 @@ code, pre { font-family: var(--code); font-size: 14px; }
 .foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .foot-end { gap: 8px 32px; padding-block: 20px 28px; font-size: var(--t2); }
 .foot-end .brand { color: var(--ink); font-weight: 600; }
+.foot-link { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.foot-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* The question about cookies. Both answers look the same on purpose. */
+.visits { position: fixed; inset: auto 0 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 14px max(32px, calc((100vw - 1216px) / 2)) calc(14px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--edge); font-size: var(--t2); }
+.visits:focus { outline: none; }
+.visits p { max-width: 72ch; }
+.visits > div { display: flex; gap: 8px; }
+.visits .bk-outline-button { min-height: 44px; min-width: 96px; background-color: var(--paper); color: var(--ink); border-color: var(--edge-2); }
+.visits .bk-outline-button:hover { background-color: var(--wash); }
+html:has(.visits) { scroll-padding-bottom: 150px; }
+@media (max-width: 640px) { .visits { padding-inline: 20px; } .visits > div { width: 100%; } .visits .bk-outline-button { flex: 1; } }
 
 .early, .explore, .try, .begin { max-width: 1280px; margin-inline: auto; padding-inline: 32px; }
 .go { background: var(--blue); color: var(--on-blue); padding: 11px 18px; border-radius: var(--r2); text-decoration: none; font-weight: 580; line-height: 22px; }

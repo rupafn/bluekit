@@ -7,6 +7,7 @@ import { NavLink } from "./nav-link";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { RepoButton } from "./repo-button";
 import { ThemeButton } from "./theme";
+import { CookieChoices } from "./visits";
 import { ShowCurrent } from "./show-current";
 import { kinds, kindsByName, type KindId } from "../registry/kinds";
 
@@ -38,7 +39,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <ul><li><a href={REPO}>GitHub</a></li><li><a href={`https://www.npmjs.com/package/${PACKAGE}`}>npm</a></li><li><a href={`${REPO}/issues`}>Report a problem</a></li></ul>
           </nav>
         </div>
-        <div className="foot-end"><span className="brand"><Mark /> © BlueKit 2026</span></div>
+        <div className="foot-end"><span className="brand"><Mark /> © BlueKit 2026</span><CookieChoices /></div>
       </footer>
     </>
   );

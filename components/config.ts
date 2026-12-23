@@ -11,3 +11,6 @@ export const PANEL_URL = "http://localhost:4747/bluekit.js";
 export const REPO = "https://github.com/rupafn/bluekit";
 /** Where the website lives. Change it if you use another domain. */
 export const HOME = "https://bluekit.dev";
+
+/** Google Analytics for the live website. It isn't secret. Leave it empty to turn counting off, and the question with it. */
+export const ANALYTICS: string = "G-91M7QYWDF8";
