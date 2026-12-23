@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "bluekit": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "bluekitmcp"
+      ]
+    }
+  }
+}

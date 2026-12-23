@@ -11,18 +11,11 @@ Frontend intelligence for AI coding agents. BlueKit is an MCP server and a set o
 
 Everything runs on your computer. There's no account, API key or extra AI service.
 
-```bash
-npm install
-npm run dev
-```
-
-The website opens at http://localhost:3000. You need Node 22.6 or newer. `npm install` also compiles the MCP server.
-
 ## Use it on one of your apps
 
-1. Add the MCP server to your agent, with the real path to this folder:
-   `claude mcp add bluekit -- node /path/to/bluekit/packages/bluekit/bin/bluekit.mjs`
-   (`codex mcp add` takes the same form.)
+You need Node.js 22.6 or newer. You don't need to download this repository.
+
+1. In your app's folder, run `npx bluekitmcp init`. It connects BlueKit to Claude Code, Codex, Cursor or VS Code. For another agent, add the command `npx -y bluekitmcp` to its MCP servers.
 2. In your app's project, tell your agent: "Set up BlueKit." It adds one script that only loads in development.
 3. Start your app, choose BlueKit at the bottom right, pick something and choose **Send to agent**.
 4. Tell your agent: "Apply my BlueKit changes." Or say "Watch BlueKit" once, and it keeps going.
@@ -46,11 +39,7 @@ Once BlueKit is connected, use your own words. Your agent decides which tools to
 | "Review how my React project is organised." | It tells you what works and what doesn't. No files change |
 | "Approve changes 1, 3 and 4." | It applies only those, updates the imports, and checks the result |
 
-The same words suit Claude Code, Cursor, Codex and other agents that support MCP. For Cursor, put this in `.cursor/mcp.json`:
-
-```json
-{ "mcpServers": { "bluekit": { "command": "node", "args": ["/path/to/bluekit/packages/bluekit/bin/bluekit.mjs"], "env": { "BLUEKIT_ROOTS": "/path/to/your/project" } } } }
-```
+The same words suit Claude Code, Cursor, Codex and other agents that support MCP.
 
 Connecting a server doesn't make an agent use it every time. The [Design intelligence](http://localhost:3000/design#always-on) page has lines to add to `CLAUDE.md`, `AGENTS.md` or a Cursor rule.
 
@@ -101,6 +90,15 @@ npx skills add rupafn/bluekit
 
 With the website running, `npx shadcn@latest add "http://localhost:3000/r/bluekit-skills.json"` does the same for Claude Code. The full guide is at http://localhost:3000/docs/skills.
 
+## Work on BlueKit itself
+
+```bash
+npm install
+npm run dev
+```
+
+The website opens at http://localhost:3000. `npm install` also compiles the MCP server. To use your own copy in an agent, give it the path: `claude mcp add bluekit -- node /path/to/bluekit/packages/bluekit/bin/bluekit.mjs`
+
 ## Where things are
 
 | Path | What it is |
@@ -118,7 +116,8 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | `next.config.ts` | How long browsers and Firebase's CDN keep each kind of file |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
-| `packages/bluekit/src/cli.ts` | The MCP server |
+| `packages/bluekit/src/cli.ts`, `init.ts` | The commands, and the one that connects a project to an agent |
+| `packages/bluekit/src/server.ts` | The MCP server |
 | `packages/bluekit/src/tools.ts` | The design and project tools |
 | `packages/bluekit/src/workspace.ts` | The only code that reads project files |
 | `packages/bluekit/src/intelligence/design/` | Principles, references, directions, recommendations and the audit. No file access |
@@ -126,7 +125,9 @@ With the website running, `npx shadcn@latest add "http://localhost:3000/r/blueki
 | `registry/design.ts` | The design data for each component |
 | `packages/bluekit/src/bridge.ts` | Joins the panel in the browser to the agent |
 | `packages/bluekit/src/panel.ts` | The panel that opens in your app |
-| `packages/bluekit/bin/` | The compiled program. Made by `npm install`, not kept in Git |
+| `packages/bluekit/bin/` | Checks Node.js and starts the program |
+| `packages/bluekit/dist/` | The compiled program. Made by `npm install`, not kept in Git |
+| `packages/bluekit/README.md` | The page people see on npm |
 | `skills/bluekit/` | The BlueKit skills: `SKILL.md`, and one file for each topic in `references/` |
 | `views/docs.tsx`, `views/connect.tsx` | The docs pages |
 
@@ -166,7 +167,13 @@ In the CSS, keep one plain rule for the main class (`.bk-solid-button {`) with o
 
 The website runs on Firebase App Hosting, with its settings in `apphosting.yaml`. Every push to `main` puts a new version online. If you use a domain other than `bluekit.dev`, change `HOME` in `components/config.ts`.
 
-## Before you publish
+## Publish to npm
 
-- Put `packages/bluekit` on npm, then set `RUN_MCP` in `components/config.ts` to `npx -y bluekit`.
-- `npm test` checks the types, the library, the bridge, the audit, the project analysis and the MCP server.
+Only `packages/bluekit` goes on npm. `npm test` packs it, installs it in an empty project and runs it, and stops if anything is in it that shouldn't be.
+
+1. Sign in with `npm login`. npm asks for two-factor authentication when you publish.
+2. Set the version with `npm version patch -w packages/bluekit --no-git-tag-version`. Use `minor` for new features and `major` for changes that break things.
+3. Look at it with `npm publish -w packages/bluekit --dry-run`, then publish with `npm publish -w packages/bluekit`.
+4. After the first time, set `ON_NPM` to `true` in `components/config.ts`, so the website shows the short instructions.
+
+To use another name, run `npm run name-package -- the-new-name`, then `npm install`.

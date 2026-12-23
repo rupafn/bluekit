@@ -1,10 +1,10 @@
 // 1. Turns registry/ and skills/ into packages/bluekit/src/library.json, which the website,
 //    the install links, the MCP server and the in-app panel all read.
-// 2. Compiles the MCP server and the panel into packages/bluekit/bin/bluekit.mjs.
+// 2. Compiles the MCP server and the panel into packages/bluekit/dist, which is what goes on npm.
 import { build, type Plugin } from "esbuild";
 import prettier from "prettier";
 import { transform } from "sucrase";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { KindId } from "../registry/kinds.ts";
 import { buildMotion } from "./motion.ts";
@@ -93,9 +93,23 @@ const virtualPanel: Plugin = {
     b.onLoad({ filter: /.*/, namespace: "virtual" }, () => ({ contents: panel.outputFiles[0].text, loader: "text" }));
   },
 };
-await build({
-  entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/bin/bluekit.mjs`,
-  bundle: true, packages: "external", platform: "node", format: "esm", target: "node20", logLevel: "error",
+// Everything the program needs goes into one file: its libraries, the components, the design knowledge and the panel.
+// So it never looks for a file next to it, and npx has nothing else to download.
+const { name, version } = JSON.parse(readFileSync(`${PACKAGE}/package.json`, "utf8"));
+rmSync(`${PACKAGE}/dist`, { recursive: true, force: true });
+const { metafile } = await build({
+  entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/dist/cli.mjs`,
+  bundle: true, platform: "node", format: "esm", target: "node22", logLevel: "error", metafile: true, legalComments: "none", charset: "utf8",
+  define: { __NAME__: JSON.stringify(name), __VERSION__: JSON.stringify(version) },
+  // Some of the libraries still use require.
+  banner: { js: `import { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);` },
   plugins: [virtualPanel],
 });
+// Their licences ask to be passed on with the code.
+const used = [...new Set(Object.keys(metafile.inputs).flatMap((path) => path.match(/^.*node_modules\/(?:@[^/]+\/)?[^/]+/) ?? []))].sort();
+writeFileSync(`${PACKAGE}/dist/THIRD_PARTY_LICENSES.txt`, `This program includes these libraries.\n\n${used.map((folder) => {
+  const about = JSON.parse(readFileSync(`${folder}/package.json`, "utf8")), file = readdirSync(folder).find((f) => /^licen[cs]e/i.test(f));
+  if (!file) throw new Error(`${about.name} has no licence file.`);
+  return `${"-".repeat(60)}\n${about.name} ${about.version} (${about.license})\n\n${readFileSync(`${folder}/${file}`, "utf8").trim()}\n`;
+}).join("\n")}`);
 console.log(`Built ${components.length} components, ${moving.items.length} animations, the skills, the panel and the MCP server.`);

@@ -1,21 +1,47 @@
 {
-  "name": "bluekit",
+  "name": "bluekitmcp",
   "version": "0.1.0",
-  "description": "Frontend intelligence for AI coding agents: React components, design guidance, a UI audit and project analysis, over MCP.",
+  "description": "MCP server for BlueKit: React components, animations, design guidance and a visual editor for your AI coding agent.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "animation",
+    "claude",
+    "codex",
+    "cursor"
+  ],
+  "homepage": "https://bluekit.dev",
+  "bugs": "https://github.com/rupafn/bluekit/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rupafn/bluekit.git",
+    "directory": "packages/bluekit"
+  },
   "type": "module",
   "bin": {
     "bluekit": "bin/bluekit.mjs"
   },
   "files": [
-    "bin"
+    "bin",
+    "dist"
   ],
   "scripts": {
-    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts"
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "prepack": "npm run library --prefix ../..",
+    "prepublishOnly": "npm test --prefix ../.."
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.6"
   },
-  "dependencies": {
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
     "@babel/parser": "^7.29.21",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
