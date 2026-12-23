@@ -37,7 +37,7 @@ test("knowledge: research isn't turned into made-up limits", () => {
   for (const p of principles) assert.doesNotMatch(`${p.summary} ${p.explanation} ${p.application}`, /scientifically proven|studies prove/i);
 });
 test("registry: every component has design data that points at real things", () => {
-  assert.equal(Object.keys(kinds).length, 54);
+  assert.equal(Object.keys(kinds).length, 55);
   for (const [id, k] of Object.entries(kinds)) {
     for (const key of ["useCases", "avoid", "accessibility", "responsive", "variants", "principles", "states", "tags", "alternatives", "pairs", "mistakes"] as const) assert.ok(k[key].length, `${id} ${key}`);
     for (const p of k.principles) assert.ok(principleById(p), `${id}: ${p}`);

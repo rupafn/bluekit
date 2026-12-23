@@ -4,7 +4,7 @@
 
 Frontend intelligence for AI coding agents. BlueKit is an MCP server and a set of React components. It has four parts:
 
-- **Components.** 54 React components in 75 styles. Add them with shadcn, ask your agent, or swap them into your running app.
+- **Components.** 55 React components in 81 styles. Add them with shadcn, ask your agent, or swap them into your running app.
 - **Motion.** 40 interactive animations with a playground, and advice on when to leave them out. They need only React.
 - **Design intelligence.** Helps your agent choose a direction, pick components, and check its work against 25 principles and 23 audit rules.
 - **Codebase intelligence.** Reads how a React project is organised and plans the smallest useful tidy-up, which you approve first.

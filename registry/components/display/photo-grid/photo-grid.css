@@ -1,0 +1,104 @@
+.bk-photo-grid {
+  container-type: inline-size;
+  width: 100%;
+  color: #18181B;
+  text-align: left;
+}
+
+.bk-photo-grid > ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 24cqw;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-photo-grid > ul > li {
+  position: relative;
+  margin: 0;
+  background-color: #E7E7EC;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bk-photo-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bk-photo-grid span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  box-sizing: border-box;
+  padding: 4px 10px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.bk-photo-grid a {
+  display: block;
+  height: 100%;
+}
+
+.bk-photo-grid a:hover > span {
+  background-color: #18181B;
+  color: #FFFFFF;
+}
+
+.bk-photo-grid a:focus-visible {
+  outline: 0;
+}
+
+.bk-photo-grid > ul > li:has(a:focus-visible) {
+  outline: 2px solid #18181B;
+  outline-offset: 2px;
+}
+
+@container (min-width: 480px) {
+  /* Six pictures make three full rows, and then it starts again. */
+  .bk-photo-grid > ul > :nth-child(6n + 1) {
+    grid-area: span 2 / span 2;
+  }
+
+  .bk-photo-grid > ul > :is(:nth-child(6n + 4), :nth-child(6n + 5), :nth-child(6n)) {
+    grid-column: span 2;
+  }
+
+  /* These fill the last row when it isn't six. */
+  .bk-photo-grid > ul > :is(:nth-child(6n + 1), :nth-child(6n + 5)):last-child {
+    grid-column: span 4;
+  }
+
+  .bk-photo-grid > ul > :nth-child(6n + 2):last-child {
+    grid-area: span 2 / span 2;
+  }
+
+  .bk-photo-grid > ul > :is(:nth-child(6n + 2):nth-last-child(2), :nth-child(6n + 3):last-child) {
+    grid-row: span 2;
+  }
+}
+
+@container (max-width: 479px) {
+  .bk-photo-grid > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 42cqw;
+  }
+
+  .bk-photo-grid > ul > :nth-child(6n + 1) {
+    grid-area: span 2 / span 2;
+  }
+
+  .bk-photo-grid > ul > :is(:nth-child(6n + 4), :nth-child(6n + 2):last-child, :nth-child(6n + 5):last-child) {
+    grid-area: span 1 / span 2;
+  }
+}

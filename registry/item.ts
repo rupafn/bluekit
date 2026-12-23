@@ -43,11 +43,13 @@ export type Demo = {
   tip?: string;
   code: string;
 };
+/** What the first style is called, when a component has several. */
+const FIRST: Partial<Record<GeneralId, string>> = { carousel: "Simple", grid: "Bento" };
 /** Turns examples into items the pages can show. */
 export const fromDemos = (demos: Partial<Record<GeneralId, Demo>>) => (Object.keys(demos) as GeneralId[]).map((id): Item => {
   const { label = "", note, code, render, still, width, modal, tip } = demos[id]!;
   return {
-    id, name: id === "carousel" ? "Simple" : nameOf[id].title, kind: id, note, width, modal, tip, sample: { label },
+    id, name: FIRST[id] ?? nameOf[id].title, kind: id, note, width, modal, tip, sample: { label },
     render: (w) => render(w.label),
     still: still && ((w) => still(w.label)),
     usage: (w) => code.replace(/=LABEL/g, () => `=${attr(w.label)}`).replace(/LABEL/g, () => child(w.label)),

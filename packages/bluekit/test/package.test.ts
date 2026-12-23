@@ -68,7 +68,7 @@ test("server: the installed copy answers an agent, gives code and serves the edi
     assert.equal(client.getServerVersion()!.version, about.version);
     const { tools } = await client.listTools(); assert.equal(tools.length, 19);
     const text = async (name: string, args: object) => ((await client.callTool({ name, arguments: args as Record<string, unknown> })) as any).content[0].text as string;
-    assert.equal(JSON.parse(await text("search_components", {})).length, 75);
+    assert.equal(JSON.parse(await text("search_components", {})).length, 81);
     assert.match(await text("get_component", { id: "dialog" }), /--- components\/bluekit\/dialog\.jsx/); // No tsconfig.json here, so JavaScript.
     assert.match(await text("get_motion_component", { id: "water-ripple", language: "ts" }), /--- components\/bluekit\/motion-water\.tsx/);
     assert.match(await text("get_guidelines", {}), /BlueKit design skills/);

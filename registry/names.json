@@ -134,6 +134,11 @@
   "one": "card",
   "group": "display"
  },
+ "grid": {
+  "title": "Grid",
+  "one": "grid",
+  "group": "display"
+ },
  "table": {
   "title": "Table",
   "one": "table",

@@ -38,6 +38,7 @@ import "./components/display/divider/divider.css";
 import "./components/display/empty-state/empty-state.css";
 import "./components/display/timeline/timeline.css";
 import "./components/display/code-block/code-block.css";
+import "./components/display/grid/grid.css";
 import "./components/navigation/tabs/tabs.css";
 import "./components/navigation/accordion/accordion.css";
 import "./components/navigation/breadcrumb/breadcrumb.css";
