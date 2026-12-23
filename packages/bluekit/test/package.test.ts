@@ -66,7 +66,7 @@ test("server: the installed copy answers an agent, gives code and serves the edi
   const client = await start(4881);
   try {
     assert.equal(client.getServerVersion()!.version, about.version);
-    const { tools } = await client.listTools(); assert.equal(tools.length, 22);
+    const { tools } = await client.listTools(); assert.equal(tools.length, 25);
     const text = async (name: string, args: object) => ((await client.callTool({ name, arguments: args as Record<string, unknown> })) as any).content[0].text as string;
     assert.equal(JSON.parse(await text("search_components", {})).length, 81);
     assert.match(await text("get_component", { id: "dialog" }), /--- components\/bluekit\/dialog\.jsx/); // No tsconfig.json here, so JavaScript.
@@ -103,7 +103,7 @@ test("server: writes only protocol messages to stdout, and stops when the agent 
 test("server: a taken port is reported on stderr, and the other tools still work", async () => {
   const http = await import("node:http"), other = http.createServer((_, res) => res.end("hello")); await new Promise<void>((r) => other.listen(4883, "127.0.0.1", r));
   const client = await start(4883);
-  try { assert.equal((await client.listTools()).tools.length, 22); assert.match(((await client.callTool({ name: "get_changes", arguments: {} })) as any).content[0].text, /4883 is taken/); } finally { await client.close(); other.close(); }
+  try { assert.equal((await client.listTools()).tools.length, 25); assert.match(((await client.callTool({ name: "get_changes", arguments: {} })) as any).content[0].text, /4883 is taken/); } finally { await client.close(); other.close(); }
 });
 test("doctor: the installed copy checks React, Next.js and Vite projects", () => {
   const home = join(root, "home"), entry = { type: "stdio", command: "npx", args: ["-y", about.name] };

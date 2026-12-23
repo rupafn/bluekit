@@ -29,7 +29,7 @@ export function EarlyBirds() {
   }
   return (
     <div className="early-form" aria-live="polite">
-      {state === "done" ? <p className="early-done"><strong>You're on the list.</strong> We'll write to {email.trim()} when the first blocks are ready.</p> : (
+      {state === "done" ? <p className="early-done"><strong>You're on the list.</strong> We'll write to {email.trim()} when there are new blocks.</p> : (
         <form ref={form} onSubmit={send} noValidate>
           <BasicInput label="Email" type="email" name="email" autoComplete="email" placeholder="ada@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={error} />
           <label className="early-trap" aria-hidden="true">Company <input name="company" tabIndex={-1} autoComplete="off" /></label>

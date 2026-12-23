@@ -1,0 +1,148 @@
+.bk-progress-overview-in {
+  max-width: 860px;
+  padding: calc(28px * var(--b-gap)) 28px;
+}
+
+.bk-progress-overview h2 {
+  font-size: 22px;
+  font-weight: 620;
+  line-height: 28px;
+}
+
+.bk-progress-overview header p {
+  margin-top: 4px;
+  color: var(--b-soft);
+}
+
+.bk-progress-overview-now {
+  margin-top: calc(20px * var(--b-gap)) !important;
+  color: var(--b-soft);
+  font-size: 18px;
+}
+
+.bk-progress-overview-now strong {
+  margin-right: 4px;
+  color: var(--b-ink);
+  font-size: clamp(38px, 7cqi, 56px);
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.bk-progress-overview .bk-progress-field {
+  position: relative;
+  margin-top: 14px;
+}
+
+.bk-progress-overview .bk-progress {
+  height: 12px;
+}
+
+.bk-progress-overview .bk-progress-top {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+}
+
+.bk-progress-overview[data-done] .bk-progress {
+  color: var(--b-good);
+}
+
+/* Each mark hangs from the bar at the place it stands for. */
+.bk-progress-overview-marks {
+  position: relative;
+  height: 74px;
+  margin-top: -16px !important;
+}
+
+.bk-progress-overview-marks > li {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  width: 120px;
+  margin-left: -60px;
+  color: var(--b-soft);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.bk-progress-overview-marks > li:last-child {
+  justify-items: end;
+  margin-left: -120px;
+  text-align: right;
+}
+
+.bk-progress-overview-marks i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 6px;
+  background-color: var(--b-paper);
+  color: var(--b-on-primary);
+  border: 2px solid var(--b-edge);
+  border-radius: 50%;
+}
+
+.bk-progress-overview-marks > [data-met] {
+  color: var(--b-ink);
+}
+
+.bk-progress-overview-marks > [data-met] i {
+  background-color: var(--b-primary);
+  border-color: var(--b-primary);
+}
+
+.bk-progress-overview-marks > [data-next] {
+  color: var(--b-ink);
+}
+
+.bk-progress-overview-marks > [data-next] i {
+  border-color: var(--b-primary);
+}
+
+.bk-progress-overview-marks small {
+  color: var(--b-soft);
+  font-size: 14px;
+}
+
+.bk-progress-overview-left {
+  margin-top: calc(18px * var(--b-gap)) !important;
+  color: var(--b-soft);
+}
+
+.bk-progress-overview-left strong {
+  color: var(--b-ink);
+  font-weight: 600;
+}
+
+/* On a phone the names would run into each other, so the marks become a list. */
+@container block (max-width: 620px) {
+  .bk-progress-overview-in {
+    padding-inline: 20px;
+  }
+
+  .bk-progress-overview-marks {
+    height: auto;
+    margin-top: 16px !important;
+  }
+
+  .bk-progress-overview-marks > li,
+  .bk-progress-overview-marks > li:last-child {
+    position: static;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 12px;
+    justify-items: start;
+    width: auto;
+    margin: 0;
+    padding-block: 7px;
+    text-align: left;
+  }
+
+  .bk-progress-overview-marks i {
+    margin: 0;
+  }
+}

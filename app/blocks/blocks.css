@@ -1,0 +1,82 @@
+/* The Blocks section. Colours come from site.css, and controls from motion.css, so it looks like the rest. */
+.blk-lead { max-width: 68ch; }
+
+/* A block in its frame. Wide ones reach the edges, and small ones stand in the middle. */
+.blk-frame { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 40px 24px; background: var(--frame, #FFFFFF); color: #18181B; color-scheme: light; border: 1px solid var(--line); border-radius: var(--r3); overflow: hidden; }
+.blk-frame[data-dark] { background: var(--frame, #14171C); color: #ECEDF0; color-scheme: dark; }
+.blk-frame[data-wide] { padding: 0; align-items: stretch; }
+.blk-frame > div { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; margin-inline: auto; }
+.blk-frame[data-wide] > div { align-items: stretch; }
+.blk-broken { padding: 40px 24px; text-align: center; }
+
+.blk-find { grid-template-columns: minmax(0, 340px) 1fr auto; margin-bottom: 0; }
+.blk-tools { display: flex; gap: 10px; grid-row: 1; grid-column: 3; }
+.blk-find .seg button { color: var(--soft); background: none; border: 0; }
+.blk-find .seg button[aria-pressed="true"] { color: var(--ink); background: var(--paper); }
+.blk-section { margin-top: 56px; }
+.blk-section > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.blk-section > header h2 { font-size: var(--t6); }
+.blk-section > header p { color: var(--soft); }
+.blk-section > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 36px 20px; }
+.blk-card { display: flex; flex-direction: column; min-width: 0; }
+.blk-card[data-wide] { grid-column: 1 / -1; }
+.blk-card > .blk-frame { flex: 1; }
+.blk-card > div:last-child { padding: 12px 2px 0; }
+.blk-card h3 { font-size: var(--t4); line-height: 26px; }
+.blk-card h3 a { text-decoration: none; }
+.blk-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.blk-card p { max-width: 72ch; color: var(--soft); font-size: var(--t2); line-height: 22px; }
+.blk-frame .blk-card p { color: inherit; }
+
+.blk-lab { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.blk-lab > .mo-code, .blk-lab[data-wide] > * { grid-column: 1 / -1; }
+.blk-view { min-width: 0; }
+.blk-view .mo-bar { margin: 0 0 12px; }
+.blk-pair { display: flex; gap: 8px; }
+.blk-state { display: flex; align-items: center; gap: 8px; font-size: var(--t2); }
+.blk-state select { font: inherit; line-height: 20px; max-width: 220px; padding: 7px 10px; color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: var(--r2); }
+.blk-pretend { margin-top: 10px; color: var(--soft); font-size: var(--t2); }
+.blk-lab .mo-tune { max-height: none; }
+.blk-lab:not([data-wide]) .mo-tune { position: sticky; top: 124px; max-height: calc(100vh - 148px); }
+.blk-lab[data-wide] .mo-lines { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0 40px; overflow: visible; }
+.blk-lab[data-wide] .blk-group:first-child { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 28px; align-content: start; }
+.blk-lab[data-wide] .blk-group:first-child > :is(h3, .blk-rows) { grid-column: 1 / -1; }
+.blk-group h3 { margin: 14px 0 4px; font-size: var(--t2); line-height: 20px; letter-spacing: 0; }
+.blk-group:first-child h3 { margin-top: 0; }
+
+.blk-rows { min-width: 0; margin: 0; padding: 8px 0; border: 0; font-size: var(--t2); }
+.blk-rows legend { padding: 0 0 6px; }
+.blk-rows details { border-top: 1px solid var(--line); }
+.blk-rows details:last-of-type { border-bottom: 1px solid var(--line); }
+.blk-rows summary { padding: 6px 0; line-height: 20px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blk-rows details > div { display: grid; gap: 8px; padding: 4px 0 14px 14px; }
+.blk-rows label { display: grid; gap: 3px; }
+.blk-rows label[data-row] { grid-template-columns: 1fr auto; align-items: center; }
+.blk-rows :is(label > span, .blk-many > span) { color: var(--soft); }
+.blk-rows .plain { justify-self: start; }
+.blk-rows > .plain { margin-top: 8px; }
+.blk-rows :is(input:not([type="checkbox"], [type="color"]), textarea) { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--chip); border: 1px solid transparent; border-radius: var(--r2); padding: 5px 8px; resize: vertical; }
+.blk-rows input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+.blk-rows input[type="color"] { width: 34px; height: 26px; padding: 0; border: 1px solid var(--edge); border-radius: var(--r2); background: none; }
+.blk-many { display: grid; gap: 5px; }
+
+
+/* The made-up product inside the hero. It stands for someone's own screenshot. */
+.blk-kilns { display: grid; padding: 22px 26px 40px; font-size: 16px; line-height: 24px; }
+.blk-kilns > * { display: flex; justify-content: space-between; gap: 6px 20px; padding-block: 16px; border-bottom: 1px solid var(--b-line); }
+.blk-kilns > header { padding-top: 0; }
+.blk-kilns span { color: var(--b-soft); }
+.blk-kilns > div { flex-wrap: wrap; }
+.blk-kilns p { display: grid; }
+.blk-kilns p + p { text-align: right; }
+.blk-kilns b { font-weight: 600; }
+.blk-kilns strong { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 28px; }
+.blk-kilns i { display: block; width: 100%; height: 6px; background: var(--b-line); border-radius: 3px; overflow: hidden; }
+.blk-kilns i > i { background: var(--b-accent); }
+.blk-kilns > footer { display: grid; border: 0; }
+
+.blk-needs { margin-top: 18px; }
+.blk-look { margin-top: 24px; }
+
+@media (max-width: 1100px) { .blk-lab { grid-template-columns: minmax(0, 1fr); } .blk-lab .blk-lab:not([data-wide]) .mo-tune, .blk-lab:not([data-wide]) .mo-tune { position: static; max-height: none; } .blk-lab[data-wide] .mo-lines, .blk-lab .mo-lines { display: block; } .blk-find { grid-template-columns: minmax(0, 1fr); } .blk-find > p, .blk-tools { grid-column: 1; grid-row: auto; } }
+@media (max-width: 860px) { .blk-section > div { grid-template-columns: minmax(0, 1fr); } .blk-tools { flex-wrap: wrap; } .blk-frame:not([data-wide]) { padding: 24px 14px; } }

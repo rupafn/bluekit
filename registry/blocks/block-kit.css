@@ -1,0 +1,358 @@
+/* Colours, space and corners for BlueKit's blocks.
+   To change every block at once, set --block-primary, --block-accent, --block-paper, --block-ink, --block-corners or --block-gap on :root. */
+.bk-block {
+  --b-paper: var(--block-paper, light-dark(#FFFFFF, #14171C));
+  /* Everything below follows the background, so text can always be read on it. Each lightness is one sum for dark backgrounds and one for light ones.
+     The closer a background is to the middle, the further text moves away from it. */
+  --b-ink: var(--block-ink, oklch(from var(--b-paper) calc(clamp(0, (0.565 - l + c * 0.12) * 1000, 1) * clamp(0.94, 0.54 + l * 0.82, 1) + (1 - clamp(0, (0.565 - l + c * 0.12) * 1000, 1)) * clamp(0, (l - 0.565) * 1.8, 0.22)) 0.006 270));
+  --b-quiet: oklch(from var(--b-paper) calc(clamp(0, (0.565 - l + c * 0.12) * 1000, 1) * (0.38 + l * 1.12) + (1 - clamp(0, (0.565 - l + c * 0.12) * 1000, 1)) * (0.62 - (1 - l) * 1.45)) min(c, 0.02) h);
+  --b-soft: color-mix(in oklab, var(--b-ink) 40%, var(--b-quiet));
+  --b-primary: var(--block-primary, var(--b-ink));
+  --b-on-primary: oklch(from var(--b-primary) clamp(0.1, (0.565 - l + c * 0.12) * 1000, 1) 0 0);
+  --b-accent: var(--block-accent, oklch(from var(--b-paper) calc(clamp(0, (0.565 - l + c * 0.12) * 1000, 1) * (0.7 + l * 0.5) + (1 - clamp(0, (0.565 - l + c * 0.12) * 1000, 1)) * (0.47 - (1 - l) * 0.9)) 0.13 262));
+  --b-bad: oklch(from var(--b-paper) calc(clamp(0, (0.565 - l + c * 0.12) * 1000, 1) * (0.65 + l * 0.7) + (1 - clamp(0, (0.565 - l + c * 0.12) * 1000, 1)) * (0.48 - (1 - l) * 0.9)) 0.15 27);
+  --b-good: oklch(from var(--b-paper) calc(clamp(0, (0.565 - l + c * 0.12) * 1000, 1) * (0.7 + l * 0.5) + (1 - clamp(0, (0.565 - l + c * 0.12) * 1000, 1)) * (0.45 - (1 - l) * 0.9)) 0.1 155);
+  --b-edge: color-mix(in oklab, var(--b-soft) 75%, var(--b-paper));
+  --b-line: color-mix(in oklab, var(--b-ink) 15%, var(--b-paper));
+  --b-wash: color-mix(in oklab, var(--b-ink) 5%, var(--b-paper));
+  --b-r: var(--block-corners, 6px);
+  --b-gap: var(--block-gap, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: var(--b-paper);
+  color: var(--b-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  container: block / inline-size;
+}
+
+/* For browsers from before 2024. */
+@supports not (color: oklch(from red l c h)) {
+  .bk-block {
+    --b-paper: var(--block-paper, #FFFFFF);
+    --b-ink: var(--block-ink, #18181B);
+    --b-soft: color-mix(in oklab, var(--b-ink) 72%, var(--b-paper));
+    --b-on-primary: #FFFFFF;
+    --b-accent: var(--block-accent, #1D4FBF);
+    --b-bad: #A3201A;
+    --b-good: #166534;
+  }
+}
+
+.bk-block[data-shadow="soft"] {
+  box-shadow: 0 4px 16px #18181B1F;
+}
+
+.bk-block[data-shadow="strong"] {
+  box-shadow: 0 12px 32px #18181B2E;
+}
+
+.bk-block *,
+.bk-block *::before,
+.bk-block *::after {
+  box-sizing: border-box;
+}
+
+.bk-block :is(h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+.bk-block :is(ul, ol) {
+  list-style: none;
+}
+
+.bk-block :is(h2, h3, h4) {
+  color: inherit;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.bk-block a:not([class]) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.bk-block :is(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--b-primary);
+  outline-offset: 2px;
+}
+
+/* A form in one column, which most blocks for one task use. */
+.bk-block-form {
+  display: grid;
+  gap: calc(20px * var(--b-gap));
+  padding: calc(32px * var(--b-gap));
+}
+
+.bk-block-form h2 {
+  font-size: 28px;
+  font-weight: 620;
+  line-height: 34px;
+}
+
+.bk-block-form header p {
+  margin-top: 6px;
+  color: var(--b-soft);
+}
+
+.bk-block-form a:not([class]) {
+  font-weight: 550;
+}
+
+@container block (max-width: 380px) {
+  .bk-block-form {
+    padding: 20px;
+  }
+}
+
+/* ---------- BlueKit's own components, in the colours of the block ---------- */
+
+.bk-block .bk-solid-button {
+  min-height: 40px;
+  background-color: var(--b-primary);
+  color: var(--b-on-primary);
+  border-radius: var(--b-r);
+}
+
+.bk-block .bk-solid-button:hover {
+  background-color: color-mix(in oklab, var(--b-primary) 88%, var(--b-on-primary));
+  filter: none;
+}
+
+.bk-block .bk-solid-button:focus-visible {
+  outline-color: var(--b-primary);
+}
+
+.bk-block .bk-solid-button[aria-disabled="true"] {
+  opacity: 0.72;
+  cursor: progress;
+}
+
+.bk-block .bk-outline-button {
+  min-height: 40px;
+  background-color: transparent;
+  color: var(--b-ink);
+  border-color: var(--b-edge);
+  border-radius: var(--b-r);
+}
+
+.bk-block .bk-outline-button:hover {
+  border-color: var(--b-ink);
+}
+
+.bk-block .bk-bare-button {
+  color: var(--b-ink);
+}
+
+.bk-block .bk-link {
+  color: var(--b-accent);
+}
+
+.bk-block :is(.bk-basic-input, .bk-select, .bk-textarea, .bk-password-field, .bk-number-field) {
+  background-color: var(--b-paper);
+  color: var(--b-ink);
+  border-color: var(--b-edge);
+  border-radius: var(--b-r);
+}
+
+.bk-block :is(.bk-basic-input, .bk-textarea)::placeholder {
+  color: var(--b-soft);
+}
+
+.bk-block :is(.bk-basic-input, .bk-select, .bk-textarea):hover {
+  border-color: var(--b-ink);
+}
+
+.bk-block :is(.bk-basic-input, .bk-select, .bk-textarea):focus,
+.bk-block :is(.bk-password-field, .bk-number-field):focus-within {
+  border-color: var(--b-primary);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--b-primary);
+}
+
+.bk-block :is(.bk-basic-input, .bk-select, .bk-textarea)[aria-invalid="true"],
+.bk-block .bk-password-field[data-error] {
+  border-color: var(--b-bad);
+}
+
+.bk-block :is(.bk-basic-input, .bk-select, .bk-textarea)[aria-invalid="true"]:focus,
+.bk-block .bk-password-field[data-error]:focus-within {
+  box-shadow: 0 0 0 1px var(--b-bad);
+}
+
+.bk-block .bk-password-field > input:focus-visible {
+  outline: 0;
+}
+
+.bk-block :is(.bk-password-field, .bk-number-field) > button:hover {
+  background-color: var(--b-wash);
+}
+
+.bk-block .bk-password-field > button:focus-visible {
+  outline-color: var(--b-primary);
+}
+
+.bk-block .bk-select-box {
+  color: var(--b-ink);
+}
+
+.bk-block :is(.bk-basic-input-note, .bk-password-field-note, .bk-select-note, .bk-textarea-note, .bk-checkbox-row small, .bk-switch-row small) {
+  color: var(--b-soft);
+}
+
+.bk-block :is(.bk-basic-input-note, .bk-password-field-note, .bk-select-note, .bk-textarea-note)[role="alert"] {
+  color: var(--b-bad);
+}
+
+.bk-block .bk-checkbox {
+  background-color: var(--b-paper);
+  color: var(--b-primary);
+  border-color: var(--b-edge);
+}
+
+.bk-block .bk-checkbox:checked {
+  background-color: var(--b-primary);
+  border-color: var(--b-primary);
+}
+
+.bk-block .bk-checkbox::before {
+  border-color: var(--b-on-primary);
+}
+
+.bk-block .bk-switch {
+  background-color: var(--b-edge);
+}
+
+.bk-block .bk-switch:checked {
+  background-color: var(--b-primary);
+}
+
+.bk-block .bk-switch::before {
+  background-color: var(--b-paper);
+}
+
+.bk-block .bk-switch:checked::before {
+  background-color: var(--b-on-primary);
+}
+
+.bk-block :is(.bk-checkbox, .bk-switch):focus-visible {
+  outline-color: var(--b-primary);
+}
+
+.bk-block .bk-segmented-control {
+  background-color: color-mix(in oklab, var(--b-ink) 8%, var(--b-paper));
+  color: var(--b-ink);
+  border-radius: calc(var(--b-r) + 2px);
+}
+
+.bk-block .bk-segmented-control span {
+  border-radius: var(--b-r);
+}
+
+.bk-block .bk-segmented-control input:checked + span {
+  background-color: var(--b-primary);
+  color: var(--b-on-primary);
+  box-shadow: none;
+}
+
+.bk-block .bk-segmented-control input:focus-visible + span {
+  outline-color: var(--b-primary);
+}
+
+.bk-block .bk-accordion {
+  color: var(--b-ink);
+}
+
+.bk-block .bk-accordion > details,
+.bk-block .bk-accordion > details:first-child {
+  border-color: var(--b-line);
+}
+
+.bk-block .bk-accordion details > div {
+  color: var(--b-soft);
+}
+
+.bk-block .bk-avatar {
+  background-color: color-mix(in oklab, var(--b-ink) 12%, var(--b-paper));
+  color: var(--b-ink);
+}
+
+.bk-block .bk-progress {
+  background-color: color-mix(in oklab, var(--b-ink) 14%, var(--b-paper));
+  color: var(--b-primary);
+}
+
+.bk-block .bk-skeleton {
+  color: color-mix(in oklab, var(--b-ink) 11%, var(--b-paper));
+}
+
+.bk-block .bk-empty-state {
+  padding-inline: 20px;
+  color: var(--b-ink);
+  border-color: var(--b-edge);
+  border-radius: calc(var(--b-r) + 2px);
+}
+
+.bk-block .bk-empty-state > p {
+  color: var(--b-soft);
+}
+
+.bk-block .bk-code-block {
+  background-color: var(--b-wash);
+  color: var(--b-ink);
+  border-color: var(--b-line);
+  border-radius: calc(var(--b-r) + 2px);
+}
+
+.bk-block .bk-code-block > figcaption {
+  padding: 6px 6px 6px 14px;
+  border-color: var(--b-line);
+}
+
+.bk-block .bk-code-block button:hover {
+  background-color: var(--b-line);
+}
+
+.bk-block .bk-spinner {
+  color: inherit;
+}
+
+.bk-block .bk-note-alert {
+  --tone-text: var(--b-ink);
+  --tone-mark: var(--b-accent);
+  --tone-back: color-mix(in oklab, var(--tone-mark) 11%, var(--b-paper));
+  border-radius: var(--b-r);
+}
+
+.bk-block .bk-note-alert[data-tone="success"] {
+  --tone-text: var(--b-ink);
+  --tone-mark: var(--b-good);
+  --tone-back: color-mix(in oklab, var(--b-good) 12%, var(--b-paper));
+}
+
+.bk-block .bk-note-alert[data-tone="error"] {
+  --tone-text: var(--b-ink);
+  --tone-mark: var(--b-bad);
+  --tone-back: color-mix(in oklab, var(--b-bad) 11%, var(--b-paper));
+}
+
+/* ---------- Movement ---------- */
+
+.bk-block[data-still] *,
+.bk-block[data-still] *::before,
+.bk-block[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-block *,
+  .bk-block *::before,
+  .bk-block *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

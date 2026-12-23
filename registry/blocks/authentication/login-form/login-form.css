@@ -1,0 +1,56 @@
+.bk-login-form {
+  max-width: 420px;
+}
+
+.bk-login-form > form {
+  display: grid;
+  gap: calc(20px * var(--b-gap));
+  padding: calc(32px * var(--b-gap));
+}
+
+.bk-login-form header {
+  margin-bottom: calc(4px * var(--b-gap));
+}
+
+.bk-login-form h2 {
+  font-size: 28px;
+  font-weight: 620;
+  line-height: 34px;
+}
+
+.bk-login-form header p {
+  margin-top: 6px;
+  color: var(--b-soft);
+}
+
+/* The link sits on the label's line, so it's found when it's needed. In the code it comes after the field, so Tab goes to the password first. */
+.bk-login-form-password {
+  position: relative;
+}
+
+.bk-login-form-password > a {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.bk-login-form-else {
+  color: var(--b-soft);
+}
+
+.bk-login-form-else a {
+  color: var(--b-ink);
+  font-weight: 550;
+}
+
+.bk-login-form a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@container block (max-width: 360px) {
+  .bk-login-form > form {
+    padding: 20px;
+  }
+}

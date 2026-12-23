@@ -1,0 +1,207 @@
+.bk-ai-prompt-input {
+  max-width: 720px;
+}
+
+.bk-ai-prompt-input > form {
+  display: grid;
+  padding: calc(8px * var(--b-gap));
+  background-color: var(--b-paper);
+  border: 1px solid var(--b-edge);
+  border-radius: calc(var(--b-r) + 4px);
+  cursor: text;
+}
+
+/* The whole box shows focus, because the field inside has no edge of its own. */
+.bk-ai-prompt-input > form:has(textarea:focus) {
+  border-color: var(--b-primary);
+  box-shadow: 0 0 0 1px var(--b-primary);
+}
+
+.bk-ai-prompt-input > form[data-off] {
+  background-color: var(--b-wash);
+  cursor: not-allowed;
+}
+
+.bk-ai-prompt-input textarea {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  max-height: 240px;
+  padding: 8px 8px 6px;
+  background: none;
+  color: inherit;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  line-height: 24px;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.bk-ai-prompt-input textarea::placeholder {
+  color: var(--b-soft);
+}
+
+.bk-ai-prompt-input-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bk-ai-prompt-input-row button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: var(--b-r);
+  cursor: pointer;
+}
+
+.bk-ai-prompt-input-tool:hover:enabled,
+.bk-ai-prompt-input-model:hover {
+  background-color: color-mix(in oklab, var(--b-ink) 8%, var(--b-paper));
+}
+
+.bk-ai-prompt-input-tool:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bk-ai-prompt-input-model {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--b-r);
+}
+
+.bk-ai-prompt-input-model::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: 11px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.bk-ai-prompt-input-model > select {
+  appearance: none;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 28px 0 10px;
+  background: none;
+  color: var(--b-soft);
+  border: 0;
+  border-radius: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.bk-ai-prompt-input-model option {
+  background-color: var(--b-paper);
+  color: var(--b-ink);
+}
+
+.bk-ai-prompt-input-model > select:focus-visible {
+  outline: 2px solid var(--b-primary);
+}
+
+.bk-ai-prompt-input-left {
+  margin-left: auto;
+  color: var(--b-soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bk-ai-prompt-input-left[data-over] {
+  color: var(--b-bad);
+}
+
+.bk-ai-prompt-input-row > .bk-ai-prompt-input-send {
+  margin-left: auto;
+  background-color: var(--b-primary);
+  color: var(--b-on-primary);
+}
+
+.bk-ai-prompt-input-left + .bk-ai-prompt-input-send {
+  margin-left: 8px;
+}
+
+.bk-ai-prompt-input-row > .bk-ai-prompt-input-send:hover:enabled {
+  background-color: color-mix(in oklab, var(--b-primary) 88%, var(--b-on-primary));
+}
+
+.bk-ai-prompt-input-row > .bk-ai-prompt-input-send:disabled {
+  background-color: color-mix(in oklab, var(--b-ink) 10%, var(--b-paper));
+  color: var(--b-soft);
+  cursor: not-allowed;
+}
+
+.bk-ai-prompt-input ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 2px 6px;
+}
+
+.bk-ai-prompt-input li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 2px 2px 2px 10px;
+  background-color: var(--b-wash);
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-r);
+  font-size: 15px;
+}
+
+.bk-ai-prompt-input li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bk-ai-prompt-input li > small {
+  flex: none;
+  color: var(--b-soft);
+  font-size: 14px;
+}
+
+.bk-ai-prompt-input li > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bk-ai-prompt-input li > button:hover {
+  background-color: var(--b-line);
+}
+
+.bk-ai-prompt-input-help {
+  min-height: 21px;
+  margin-top: 8px !important;
+  padding-inline: 4px !important;
+  color: var(--b-soft);
+  font-size: 14px;
+}

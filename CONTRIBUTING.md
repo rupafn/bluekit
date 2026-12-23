@@ -24,7 +24,7 @@ The website opens at http://localhost:3000. `npm install` also compiles the MCP 
 | `npm test` | The library, the types and all tests. It also installs the npm package in an empty project, so it takes a few minutes |
 | `npm run build` | The website as it goes online |
 
-Files ending in `-index.json`, and `library.json`, `motion.json` and `bloom.json`, are made by `npm run library`. Don't edit them by hand, but do commit them.
+Files ending in `-index.json`, and `library.json`, `motion.json`, `bloom.json` and `blocks.json`, are made by `npm run library`. Don't edit them by hand, but do commit them.
 
 ## Before you send a change
 
@@ -58,6 +58,14 @@ In the CSS, keep one plain rule for the main class (`.bk-solid-button {`) with o
 5. Run `node scripts/stills.mjs my-effect` for its still picture. The top of that file says what it needs.
 
 `npm run library` checks it and passes it to the website, the install links and the MCP server. Each animation has a `tier`. Only `free` ones can be in this repository, and the build stops if one isn't. Paid ones would need a private registry of their own.
+
+## Add a block
+
+1. Make a folder in the right category, such as `registry/blocks/forms/my-block/`, with `my-block.tsx` and `my-block.css`. Build it from the components in `registry/components`, and take what every block shares from `block-kit.tsx`.
+2. Start every selector with `.bk-my-block`. Take colours from the `--b-` variables in `block-kit.css`, and use `@container block (…)` for small sizes, not `@media`.
+3. Anything that needs a server is a callback, such as `onSubmit`. Never put an address, a key or a payment in a block.
+4. Add its words to `registry/blocks.ts`, and a demo to `components/blocks/demos.tsx`. Only the demo may pretend.
+5. Look at it at 375, 768, 1024 and 1440 pixels, in light and dark. Try every situation, with only the keyboard too.
 
 ## Add to Bloom
 

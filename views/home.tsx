@@ -6,12 +6,14 @@ import { Explore, type Feature } from "../components/explore";
 import { HomeStudio } from "../components/home-parts";
 import { Code } from "../components/code";
 import { PACKAGE } from "../components/config";
+import { blockFacts } from "../packages/bluekit/src/blocks-index.ts";
 import { motion } from "../packages/bluekit/src/motion.ts";
 import { kinds } from "../registry/kinds";
 import { Ask, Step, Steps } from "./docs";
 
 const features: Feature[] = [
   { id: "components", name: "Components", short: `${Object.keys(kinds).length} to choose from`, alt: "A segmented control, a star rating and a progress bar on blue", title: "Components that become your code", about: "Buttons, forms, tables, menus and the rest. The files go into your project, use your font and stay yours to change.", href: "/components", go: "Browse components" },
+  { id: "blocks", name: "Blocks", short: `${blockFacts.length} whole sections`, alt: "A shopping cart with two products and a total on teal", title: "Whole sections, ready to connect", about: "Sign-in, pricing, a cart, settings, a chat with an assistant. Each handles waiting, mistakes and small screens. You bring the data.", href: "/blocks", go: "Browse blocks" },
   { id: "motion", name: "Motion", short: `${motion.length} animations`, alt: "Layers of blue paper hills and pine trees under a pale sun", title: "Motion you can tune", about: "Water, paper, light and type that move well. Set the speed and strength on the page, then copy it. Your agent also knows when a page is better without.", href: "/motion", go: "See the animations" },
   { id: "bloom", name: "Bloom", short: "Soft, and well made", alt: "Hand-drawn garden flowers in pink, peach and violet on pale rose", title: "BlueKit Bloom", about: "Flowers that open when a form is sent, letters under wax, tea that keeps time. Twenty components and eight aesthetics, for work with some personality.", href: "/bloom", go: "Visit Bloom" },
   { id: "editor", name: "Visual editor", short: "Click it, change it", alt: "A selected button with its corners, background and padding listed below", title: "Edit the app you already have", about: "Click a button in your running app and change its size, colour, corners or words. Your agent gets the exact edit and the file it belongs in.", href: "/docs/connect", go: "Make a visual edit" },
@@ -27,8 +29,8 @@ export function Home() {
       <div className="early-band">
         <section className="early">
           <div>
-            <h2>Blocks are next. Early birds hear first.</h2>
-            <p>Whole sections you can add to a page and adjust by clicking, the way you do with a button today. We'll write the day the first ones are ready.</p>
+            <h2>Blocks are here. Early birds hear what's next.</h2>
+            <p><Link href="/blocks">Twenty whole sections</Link>, from a sign-in form to a chat with an assistant. Change the words and colours, then add them to your app. We'll write when there are more.</p>
           </div>
           <div>
             <EarlyBirds />

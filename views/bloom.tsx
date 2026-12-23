@@ -25,7 +25,7 @@ export const TALL: Record<string, number> = { "bloom-button": 340, "butterfly-ho
 export const looks: Look[] = aesthetics.map(({ id, name, light, dark, type }) => ({ id, name, light, dark, fonts: type.google.slice(0, 2).join(" and ") }));
 export const playItem = ({ id, name, title, category, props, controls, demo, inside, triggers }: MotionItem) => ({ id, name, title, category, props, controls, demo, inside, triggers });
 
-export const BloomSide = ({ here }: { here?: string }) => <MotionSide here={here} root="/bloom" what="Bloom" categories={bloomCategories} items={bloom.map(({ id, title, category, tags }) => ({ id, title, category, tags })).sort((a, b) => a.title.localeCompare(b.title))} more={{ title: "Aesthetics", list: aesthetics.map((a) => [`/bloom/aesthetics/${a.id}`, a.name]) }} />;
+export const BloomSide = ({ here }: { here?: string }) => <MotionSide here={here} root="/bloom" what="Bloom" all="All of Bloom" categories={bloomCategories} items={bloom.map(({ id, title, category, tags }) => ({ id, title, category, tags })).sort((a, b) => a.title.localeCompare(b.title))} more={{ title: "Aesthetics", list: aesthetics.map((a) => [`/bloom/aesthetics/${a.id}`, a.name]) }} />;
 const List = ({ lines }: { lines: string[] }) => <ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul>;
 const Part = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => <section className="after" id={id}><h2>{title}</h2>{children}</section>;
 const TABS = [["preview", "Preview"], ["installation", "Installation"], ["code", "Code"], ["options", "Options"], ["design-guidance", "Design guidance"]] as const;

@@ -1,0 +1,234 @@
+.bk-responsive-navbar {
+  z-index: 10;
+  border-bottom: 1px solid var(--b-line);
+}
+
+.bk-responsive-navbar[data-sticky] {
+  position: sticky;
+  top: 0;
+}
+
+.bk-responsive-navbar-in {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1280px;
+  min-height: 64px;
+  margin-inline: auto;
+  padding: calc(10px * var(--b-gap)) 24px;
+}
+
+.bk-responsive-navbar-brand {
+  flex: none;
+  max-width: 60%;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.bk-responsive-navbar-toggle {
+  display: none;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0 14px;
+  background: none;
+  color: inherit;
+  border: 1px solid var(--b-edge);
+  border-radius: var(--b-r);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bk-responsive-navbar-menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.bk-responsive-navbar nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+
+.bk-responsive-navbar nav > ul > li {
+  position: relative;
+}
+
+.bk-responsive-navbar nav > ul > li > :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: none;
+  color: var(--b-soft);
+  border: 0;
+  border-radius: var(--b-r);
+  font: inherit;
+  line-height: 24px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bk-responsive-navbar nav > ul > li > :is(a, button):hover,
+.bk-responsive-navbar nav > ul > li > button[aria-expanded="true"] {
+  background-color: color-mix(in oklab, var(--b-ink) 7%, var(--b-paper));
+  color: var(--b-ink);
+}
+
+/* Heavier as well as darker, with a line under it, so it doesn't depend on colour. */
+.bk-responsive-navbar :is(a[aria-current="page"], button[data-current]) {
+  color: var(--b-ink) !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--b-primary) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 6px !important;
+}
+
+.bk-responsive-navbar button > svg {
+  flex: none;
+  transition: transform 140ms;
+}
+
+.bk-responsive-navbar button[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.bk-responsive-navbar nav ul ul {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  min-width: 220px;
+  max-width: 320px;
+  padding: 6px;
+  background-color: var(--b-paper);
+  border: 1px solid var(--b-line);
+  border-radius: calc(var(--b-r) + 4px);
+  box-shadow: 0 4px 16px #18181B1F;
+}
+
+.bk-responsive-navbar nav ul ul[hidden] {
+  display: none;
+}
+
+.bk-responsive-navbar nav ul ul a {
+  display: block;
+  padding: 9px 12px;
+  color: var(--b-ink);
+  border-radius: var(--b-r);
+  line-height: 22px;
+  text-decoration: none;
+}
+
+.bk-responsive-navbar nav ul ul a:hover {
+  background-color: color-mix(in oklab, var(--b-ink) 7%, var(--b-paper));
+}
+
+.bk-responsive-navbar nav small {
+  display: block;
+  color: var(--b-soft);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.bk-responsive-navbar-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+}
+
+.bk-responsive-navbar-end > a:not([class]) {
+  text-decoration: none;
+}
+
+.bk-responsive-navbar-end > a:not([class]):hover {
+  text-decoration: underline;
+}
+
+.bk-responsive-navbar-go {
+  min-height: 40px;
+  padding: 8px 16px;
+  background-color: var(--b-primary);
+  color: var(--b-on-primary);
+  border-radius: var(--b-r);
+  font-weight: 550;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bk-responsive-navbar-go:hover {
+  background-color: color-mix(in oklab, var(--b-primary) 88%, var(--b-on-primary));
+}
+
+@container block (max-width: 780px) {
+  .bk-responsive-navbar-in {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-inline: 16px;
+  }
+
+  .bk-responsive-navbar-toggle {
+    display: block;
+  }
+
+  .bk-responsive-navbar-menu {
+    display: none;
+    flex: 1 0 100%;
+    padding-block: 10px 12px;
+  }
+
+  .bk-responsive-navbar[data-menu] .bk-responsive-navbar-menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .bk-responsive-navbar nav > ul {
+    display: block;
+  }
+
+  .bk-responsive-navbar nav > ul > li {
+    border-top: 1px solid var(--b-line);
+  }
+
+  .bk-responsive-navbar nav > ul > li > :is(a, button) {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 4px;
+    color: var(--b-ink);
+  }
+
+  .bk-responsive-navbar nav ul ul {
+    position: static;
+    width: 100%;
+    max-width: none;
+    padding: 0 0 10px 8px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .bk-responsive-navbar-end {
+    display: grid;
+    gap: 10px;
+  }
+
+  .bk-responsive-navbar-end > a {
+    display: block;
+    padding: 10px 4px;
+  }
+}

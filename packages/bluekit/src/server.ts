@@ -8,6 +8,9 @@ import { componentName, components, find, kinds, skills } from "./catalog.ts";
 import { guidanceText } from "./intelligence/design/recommend.ts";
 import { searchMotion } from "./intelligence/design/motion.ts";
 import { findPiece } from "./bloom.ts";
+import { blockBrief } from "./block-brief.ts";
+import { findBlock } from "./blocks.ts";
+import { blockEntry, searchBlocks } from "./intelligence/blocks/index.ts";
 import { bloomEntry, searchBloom } from "./intelligence/bloom/index.ts";
 import { motionCategories } from "./motion.ts";
 import { motionBrief } from "./motion-brief.ts";
@@ -28,8 +31,9 @@ const failed = (error: unknown) => ({ ...text((error as Error).message), isError
 
 /** Codex decides whether to use a server from the first 512 characters alone, so those say what BlueKit is for. A test checks it. */
 const INSTRUCTIONS = [
-  "BlueKit has React components, animations and design advice for web pages. Use it when someone names BlueKit, or wants to build, restyle, animate or review a React page, or tidy a React project. To list or find components, call search_components, then get_component for the files. Before building a page, call get_guidelines, then recommend_components. To check a page, call audit_ui. For animation, call recommend_motion first. To add the visual editor, call get_setup. To apply picked changes, call get_changes.",
+  "BlueKit has React components, whole blocks, animations and design advice. Use it when someone names BlueKit, or wants to build, restyle, animate, review or tidy a React page or project. For components, call search_components, then get_component. For a section, call recommend_blocks. Before building a page, call get_guidelines, then recommend_components. To check it, call audit_ui. For animation, call recommend_motion first. To add the visual editor, call get_setup. To apply picked changes, call get_changes.",
   "For a new page, also call get_design_direction, and call audit_ui when it's built. To improve a page that exists, call audit_ui and suggest_ui_improvements, show the plan, and change only what the person chooses. Keep components and styles that already work.",
+  "Blocks are whole sections made from BlueKit components, such as pricing, a cart or a chat. After recommend_blocks, call get_block for the files, connect its callbacks to the project's own code, and replace every example word and number. Never leave made-up facts on a real page.",
   "For animation, tell the person why it fits or why none is needed, then get the files with get_motion_component. Don't add an animation nobody asked for.",
   "BlueKit Bloom is a collection of soft, crafted components with eight aesthetics, such as Botanical and Quiet Luxury. Use it when someone names Bloom, one of its aesthetics, or a look like that. Never choose it because of someone's gender. Call recommend_bloom before you build, and get files with get_motion_component.",
   "When asked where files should go or how a project is organised, call analyze_project_structure and detect_structure_issues. Moving files always needs the person's clear yes to the exact plan from preview_restructuring. Asking for a review isn't a yes.",
@@ -90,13 +94,13 @@ export async function startServer() {
 
   mcp.registerTool("search_components", {
     title: "Search components",
-    description: "List or find BlueKit's React components: buttons, inputs, menus, dialogs, tables and more. Search by words, such as date or menu, or by kind, such as button. Leave both out to list every component. Use it when someone asks what BlueKit has. Get the code with get_component. Animations and Bloom components that fit the words come last, with the kind motion or bloom. For a long list, set detail to names, or use limit and offset.",
+    description: "List or find BlueKit's React components: buttons, inputs, menus, dialogs, tables and more. Search by words, such as date or menu, or by kind, such as button. Leave both out to list every component. Use it when someone asks what BlueKit has. Get the code with get_component. Animations and Bloom components that fit the words come last, with the kind motion or bloom. Whole sections have the kind block. For a long list, set detail to names, or use limit and offset.",
     inputSchema: { query: z.string().default(""), kind: z.enum(Object.keys(kinds) as [string, ...string[]]).optional(),
       detail: z.enum(["full", "names"]).default("full").describe("names leaves out the descriptions."), limit: z.number().int().min(1).max(200).default(200), offset: z.number().int().min(0).default(0) },
     annotations: { readOnlyHint: true },
   }, async ({ query, kind, detail, limit, offset }) => {
     const words = searchWords(query);
-    const moving = words.length && !kind ? searchMotion({ query: words.join(" ") }).slice(0, 5).map(({ item }) => ({ id: item.id, name: item.name, kind: "motion", note: item.about, about: motionCategories[item.category].about })).concat(searchBloom({ query: words.join(" ") }).slice(0, 5).map(({ item }) => bloomEntry(item))) : [];
+    const moving = words.length && !kind ? searchMotion({ query: words.join(" ") }).slice(0, 5).map(({ item }) => ({ id: item.id, name: item.name, kind: "motion", note: item.about, about: motionCategories[item.category].about })).concat(searchBloom({ query: words.join(" ") }).slice(0, 5).map(({ item }) => bloomEntry(item))).concat(searchBlocks({ query: words.join(" ") }).slice(0, 5).map(({ item }) => blockEntry(item))) : [];
     const inside = (from: string, word: string) => (new RegExp(`(^|[^\\p{L}\\p{N}])${word}(s|$|[^\\p{L}\\p{N}])`, "u").test(from) ? 2 : from.includes(word) ? 1 : 0);
     // A match in the name counts for more than one in the description.
     const scored = components.filter((c) => !kind || c.kind === kind).map((c) => ({ c, scores: words.map((w) => Math.max(3 * inside(`${c.name} ${c.kind}`.toLowerCase(), w), inside(`${c.note} ${kinds[c.kind].group} ${kinds[c.kind].about}`.toLowerCase(), w))) }));
@@ -111,7 +115,7 @@ export async function startServer() {
     description: "Get the code of one BlueKit component, ready to add to the project, with how to use it and your own styles in place. Pass an id from search_components. Example styles: { \"background-color\": \"#0A014F\", \"border-radius\": \"12px\" }",
     inputSchema: { id: z.string(), styles: z.record(z.string(), z.string()).default({}), language },
     annotations: { readOnlyHint: true },
-  }, async ({ id, styles, language }) => { const moving = findPiece(id); if (moving) return text(motionBrief(moving, { language })); try { const files = filesFor(id, styles, language).map((f) => `--- ${f.path}\n${f.content}`).join("\n"); const c = find(id)!; return text(`${files}\nUse ${componentName(c)} like this:\n${c.usage}\n\n${kinds[c.kind].advice}\n\n${guidanceText(c.kind)}`); } catch (error) { return failed(error); } });
+  }, async ({ id, styles, language }) => { const moving = findPiece(id); if (moving) return text(motionBrief(moving, { language })); const whole = findBlock(id); if (whole) return text(blockBrief(whole, { language })); try { const files = filesFor(id, styles, language).map((f) => `--- ${f.path}\n${f.content}`).join("\n"); const c = find(id)!; return text(`${files}\nUse ${componentName(c)} like this:\n${c.usage}\n\n${kinds[c.kind].advice}\n\n${guidanceText(c.kind)}`); } catch (error) { return failed(error); } });
 
   mcp.registerTool("get_setup", {
     title: "Get setup",

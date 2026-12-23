@@ -25,7 +25,7 @@ before(async () => { [client, hosted] = await Promise.all([start(4871), start(48
 after(async () => { await Promise.all([client.close(), hosted.close()]); });
 
 const OLD = ["get_changes", "finish_change", "search_components", "get_component", "get_setup", "get_guidelines"];
-const NEW = ["get_design_guidelines", "recommend_components", "get_design_direction", "search_motion", "get_motion_component", "recommend_motion", "search_bloom", "get_bloom_aesthetic", "recommend_bloom", "audit_ui", "suggest_ui_improvements", "analyze_project_structure", "detect_structure_issues", "suggest_restructuring", "preview_restructuring", "validate_restructuring"];
+const NEW = ["get_design_guidelines", "recommend_components", "get_design_direction", "search_motion", "get_motion_component", "recommend_motion", "search_bloom", "get_bloom_aesthetic", "recommend_bloom", "search_blocks", "get_block", "recommend_blocks", "audit_ui", "suggest_ui_improvements", "analyze_project_structure", "detect_structure_issues", "suggest_restructuring", "preview_restructuring", "validate_restructuring"];
 test("mcp: all tools are there, described, and the new ones are read-only", async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), [...OLD, ...NEW].sort());

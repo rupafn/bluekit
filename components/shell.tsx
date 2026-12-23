@@ -23,7 +23,7 @@ export function BloomMark() {
   );
 }
 /** The same names in the header and the footer. */
-const MENU = [["/components", "Components"], ["/motion", "Motion"], ["/bloom", "Bloom"], ["/design", "Design intelligence"], ["/codebase", "Codebase intelligence"], ["/docs", "Docs"]] as const;
+const MENU = [["/components", "Components"], ["/blocks", "Blocks"], ["/motion", "Motion"], ["/bloom", "Bloom"], ["/design", "Design intelligence"], ["/codebase", "Codebase intelligence"], ["/docs", "Docs"]] as const;
 const HELP = [["/docs/install", "Install"], ["/docs/agents", "Connect your agent"], ["/docs/connect", "Make visual edits"], ["/docs/skills", "Skills"], ["/docs/troubleshooting", "Troubleshooting"]] as const;
 export function Shell({ children }: { children: ReactNode }) {
   return (

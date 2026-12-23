@@ -5,14 +5,14 @@ import { useState } from "react";
 
 type Entry = { id: string; title: string; category: string; also?: string; tags: string[] };
 /** The list on the left, with a search that also looks at tags. */
-export function MotionSide({ items, categories, here, root = "/motion", what = "animations", more }: { items: Entry[]; categories: Record<string, { title: string }>; here?: string; root?: string; what?: string; /** Another group of links, last. */ more?: { title: string; list: [href: string, title: string][] } }) {
+export function MotionSide({ items, categories, here, root = "/motion", what = "animations", all = "All animations", more }: { items: Entry[]; categories: Record<string, { title: string }>; here?: string; root?: string; what?: string; /** The words on the first link. */ all?: string; /** Another group of links, last. */ more?: { title: string; list: [href: string, title: string][] } }) {
   const [query, setQuery] = useState("");
   const words = query.toLowerCase().split(/\s+/).filter(Boolean), fits = (i: Entry) => words.every((w) => `${i.title} ${i.tags.join(" ")}`.toLowerCase().includes(w));
   const groups = Object.entries(categories).map(([id, c]) => ({ id, title: c.title, list: items.filter((i) => (i.category === id || i.also === id) && fits(i)) })).filter((g) => g.list.length);
   return (
     <div className="mo-side">
       <label><span className="hidden-words">Search {what}</span><input type="search" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-      <Link href={root} aria-current={here ? undefined : "page"}>{root === "/motion" ? "All animations" : "All of Bloom"}</Link>
+      <Link href={root} aria-current={here ? undefined : "page"}>{all}</Link>
       {groups.map((g) => (
         <div className="mo-group" key={g.id} role="group" aria-label={g.title}>
           <p>{g.title}</p>

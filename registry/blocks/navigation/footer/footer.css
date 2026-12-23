@@ -1,0 +1,121 @@
+.bk-footer {
+  border-top: 1px solid var(--b-line);
+}
+
+.bk-footer-in {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+/* The name takes what's left, so any number of groups lines up on the right. */
+.bk-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(32px * var(--b-gap)) 56px;
+  padding-block: calc(48px * var(--b-gap)) calc(40px * var(--b-gap));
+}
+
+.bk-footer-brand {
+  flex: 1 1 260px;
+}
+
+.bk-footer-brand > p:first-child {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 26px;
+}
+
+.bk-footer-brand > p + p {
+  max-width: 36ch;
+  margin-top: 8px;
+  color: var(--b-soft);
+}
+
+.bk-footer address {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  margin-top: 18px;
+  font-style: normal;
+}
+
+.bk-footer address span {
+  color: var(--b-soft);
+  white-space: pre-line;
+}
+
+.bk-footer-top > nav {
+  min-width: 120px;
+}
+
+.bk-footer h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 24px;
+}
+
+.bk-footer nav a {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--b-soft);
+  text-decoration: none;
+}
+
+.bk-footer nav a:hover {
+  color: var(--b-ink);
+  text-decoration: underline;
+}
+
+.bk-footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  padding-block: calc(18px * var(--b-gap));
+  color: var(--b-soft);
+  font-size: 15px;
+}
+
+.bk-footer[data-variant="expanded"] .bk-footer-end {
+  border-top: 1px solid var(--b-line);
+}
+
+.bk-footer-end > p {
+  margin-right: auto;
+}
+
+.bk-footer-end strong {
+  margin-right: 10px;
+  color: var(--b-ink);
+  font-weight: 650;
+}
+
+.bk-footer-end ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+@container block (max-width: 640px) {
+  .bk-footer-in {
+    padding-inline: 20px;
+  }
+
+  .bk-footer-top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .bk-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .bk-footer-end > p {
+    flex-basis: 100%;
+  }
+}

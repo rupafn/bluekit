@@ -1,0 +1,225 @@
+.bk-pricing-comparison-in {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: calc(48px * var(--b-gap)) 32px;
+}
+
+.bk-pricing-comparison header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-bottom: calc(32px * var(--b-gap));
+}
+
+.bk-pricing-comparison h2 {
+  font-size: clamp(30px, 4.4cqi, 44px);
+  font-weight: 620;
+  line-height: 1.08;
+}
+
+.bk-pricing-comparison header > div:first-child p {
+  max-width: 52ch;
+  margin-top: 10px;
+  color: var(--b-soft);
+}
+
+.bk-pricing-comparison-billing {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bk-pricing-comparison-billing p {
+  order: -1;
+  color: var(--b-soft);
+  font-size: 15px;
+}
+
+.bk-pricing-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.bk-pricing-comparison thead > tr > * {
+  padding: calc(22px * var(--b-gap)) 20px calc(24px * var(--b-gap));
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bk-pricing-comparison thead > tr > td:first-child {
+  width: 24%;
+}
+
+/* The plan to look at first is a column of its own colour, with one filled button. */
+.bk-pricing-comparison table [data-main] {
+  background-color: color-mix(in oklab, var(--b-primary) 6%, var(--b-paper));
+}
+
+.bk-pricing-comparison thead [data-main] {
+  border-top-left-radius: var(--b-r);
+  border-top-right-radius: var(--b-r);
+}
+
+.bk-pricing-comparison tbody tr:last-child [data-main] {
+  border-bottom-left-radius: var(--b-r);
+  border-bottom-right-radius: var(--b-r);
+}
+
+.bk-pricing-comparison-name {
+  margin-right: 10px;
+  font-size: 20px;
+  font-weight: 620;
+  line-height: 26px;
+}
+
+.bk-pricing-comparison-why {
+  color: var(--b-soft);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.bk-pricing-comparison thead th > p {
+  min-height: 48px;
+  margin-top: 4px;
+  color: var(--b-soft);
+}
+
+.bk-pricing-comparison-price {
+  margin-block: 14px 16px !important;
+  color: var(--b-soft);
+}
+
+.bk-pricing-comparison-price strong {
+  margin-right: 3px;
+  color: var(--b-ink);
+  font-size: 34px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 40px;
+}
+
+.bk-pricing-comparison-go {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  background-color: transparent;
+  color: var(--b-ink);
+  border: 1px solid var(--b-edge);
+  border-radius: var(--b-r);
+  font: inherit;
+  font-weight: 550;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bk-pricing-comparison-go:hover {
+  border-color: var(--b-ink);
+}
+
+.bk-pricing-comparison-go[data-main] {
+  background-color: var(--b-primary) !important;
+  color: var(--b-on-primary);
+  border-color: var(--b-primary);
+}
+
+.bk-pricing-comparison-go[data-main]:hover {
+  background-color: color-mix(in oklab, var(--b-primary) 88%, var(--b-on-primary)) !important;
+}
+
+.bk-pricing-comparison tbody :is(th, td) {
+  padding: calc(13px * var(--b-gap)) 20px;
+  border-top: 1px solid var(--b-line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bk-pricing-comparison tbody th {
+  padding-left: 0;
+}
+
+.bk-pricing-comparison tbody small {
+  display: block;
+  color: var(--b-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-pricing-comparison td > svg {
+  display: block;
+  margin-top: 3px;
+}
+
+.bk-pricing-comparison-no {
+  display: block;
+  width: 12px;
+  height: 1.6px;
+  margin: 11px 3px 0;
+  background-color: var(--b-edge);
+}
+
+.bk-pricing-comparison-in > ul {
+  display: none;
+}
+
+.bk-pricing-comparison-note {
+  margin-top: 20px !important;
+  color: var(--b-soft);
+  font-size: 14px;
+}
+
+@container block (max-width: 760px) {
+  .bk-pricing-comparison-in {
+    padding-inline: 20px;
+  }
+
+  .bk-pricing-comparison table {
+    display: none;
+  }
+
+  .bk-pricing-comparison-billing {
+    flex-wrap: wrap;
+  }
+
+  .bk-pricing-comparison-billing p {
+    order: 0;
+  }
+
+  .bk-pricing-comparison-in > ul {
+    display: grid;
+  }
+
+  .bk-pricing-comparison-in > ul > li {
+    padding-block: calc(24px * var(--b-gap));
+    border-top: 1px solid var(--b-line);
+  }
+
+  .bk-pricing-comparison-in > ul > li > p:first-of-type {
+    color: var(--b-soft);
+  }
+
+  .bk-pricing-comparison li li {
+    display: flex;
+    gap: 10px;
+    padding-block: 4px;
+  }
+
+  .bk-pricing-comparison li ul {
+    margin-top: 16px;
+  }
+
+  .bk-pricing-comparison li svg {
+    flex: none;
+    margin-top: 3px;
+  }
+}

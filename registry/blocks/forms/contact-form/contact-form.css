@@ -1,0 +1,43 @@
+.bk-contact-form {
+  max-width: 600px;
+}
+
+.bk-contact-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(20px * var(--b-gap)) 16px;
+  align-items: start;
+}
+
+.bk-contact-form .bk-textarea {
+  min-height: 150px;
+}
+
+.bk-contact-form .bk-solid-button {
+  min-width: 160px;
+}
+
+.bk-contact-form [role="status"]:focus {
+  outline: 0;
+}
+
+.bk-contact-form blockquote {
+  max-height: 180px;
+  margin: 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--b-line);
+  color: var(--b-soft);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@container block (max-width: 480px) {
+  .bk-contact-form-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-contact-form form .bk-solid-button {
+    width: 100%;
+  }
+}

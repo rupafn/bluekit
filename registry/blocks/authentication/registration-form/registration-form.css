@@ -1,0 +1,41 @@
+.bk-registration-form {
+  max-width: 440px;
+}
+
+.bk-registration-form-rules {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px !important;
+}
+
+.bk-registration-form-rules > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--b-soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.bk-registration-form-rules > li[data-met] {
+  color: var(--b-good);
+}
+
+.bk-registration-form-terms > p {
+  margin: 4px 0 0 30px;
+  color: var(--b-bad);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-registration-form-else {
+  color: var(--b-soft);
+}
+
+.bk-registration-form-else a {
+  color: var(--b-ink);
+}
+
+.bk-registration-form [tabindex="-1"]:focus {
+  outline: 0;
+}

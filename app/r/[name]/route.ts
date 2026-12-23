@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { HOME } from "@/components/config";
 import library from "@/packages/bluekit/src/library.json";
+import { blockFiles, blocks } from "@/packages/bluekit/src/blocks.ts";
 import { bloom, bloomOwn, sharedFiles } from "@/packages/bluekit/src/bloom.ts";
 import { motion } from "@/packages/bluekit/src/motion.ts";
 import type { MotionItem } from "@/packages/bluekit/src/types.ts";
@@ -27,6 +28,13 @@ const motionItem = (m: MotionItem, content: boolean) => ({
   ...(content ? { docs: m.usage } : {}),
 });
 
+/** A block, with the components it's built from. Everything comes in one answer, so nothing else has to be fetched. */
+const blockItem = (b: MotionItem, content: boolean) => ({
+  name: b.id, type: "registry:component", title: b.title, description: b.about, categories: ["block", b.category], meta: { components: b.components, version: b.version, tier: b.tier },
+  files: blockFiles(b).map((f) => ({ path: f.from, type: f.path.endsWith(".css") ? "registry:file" : "registry:component", target: f.path, ...(content ? { content: f.content } : {}) })),
+  ...(content ? { docs: b.usage } : {}),
+});
+
 /** Where each agent looks for skills. ~/ is the top of the project in shadcn. */
 const SKILL_FOLDERS: Record<string, string> = { "bluekit-skills": ".claude/skills", "bluekit-skills-codex": ".agents/skills", "bluekit-skills-grok": ".grok/skills" };
 const skillItem = (name: string, content: boolean) => ({
@@ -49,11 +57,13 @@ function publicJson(request: Request, body: object) {
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
-    return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...[...motion, ...bloom].map((m) => motionItem(m, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
+    return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...[...motion, ...bloom].map((m) => motionItem(m, false)), ...blocks.map((b) => blockItem(b, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
 
   const skill = name.replace(/\.json$/, "");
   if (Object.hasOwn(SKILL_FOLDERS, skill)) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });
 
+  const block = blocks.find((b) => `${b.id}.json` === name);
+  if (block) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...blockItem(block, true) });
   const moving = [...motion, ...bloom].find((m) => `${m.id}.json` === name);
   if (moving) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...motionItem(moving, true) });
   const component = library.components.find((c) => `${c.id}.json` === name);

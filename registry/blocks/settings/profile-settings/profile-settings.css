@@ -1,0 +1,120 @@
+.bk-profile-settings > form {
+  max-width: 860px;
+  padding: calc(28px * var(--b-gap)) 28px;
+}
+
+.bk-profile-settings h2 {
+  font-size: 24px;
+  font-weight: 620;
+  line-height: 30px;
+}
+
+.bk-profile-settings header p {
+  margin-top: 4px;
+  color: var(--b-soft);
+}
+
+.bk-profile-settings .bk-note-alert {
+  margin-top: 18px;
+}
+
+/* The subject on the left and its fields on the right, so the page can be scanned by the left column. */
+.bk-profile-settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 10px 32px;
+  padding-block: calc(24px * var(--b-gap));
+  border-bottom: 1px solid var(--b-line);
+}
+
+.bk-profile-settings h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 24px;
+}
+
+.bk-profile-settings-row > div {
+  display: grid;
+  gap: calc(18px * var(--b-gap));
+  min-width: 0;
+}
+
+.bk-profile-settings-row > .bk-profile-settings-picture {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.bk-profile-settings-picture .bk-avatar {
+  flex: none;
+}
+
+.bk-profile-settings-picture > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.bk-profile-settings-picture > div > div > button:last-child:not([class]) {
+  padding: 8px 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bk-profile-settings-picture p {
+  margin-top: 6px;
+  color: var(--b-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bk-profile-settings-picture p[data-bad] {
+  color: var(--b-bad);
+}
+
+.bk-profile-settings footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: calc(20px * var(--b-gap));
+}
+
+.bk-profile-settings footer > p {
+  flex: 1 1 200px;
+  min-height: 24px;
+  color: var(--b-soft);
+}
+
+/* Nothing to say yet, so it takes no line of its own on a phone. */
+.bk-profile-settings footer > p:empty {
+  flex: 0 0 0;
+  min-height: 0;
+}
+
+.bk-profile-settings footer button:disabled {
+  opacity: 0.45;
+}
+
+@container block (max-width: 600px) {
+  .bk-profile-settings > form {
+    padding-inline: 20px;
+  }
+
+  .bk-profile-settings-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-profile-settings footer > button {
+    flex: 1 1 130px;
+  }
+}

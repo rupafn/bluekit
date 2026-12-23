@@ -93,7 +93,7 @@ export type MotionItem = {
   name: string;
   title: string;
   /** Which collection it belongs to. */
-  type: "motion" | "bloom";
+  type: "motion" | "bloom" | "block";
   category: string;
   also?: string;
   about: string;
@@ -131,7 +131,27 @@ export type MotionItem = {
   keyboard?: [keys: string, what: string][];
   states?: string[];
   ask?: string;
+  /** Blocks only: the BlueKit components it's built from, by id. */
+  components?: string[];
+  /** Blocks only: props that are functions, as code, because an example can't guess them. */
+  wire?: string[];
+  /** Blocks only: what your own code has to do. */
+  needs?: string[];
+  /** Blocks only: situations to look at in the preview. */
+  situations?: { name: string; values?: Record<string, unknown>; /** What the pretend server answers. */ answer?: string }[];
+  /** Blocks only: how much room a preview needs. */
+  preview?: { wide: boolean; height: number; /** Less room in the gallery, where nothing opens. */ gallery?: number };
+  /** Blocks only: the design principles behind it, each with how it's used here. */
+  principles?: { id: string; how: string }[];
+  /** Blocks only: what people see first, and why. */
+  hierarchy?: string;
+  /** Blocks only: what it does to keep things easy to take in. */
+  load?: string;
+  mistakes?: string[];
+  /** Blocks only: components or blocks to use in place of it. */
+  alternatives?: { id: string; when: string }[];
+  version?: string;
 };
 /** The same without its source. */
 export type MotionFact = Omit<MotionItem, "tsx" | "jsx" | "css">;
-export type MotionLibrary = { categories: Record<string, { title: string; about: string }>; shared: Record<string, { tsx: string; jsx: string }>; items: MotionItem[] };
+export type MotionLibrary = { categories: Record<string, { title: string; about: string }>; shared: Record<string, { tsx: string; jsx: string; css?: string }>; items: MotionItem[] };

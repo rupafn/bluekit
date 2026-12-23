@@ -14,6 +14,10 @@ The website, the components and the MCP server share one repository. `npm run li
 | `registry/bloom/<motion or ui>/<id>/`, `registry/bloom.ts` | BlueKit Bloom. It uses the same build, playground and install steps as Motion. The flowers in `bloom-flower.tsx` and `bloom-plants.tsx` are hand drawings, traced into paths |
 | `packages/bluekit/src/intelligence/bloom/` | Bloom's eight aesthetics, its search, and when to leave decoration out |
 | `components/bloom/`, `views/bloom.tsx`, `app/bloom/` | The Bloom pages. Its fonts are in `app/bloom/fonts`, with their licence |
+| `registry/blocks/<category>/<id>/`, `registry/blocks.ts` | Blocks: whole sections made from the components. They use the same build as Motion |
+| `registry/blocks/block-kit.tsx`, `block-kit.css` | What all blocks share: colours worked out from the background, sending a form, focus on the first mistake, and prices |
+| `packages/bluekit/src/intelligence/blocks/`, `block-brief.ts` | Finding blocks, planning a page with them, and what an agent gets |
+| `components/blocks/`, `views/blocks.tsx`, `app/blocks/` | The Blocks pages. `demos.tsx` has the made-up answers of a server |
 | `registry/groups/` | A live example and the code to copy for each component. One file for each group, so a page loads only its own |
 | `registry/index.tsx` | Every component, for the build. Pages don't import it, because it would load them all |
 | `*-index.json`, `registry/names.json`, `previews.json`, `preview-styles.ts` | Made by `npm run library`. Light lists without source code |

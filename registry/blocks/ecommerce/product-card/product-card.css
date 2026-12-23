@@ -1,0 +1,187 @@
+.bk-product-card {
+  display: grid;
+  gap: calc(14px * var(--b-gap));
+  max-width: 360px;
+}
+
+.bk-product-card-picture {
+  position: relative;
+  background-color: var(--b-wash);
+  border-radius: var(--b-r);
+  overflow: hidden;
+}
+
+.bk-product-card-picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bk-product-card[data-gone] img {
+  opacity: 0.55;
+}
+
+.bk-product-card-picture > button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--b-paper);
+  color: var(--b-ink);
+  border: 0;
+  border-radius: var(--b-r);
+  cursor: pointer;
+}
+
+.bk-product-card-picture > button:hover {
+  background-color: color-mix(in oklab, var(--b-ink) 10%, var(--b-paper));
+}
+
+.bk-product-card-picture > button[aria-pressed="true"] {
+  color: var(--b-bad);
+}
+
+.bk-product-card-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+}
+
+.bk-product-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 24px;
+}
+
+.bk-product-card h3 > a {
+  text-decoration: none;
+}
+
+.bk-product-card h3 > a:hover {
+  text-decoration: underline;
+}
+
+.bk-product-card-price {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  text-align: right;
+}
+
+.bk-product-card-price ins {
+  text-decoration: none;
+}
+
+.bk-product-card-price del {
+  margin-left: 4px;
+  color: var(--b-soft);
+}
+
+.bk-product-card-detail {
+  grid-column: 1 / -1;
+  color: var(--b-soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.bk-product-card fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+.bk-product-card legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 20px;
+}
+
+.bk-product-card legend > span {
+  margin-left: 8px;
+  color: var(--b-soft);
+  font-weight: 400;
+}
+
+.bk-product-card fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  clear: both;
+}
+
+.bk-product-card fieldset label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--b-edge);
+  border-radius: var(--b-r);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.bk-product-card fieldset label[data-dot] {
+  width: 40px;
+  min-width: 0;
+  padding: 0;
+  border-color: var(--b-line);
+}
+
+.bk-product-card fieldset i {
+  width: 26px;
+  height: 26px;
+  border: 1px solid color-mix(in oklab, var(--b-ink) 22%, transparent);
+  border-radius: 50%;
+}
+
+.bk-product-card fieldset input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.bk-product-card fieldset label:hover {
+  border-color: var(--b-ink);
+}
+
+.bk-product-card fieldset label:has(:checked) {
+  border-color: var(--b-primary);
+  box-shadow: 0 0 0 1px var(--b-primary);
+}
+
+.bk-product-card fieldset label:has(:focus-visible) {
+  outline: 2px solid var(--b-primary);
+  outline-offset: 3px;
+}
+
+/* A line through it, so sold out doesn't depend on colour alone. */
+.bk-product-card fieldset label[data-gone]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 12%;
+  width: 76%;
+  height: 1.5px;
+  background-color: var(--b-ink);
+  transform: rotate(-38deg);
+  pointer-events: none;
+}
+
+.bk-product-card > .bk-solid-button {
+  min-height: 44px;
+}

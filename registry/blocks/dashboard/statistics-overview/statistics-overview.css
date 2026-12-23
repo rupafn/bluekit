@@ -1,0 +1,138 @@
+.bk-statistics-overview-in {
+  padding: calc(28px * var(--b-gap)) 28px;
+}
+
+.bk-statistics-overview header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-bottom: calc(20px * var(--b-gap));
+}
+
+.bk-statistics-overview h2 {
+  font-size: 22px;
+  font-weight: 620;
+  line-height: 28px;
+}
+
+.bk-statistics-overview header p,
+.bk-statistics-overview dt,
+.bk-statistics-overview dd > p {
+  color: var(--b-soft);
+}
+
+/* One ruled sheet. The first number is the one people came for, so it takes the whole left side. */
+.bk-statistics-overview dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--b-line);
+}
+
+.bk-statistics-overview dl > div {
+  display: grid;
+  align-content: start;
+  padding: calc(18px * var(--b-gap)) 24px;
+  border-bottom: 1px solid var(--b-line);
+  border-left: 1px solid var(--b-line);
+}
+
+.bk-statistics-overview dl > div:first-child {
+  grid-row: span 2;
+  grid-template-rows: auto auto 1fr;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.bk-statistics-overview strong {
+  display: block;
+  margin-block: 2px 4px;
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 36px;
+}
+
+.bk-statistics-overview dl > div:first-child strong {
+  font-size: clamp(40px, 5.4cqi, 56px);
+  line-height: 1.12;
+}
+
+.bk-statistics-overview dd > p {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.bk-statistics-overview .bk-statistics-overview-change {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bk-statistics-overview .bk-statistics-overview-change[data-news="good"] {
+  color: var(--b-good);
+}
+
+.bk-statistics-overview .bk-statistics-overview-change[data-news="bad"] {
+  color: var(--b-bad);
+}
+
+.bk-statistics-overview-change > svg {
+  flex: none;
+}
+
+.bk-statistics-overview-trend {
+  align-self: end;
+  margin-top: 14px !important;
+  color: var(--b-accent);
+}
+
+.bk-statistics-overview-trend > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+  overflow: visible;
+}
+
+.bk-statistics-overview dl > div:not(:first-child) .bk-statistics-overview-trend {
+  display: none;
+}
+
+.bk-statistics-overview-wait {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 20px;
+}
+
+@container block (max-width: 760px) {
+  .bk-statistics-overview-in {
+    padding-inline: 20px;
+  }
+
+  .bk-statistics-overview dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bk-statistics-overview dl > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bk-statistics-overview dl > div:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@container block (max-width: 440px) {
+  .bk-statistics-overview dl,
+  .bk-statistics-overview-wait {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-statistics-overview dl > div {
+    padding-inline: 0;
+    border-left: 0;
+  }
+}

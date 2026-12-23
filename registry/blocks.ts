@@ -1,0 +1,353 @@
+// What each block is, what can be changed, and when to use it. scripts/build.ts joins this with the source files,
+// and reads every prop, its type and its default from the code itself, so the two can't disagree.
+import { choice, range, toggle, words, type Control as Basic } from "./motion";
+
+export const blockCategories = {
+  authentication: { title: "Authentication", about: "Getting in, and getting back in." },
+  marketing: { title: "Marketing", about: "What you offer, what it costs and what people ask." },
+  forms: { title: "Forms", about: "Asking for something, and saying what happened to it." },
+  navigation: { title: "Navigation", about: "The top and the bottom of every page." },
+  dashboard: { title: "Dashboard", about: "Numbers, and what they're compared with." },
+  settings: { title: "Settings", about: "Things people change about themselves and their account." },
+  ecommerce: { title: "E-commerce", about: "Choosing something, and seeing what it adds up to." },
+  ai: { title: "AI interfaces", about: "Asking a model, and reading what it says." },
+  productivity: { title: "Productivity", about: "Getting through a day." },
+  bloom: { title: "Bloom", about: "Dressed in BlueKit Bloom, and it follows its aesthetics." },
+} as const;
+export type BlockCategory = keyof typeof blockCategories;
+export type Control = Basic | { prop: string; label: string; kind: "rows"; /** What one of them is called. */ one: string };
+/** Edits a list, such as plans or questions, one entry at a time. */
+const rows = (prop: string, label: string, one: string): Control => ({ prop, label, kind: "rows", one });
+
+export type BlockFacts = {
+  id: string; category: BlockCategory; also?: undefined; title: string; about: string;
+  rendering: "css"; performance: "low"; triggers: [];
+  controls: Control[]; demo: Record<string, unknown>; inside?: string;
+  /** Props that are functions, as they'd be written. */
+  wire: string[];
+  /** What the project has to do itself. */
+  needs: string[];
+  situations: { name: string; values?: Record<string, unknown>; answer?: "fails" | "field" | "stream" }[];
+  preview: { wide: boolean; height: number; gallery?: number };
+  principles: { id: string; how: string }[];
+  hierarchy: string; load: string; mistakes: string[];
+  alternatives: { id: string; when: string }[];
+  reduced: string; mobile: string; uses: string[]; avoid: string[]; tips: string[]; access: string[]; speed: string;
+  keyboard: [keys: string, what: string][]; states: string[]; related: string[]; tags: string; ask: string;
+  featured?: true; added: string; version: string; tier: "free" | "pro";
+};
+type Own = Omit<BlockFacts, "id" | "category" | "title" | "rendering" | "performance" | "triggers" | "added" | "version" | "tier" | "speed" | "reduced"> & Partial<Pick<BlockFacts, "speed" | "reduced">>;
+const b = (id: string, category: BlockCategory, title: string, own: Own): BlockFacts => ({
+  id, category, title, rendering: "css", performance: "low", triggers: [], added: "2026-12-23", version: "1.0.0", tier: "free",
+  speed: "Plain HTML and CSS with a little React. It draws again only when something in it changes.", reduced: "It barely moves to begin with. What's left stops.", ...own,
+});
+const TAB = ["Tab", "Moves through the fields, links and buttons in order."] as [string, string], ENTER = ["Enter", "Sends the form from any field."] as [string, string];
+const FIRST = "When something's wrong, focus moves to the first field that needs attention, and the message is read out with it.", LABELS = "Every field has a label that stays in view.";
+const FORM = [{ name: "Works" }, { name: "Fails", answer: "fails" as const }];
+
+export const blocks: BlockFacts[] = [
+  /* ---------- Authentication ---------- */
+  b("login-form", "authentication", "Login form", {
+    about: "Email, password and a way back in. It checks both fields, waits for your server and says what went wrong.",
+    controls: [words("title", "Heading"), words("about", "Line under it"), words("submitText", "Button"), words("successText", "Once it works"), toggle("remember", "Keep me signed in"), words("forgotHref", "Forgot link"), words("registerHref", "Register link"), words("registerText", "Before that link")],
+    demo: { title: "Sign in to Fieldnote", forgotHref: "/forgot", registerHref: "/register" },
+    wire: ["onSubmit={async ({ email, password, remember }) => {\n    const problem = await signIn(email, password, remember);\n    if (problem) return { error: \"That email and password don't match. Check both, or reset your password.\" };\n  }}"],
+    needs: ["Check the password on your server, over HTTPS. This block never stores it.", "Limit how often someone can try.", "Use the same message whether the email or the password was wrong.", "Once it works, go to the page people came for."],
+    situations: [...FORM, { name: "Server says no to the email", answer: "field" }], preview: { wide: false, height: 500 },
+    principles: [{ id: "jakobs-law", how: "The fields, their order and their names are the ones people and password managers already know." }, { id: "error-prevention", how: "People can look at their password before they send it, and paste always works." }, { id: "feedback", how: "The button says what it's doing, and a failure says what to do next." }],
+    hierarchy: "The heading says where you are, then two fields, then one filled button. Everything else is a plain link.", load: "Two things to fill in. The forgotten password link sits by the password, where people remember that they need it.",
+    mistakes: ["Saying which of the two was wrong, which tells strangers who has an account.", "Emptying the email field after a failed try.", "Turning off the button until both fields look right, so nobody knows what's missing."],
+    alternatives: [{ id: "code-field", when: "You send a code by email or text in place of a password." }, { id: "registration-form", when: "People don't have an account yet." }],
+    uses: ["A sign-in page of its own.", "A dialog, when someone has to sign in halfway through something."], avoid: ["Pages where people could carry on as a guest."], tips: ["Give the page nothing else to do.", "Pass defaultEmail after someone registers or resets a password."],
+    access: [LABELS, FIRST, "Fields have the names password managers look for.", "The button to show the password says whether it's showing."], keyboard: [TAB, ENTER], states: ["Empty", "Field wrong", "Signing in", "Failed", "Signed in"],
+    mobile: "One column at every width. Phones show the email keyboard.", related: ["registration-form", "forgot-password", "password-field"], tags: "login signin sign in log in password email account authentication auth access session remember", ask: "Add a login form to my application and connect it to the auth code I already have.", featured: true,
+  }),
+  b("registration-form", "authentication", "Registration form", {
+    about: "Name, email and a password that people can check as they type. It keeps every word when something's wrong.",
+    controls: [words("title", "Heading"), words("about", "Line under it"), words("submitText", "Button"), words("successText", "Once it works"), rows("rules", "Password needs", "rule"), words("termsHref", "Terms link"), words("privacyHref", "Privacy link"), words("loginHref", "Sign-in link")],
+    demo: { title: "Start your notebook", about: "Free for one person. You can add others later.", rules: [{ text: "12 characters or more", pattern: "^.{12,}$" }, { text: "Not only numbers", pattern: "\\D" }], termsHref: "/terms", privacyHref: "/privacy", loginHref: "/sign-in" },
+    wire: ["onSubmit={async ({ name, email, password }) => {\n    const result = await createAccount({ name, email, password });\n    if (result.taken) return { fields: { email: \"This address already has an account. Sign in, or use another one.\" } };\n  }}"],
+    needs: ["Check everything again on your server, the password too.", "Hash the password with something made for it, such as Argon2 or bcrypt.", "Send a message to confirm the address before you trust it."],
+    situations: [...FORM, { name: "Address is taken", answer: "field" }], preview: { wide: false, height: 680 },
+    principles: [{ id: "error-prevention", how: "What a password needs is written under the field, and each part is ticked off while people type." }, { id: "cognitive-load", how: "Three fields. Anything else can wait until someone is using the product." }, { id: "choice-architecture", how: "The box for the terms starts empty, because agreeing has to be something people do." }],
+    hierarchy: "A heading that says what they're starting, three fields and one button.", load: "One password field, because people can look at what they typed. Asking twice only doubles the work.",
+    mistakes: ["Asking for a phone number or a company with no reason given.", "Showing what a password needs only after it's refused.", "Ticking the terms for people.", "Mixing a newsletter into the same box as the terms."],
+    alternatives: [{ id: "login-form", when: "People have an account already." }, { id: "newsletter-subscription", when: "You only need an address to write to." }],
+    uses: ["Making an account.", "Accepting an invitation to a team."], avoid: ["Buying something once. Offer it after the order."], tips: ["Ask for length before symbols. A long password is easier to remember and harder to guess.", "Say what's free in the line under the heading."],
+    access: [LABELS, FIRST, "Each password rule says whether it's done, in words as well as with a tick.", "Password managers are told that this is a new password."], keyboard: [TAB, ENTER, ["Space", "Ticks the box for the terms."]], states: ["Empty", "Field wrong", "Password getting there", "Creating", "Failed", "Done"],
+    mobile: "One column at every width.", related: ["login-form", "forgot-password", "checkbox"], tags: "register registration signup sign up create account join password terms onboarding auth authentication", ask: "Create a registration page with BlueKit's registration form, and connect it to my API.",
+  }),
+  b("forgot-password", "authentication", "Forgot password", {
+    about: "Asks for an address and sends a link. The answer never gives away who has an account.",
+    controls: [words("title", "Heading"), words("about", "What will happen"), words("submitText", "Button"), words("sentTitle", "Heading once it's sent"), range("cooldown", "Wait before sending again", 5, 120, 5, "s"), words("expires", "How long the link works"), words("loginHref", "Sign-in link")],
+    demo: { cooldown: 15, loginHref: "/sign-in" },
+    wire: ["onSend={({ email }) => sendResetLink(email)}"], needs: ["Answer in the same way, and take about as long, whether or not the address has an account.", "Make a link that works once and only for a while.", "Limit how many messages one address can get. The wait here is only for show."],
+    situations: FORM, preview: { wide: false, height: 400 },
+    principles: [{ id: "feedback", how: "The screen changes to say what was done, to which address, and for how long the link works." }, { id: "error-prevention", how: "The address is shown again, so a typing mistake is easy to spot and to fix." }, { id: "nielsen-heuristics", how: "There's a way back at every point: another address, another message, or sign in." }],
+    hierarchy: "What will happen is said before the field. Afterwards, the address people typed is the strongest thing.", load: "One field. The help about spam only appears once it's useful.",
+    mistakes: ["Saying that no account was found, which tells strangers who has one.", "No way to send it again.", "A link that stops working before the message arrives."],
+    alternatives: [{ id: "code-field", when: "You send a code to type in, and not a link." }],
+    uses: ["The page behind “Forgot password?”."], avoid: ["Changing a password while signed in. Ask for the current one there."], tips: ["Pass on the address from the sign-in form with defaultEmail.", "Keep the wait short. A minute is a long time for someone who's locked out."],
+    access: [LABELS, FIRST, "Once it's sent, focus moves to the new heading, so it's read out.", "The countdown is on the button, and isn't read out every second."], keyboard: [TAB, ENTER], states: ["Asking", "Sending", "Failed", "Sent", "Waiting to send again", "Sent again"],
+    mobile: "One column at every width.", related: ["login-form", "code-field", "input"], tags: "forgot password reset recover recovery locked out email link resend auth authentication account", ask: "Add a forgot password page with BlueKit, and send the link through my email service.",
+  }),
+  /* ---------- Marketing ---------- */
+  b("pricing-comparison", "marketing", "Pricing comparison", {
+    about: "Three plans side by side, with every difference on its own row. On phones, each plan lists only what it has.",
+    controls: [words("title", "Heading"), words("about", "Line under it"), rows("plans", "Plans", "plan"), rows("features", "Rows", "row"), choice("recommended", "Pointed out", "", "solo", "team", "studio"), words("recommendedText", "Why"), choice("defaultBilling", "Shown first", "monthly", "yearly"), words("yearlyNote", "By the yearly price"), words("note", "Small print"), choice("currency", "Currency", "USD", "EUR", "GBP", "SGD", "JPY")],
+    demo: {
+      title: "Pay for the seats you use", about: "Every plan has the whole editor. They differ in how many people can work at once, and how far back you can go.",
+      plans: [
+        { id: "solo", name: "Solo", about: "For one person and their own projects.", monthly: 0, yearly: 0, action: "Start with Solo" },
+        { id: "team", name: "Team", about: "For a group that edits the same files.", monthly: 1200, yearly: 12000, action: "Choose Team" },
+        { id: "studio", name: "Studio", about: "For several teams with their own clients.", monthly: 2900, yearly: 29000, action: "Choose Studio" },
+      ],
+      features: [
+        { name: "People", plans: ["1", "Up to 12", "No limit"] }, { name: "Projects", plans: ["3", "No limit", "No limit"] }, { name: "Version history", hint: "Go back to any saved version", plans: ["7 days", "90 days", "2 years"] },
+        { name: "Comments and mentions", plans: [false, true, true] }, { name: "Guests who can only view", plans: [false, true, true] }, { name: "Single sign-on", plans: [false, false, true] },
+      ],
+      recommended: "team", yearlyNote: "Two months free, yearly", note: "Example prices. Prices are per person and don't include tax.",
+    },
+    wire: ["onChoose={(plan, billing) => router.push(`/checkout?plan=${plan}&billing=${billing}`)}"], needs: ["Work out the price again on your server. Never charge an amount that came from the browser.", "Keep prices in the smallest unit, such as cents."],
+    situations: [{ name: "Monthly" }, { name: "Yearly", values: { defaultBilling: "yearly" } }, { name: "No plan pointed out", values: { recommended: "" } }], preview: { wide: true, height: 760 },
+    principles: [{ id: "choice-architecture", how: "One plan is pointed out, with a reason. The others keep the same size and the same button." }, { id: "visual-hierarchy", how: "Names and prices are large, and rows are quiet. The tinted column is the only colour." }, { id: "proximity", how: "Values for the same feature sit in one row, so the eye moves sideways to compare." }],
+    hierarchy: "The price is the largest thing in each column. One filled button marks the plan most people need.", load: "Rows only for what differs. Three plans, because each one more makes the choice slower.",
+    mistakes: ["Rows that are the same for every plan.", "Hiding the yearly total behind a price per month.", "A countdown, or a crossed-out price nobody ever paid.", "Pointing out the dearest plan with no reason."],
+    alternatives: [{ id: "radio-group", when: "People choose a plan inside a form, and the differences fit in one line." }, { id: "table", when: "You compare more than three things, or things that aren't plans." }],
+    uses: ["A pricing page.", "The step before checkout, or before someone upgrades."], avoid: ["One plan. Write a sentence.", "Prices that depend on a quote."], tips: ["Name plans after who they're for.", "Say tax, renewal and how to cancel next to the price."],
+    access: ["With room, it's a real table, so screen readers can read a price with its plan.", "Ticks and gaps are also written as Included and Not included.", "Changing the billing reads out the new prices."], keyboard: [TAB, ["Arrow keys", "Change between monthly and yearly."]], states: ["Monthly", "Yearly", "With or without a plan pointed out"],
+    mobile: "Under 760 pixels the table becomes one plan after another, so nothing scrolls sideways.", related: ["faq-section", "hero-section", "table"], tags: "pricing price plans tiers subscription billing monthly yearly annual compare cost upgrade saas", ask: "Create a pricing section using BlueKit blocks, with my three plans.", featured: true,
+  }),
+  b("newsletter-subscription", "marketing", "Newsletter subscription", {
+    about: "One field beside a few past issues, so people can read one before they decide.",
+    controls: [words("title", "Heading"), words("about", "What people get"), words("submitText", "Button"), words("privacy", "About their address"), words("successText", "Once it works"), choice("layout", "Layout", "inline", "stacked"), words("issuesTitle", "Over the issues"), rows("issues", "Past issues", "issue")],
+    demo: { title: "One bug, taken apart", about: "Every Thursday, a real failure from a real system: what broke, how it was found, and the change that fixed it. About eight minutes to read.", submitText: "Send me Thursdays", privacy: "One email a week. Leave whenever you like.", issues: [{ title: "The cache that remembered too much", date: "17 Dec", href: "#17" }, { title: "Two clocks and a missing hour", date: "10 Dec", href: "#10" }, { title: "Why the retry made it worse", date: "3 Dec", href: "#3" }] },
+    wire: ["onSubscribe={async ({ email }) => {\n    const { alreadyThere } = await newsletter.add(email);\n    if (alreadyThere) return { fields: { email: \"That address is already on the list.\" } };\n  }}"], needs: ["Save the address with your newsletter service, from your own server.", "Send a message to confirm it before you write to it.", "Put a link to leave in every email."],
+    situations: [...FORM, { name: "Already on the list", answer: "field" }], preview: { wide: true, height: 420 },
+    principles: [{ id: "recognition-over-recall", how: "Real issues show what arrives, so nobody has to imagine it." }, { id: "proximity", how: "How often you write and how to leave are right under the field, where people hesitate." }, { id: "feedback", how: "Afterwards it says what to do next, and not only thank you." }],
+    hierarchy: "The heading says what the letter is about. The form follows, and the issues stand beside it as proof.", load: "One field and one button. No name, because the letter works without it.",
+    mistakes: ["“Join our newsletter”, with nothing about what's in it.", "Opening it over the page before someone has read a word.", "A number of subscribers nobody can check."],
+    alternatives: [{ id: "floral-newsletter", when: "The site has a soft, drawn look." }, { id: "contact-form", when: "People want to write to you, and not hear from you." }],
+    uses: ["The end of an article.", "A page of its own for the letter."], avoid: ["In the middle of a task."], tips: ["Name the day it arrives.", "Link issues people can really open."],
+    access: [LABELS, "The result replaces the form, and is read out."], keyboard: [TAB, ENTER], states: ["Empty", "Field wrong", "Subscribing", "Failed", "Already on the list", "Done"],
+    mobile: "The issues move below the form.", related: ["floral-newsletter", "input", "footer"], tags: "newsletter subscribe subscription email signup letter mailing list blog editorial issues marketing", ask: "Add a newsletter subscription matching my brand colours.",
+  }),
+  b("faq-section", "marketing", "FAQ section", {
+    about: "Questions on the right, a heading and a way to ask something else on the left.",
+    controls: [words("title", "Heading"), words("about", "Line under it"), rows("questions", "Questions", "question"), toggle("oneAtATime", "One open at a time"), toggle("firstOpen", "First one open"), words("contactHref", "Contact link"), words("contactText", "Words on that link")],
+    demo: { title: "Before you book", contactHref: "/contact", questions: [{ question: "Do I need to have made anything before?", answer: "No. Most people on a Saturday haven't touched clay since school. You'll make two pieces, and someone sits next to you for the first." }, { question: "What happens to my pots afterwards?", answer: "We glaze and fire them, which takes about three weeks. You get an email when they're ready, and we keep them for two months." }, { question: "Can I change the date?", answer: "Yes, up to 48 hours before the class, from the link in your confirmation. After that we can't fill the place, so we can't move it." }, { question: "Is there a step-free way in?", answer: "Yes. The studio is on the ground floor, two of the wheels are at sitting height for a wheelchair, and there's an accessible toilet." }] },
+    wire: [], needs: ["Take the questions from what people really ask you."],
+    situations: [{ name: "First one open" }, { name: "All closed", values: { firstOpen: false } }], preview: { wide: true, height: 440 },
+    principles: [{ id: "progressive-disclosure", how: "Every question is in view. The answers wait until someone wants one." }, { id: "cognitive-load", how: "Each question is written so people know whether to open it." }, { id: "aria-practices", how: "It uses the browser's own details element, so the keys and names are right without any code." }],
+    hierarchy: "The questions carry the section. The heading stays small beside them.", load: "Lines divide the questions, and there are no boxes. Five or six is plenty.",
+    mistakes: ["Questions nobody asked, written to sell.", "Hiding a price or a condition in an answer.", "Answers that begin with “Great question”."],
+    alternatives: [{ id: "accordion", when: "You need it inside something else, with no heading." }, { id: "table", when: "People compare the answers." }],
+    uses: ["Under pricing or before a booking.", "The top of a help page."], avoid: ["A whole help centre. That needs search."], tips: ["Start each answer with yes, no or a number.", "Put the question most people have first."],
+    access: ["Each question is a real button that says whether it's open.", "The browser's own search can open an answer that has the words, in browsers that support it."], keyboard: [TAB, ["Enter or Space", "Opens or closes an answer."]], states: ["Open", "Closed"],
+    speed: "Only HTML and CSS. It runs no code in the browser.", mobile: "The heading moves above the questions.", related: ["accordion", "pricing-comparison", "contact-form"], tags: "faq questions answers help accordion support ask common disclosure marketing", ask: "Add an FAQ section under my pricing with BlueKit, using the questions in our help docs.",
+  }),
+  b("hero-section", "marketing", "Hero section", {
+    about: "A headline, a way to start, and the product itself running off the edge of the page.",
+    controls: [words("title", "Headline"), words("about", "Who it's for"), words("note", "Small fact"), words("caption", "Over the picture"), choice("layout", "The product", "beside", "below")],
+    demo: { title: "Know what's in the kiln", about: "Kilnboard keeps track of every firing in a shared studio: whose pots are in, how hot it is, and when it's safe to open.", action: { text: "Set up your studio", href: "#start" }, second: { text: "See a live board", href: "#board" }, note: "Free for one kiln.", caption: "Sample data from a studio with three kilns" }, inside: '<img src="/product.webp" alt="A board with three kilns, their temperatures and when each can be opened" width={1280} height={860} />',
+    wire: [], needs: ["Put a real picture of your product inside, or a live part of it.", "It has the page's h1, so use it once and first."],
+    situations: [{ name: "Beside" }, { name: "Below", values: { layout: "below" } }], preview: { wide: true, height: 560 },
+    principles: [{ id: "visual-hierarchy", how: "One line is much larger than everything else, and one button is filled." }, { id: "visual-balance", how: "The words sit left and the product runs off the right, so the page leads on." }, { id: "affordances-signifiers", how: "The product is cut off by the edge, which shows that there's more below." }],
+    hierarchy: "Headline, then a sentence on who it's for, then one filled button. The product fills the rest.", load: "Two sentences and two ways on. Everything else can be further down.",
+    mistakes: ["A headline that would suit any product.", "A drawing where the product should be.", "Two filled buttons.", "Logos or numbers you can't back up."],
+    alternatives: [{ id: "newsletter-subscription", when: "The product isn't ready, and you're collecting addresses." }],
+    uses: ["The top of a product's home page."], avoid: ["Pages inside the product.", "Help and docs, where people came to look something up."], tips: ["Write what it does, in words a customer uses.", "Show a real screen with believable data."],
+    access: ["The headline is the page's h1.", "What the picture shows has to be in its alt text."], keyboard: [TAB], states: ["Product beside", "Product below"],
+    speed: "Only HTML and CSS. Give the picture a width and a height, and don't lazy-load it.", mobile: "The product moves below the words, and still runs off the right.", related: ["responsive-navbar", "pricing-comparison", "faq-section"], tags: "hero landing headline homepage header intro product launch marketing above the fold banner", ask: "Build the top of my landing page with BlueKit's hero section, and use a screenshot of my app.",
+  }),
+  /* ---------- Forms ---------- */
+  b("contact-form", "forms", "Contact form", {
+    about: "Name, address, a subject and a message. Afterwards it shows people what they sent.",
+    controls: [words("title", "Heading"), words("about", "Who reads it"), words("submitText", "Button"), words("subjects", "Subjects"), range("maxLength", "Most characters", 100, 4000, 100), words("successText", "Once it's sent")],
+    demo: { title: "Write to the studio", about: "Rosa and Tom read everything, and answer within two working days.", subjects: ["A class or a booking", "Something I bought", "Renting a kiln", "Something else"] },
+    wire: ["onSubmit={async (values) => {\n    await fetch(\"/api/contact\", { method: \"POST\", body: JSON.stringify(values) });\n  }}"], needs: ["Send the message from your own server.", "Protect that address from spam, with a limit or a hidden field.", "Keep messages only as long as you need them."],
+    situations: [...FORM, { name: "Server says no to the email", answer: "field" }, { name: "No subject", values: { subjects: [] } }], preview: { wide: false, height: 640 },
+    principles: [{ id: "error-prevention", how: "The count of characters turns into a warning before the limit, and not after." }, { id: "peak-end", how: "The last thing people see is their own message and when to expect an answer." }, { id: "proximity", how: "Name and address share a row, because they're one question: who are you?" }],
+    hierarchy: "The message box is the largest thing, because it's why people came.", load: "Four fields at most. Leave subjects out if every message goes to the same person.",
+    mistakes: ["A form with no word on who reads it or how long it takes.", "Losing a long message when sending fails.", "Asking for a phone number just in case."],
+    alternatives: [{ id: "faq-section", when: "Most messages ask the same few things." }],
+    uses: ["A contact page.", "Under a FAQ, for what it doesn't answer."], avoid: ["Urgent help. Give a phone number."], tips: ["Name the people who answer.", "Show your email address as well. Some people prefer it."],
+    access: [LABELS, FIRST, "Once it's sent, focus moves to the confirmation."], keyboard: [TAB, ["Enter", "Sends the form, except in the message, where it starts a new line."]], states: ["Empty", "Field wrong", "Near the limit", "Sending", "Failed", "Sent"],
+    mobile: "Name and email go under each other, and the button fills the width.", related: ["faq-section", "textarea", "select"], tags: "contact form message email support enquiry feedback get in touch help", ask: "Add a contact form to my site with BlueKit, and send it to my existing API route.",
+  }),
+  /* ---------- Navigation ---------- */
+  b("responsive-navbar", "navigation", "Responsive navbar", {
+    about: "Your name, a few links and one button. Links can open a small panel, and everything folds into a menu.",
+    controls: [words("brand", "Name"), rows("links", "Links", "link"), toggle("sticky", "Stays at the top")],
+    demo: { brand: "Kilnboard", links: [{ label: "Product", href: "#product", pages: [{ label: "Firing log", href: "#log", about: "Temperatures and who was there" }, { label: "Shelf planner", href: "#shelves", about: "What fits in the next firing" }, { label: "Studio members", href: "#members", about: "Keys, hours and fees" }] }, { label: "Prices", href: "#prices", current: true }, { label: "Guides", href: "#guides" }], signIn: { text: "Sign in", href: "#sign-in" }, action: { text: "Set up a studio", href: "#start" } },
+    wire: [], needs: ["Set current on the page people are on.", "In a single-page app, use your router's links. The hrefs work without it."],
+    situations: [{ name: "With a panel" }, { name: "Long names", values: { links: [{ label: "Opening hours and holidays", href: "#hours" }, { label: "Workshops for schools", href: "#schools", current: true }, { label: "Members and volunteers", href: "#members" }] } }], preview: { wide: true, height: 340, gallery: 90 },
+    principles: [{ id: "jakobs-law", how: "The name on the left goes home, and the button is on the right, as people expect." }, { id: "recognition-over-recall", how: "The page people are on is heavier and underlined, so they always know where they are." }, { id: "aria-practices", how: "Panels are plain lists of links that open and close. They don't pretend to be a menu in a desktop app." }],
+    hierarchy: "One filled button. The links are quiet, and the current one is dark.", load: "Up to five links. More than that belongs in a panel or the footer.",
+    mistakes: ["Panels that open when the pointer passes by.", "Hiding every link behind a menu on a wide screen.", "Marking the current page only with a colour."],
+    alternatives: [{ id: "navbar", when: "You have a few links and none of them open." }, { id: "side-nav", when: "It's an app with many sections." }],
+    uses: ["The top of a website or a small product."], avoid: ["Checkout and sign-in, where links lead people away."], tips: ["Name links after what's there, and not after your teams.", "Put it first on the page, before a link to skip to the content."],
+    access: ["It's a header with a named list of links.", "Buttons say whether their panel is open.", "Focus goes back to the button when Escape closes something."], keyboard: [TAB, ["Enter or Space", "Opens or closes a panel or the menu."], ["Escape", "Closes what's open."]], states: ["Wide", "Panel open", "Folded", "Menu open", "Current page"],
+    mobile: "Under 780 pixels the links fold behind a button that says Menu.", related: ["navbar", "footer", "hero-section"], tags: "navbar navigation header menu top bar links dropdown mobile hamburger brand logo responsive", ask: "Replace my site's header with BlueKit's responsive navbar, and keep my links.",
+  }),
+  b("footer", "navigation", "Footer", {
+    about: "Your name, grouped links and the small print. There's a compact version for apps.",
+    controls: [words("brand", "Name"), words("about", "What you do"), words("copyright", "Last line"), rows("groups", "Groups", "group"), rows("legal", "Legal links", "link"), rows("social", "Elsewhere", "link"), choice("variant", "Version", "expanded", "compact")],
+    demo: { brand: "Kilnboard", about: "Firing logs and shelf plans for shared pottery studios.", copyright: "© 2026 Kilnboard", contact: { address: "14 Mill Lane\nBristol BS1 4XX", email: "hello@example.com" }, groups: [{ name: "Product", links: [{ text: "Firing log", href: "#log" }, { text: "Shelf planner", href: "#shelves" }, { text: "Prices", href: "#prices" }] }, { name: "Help", links: [{ text: "Guides", href: "#guides" }, { text: "Safety", href: "#safety" }, { text: "Write to us", href: "#contact" }] }], legal: [{ text: "Privacy", href: "#privacy" }, { text: "Terms", href: "#terms" }], social: [{ text: "Instagram", href: "#instagram" }, { text: "YouTube", href: "#youtube" }] },
+    wire: [], needs: ["Link your real privacy and terms pages."],
+    situations: [{ name: "Expanded" }, { name: "Compact", values: { variant: "compact" } }], preview: { wide: true, height: 360 },
+    principles: [{ id: "proximity", how: "Links sit under a name that says what they have in common." }, { id: "jakobs-law", how: "Privacy, terms and contact are where people always look for them." }, { id: "consistency", how: "It's the same on every page, so people can count on it." }],
+    hierarchy: "Your name first, then groups of links. The small print is quiet and last.", load: "Two to four groups of three to five links. It isn't a copy of the whole site.",
+    mistakes: ["Rows of icons with no names.", "Links in there only for search engines.", "A second newsletter form, right after the first."],
+    alternatives: [{ id: "link", when: "You only need one or two links at the end of a page." }],
+    uses: ["Every page of a website.", "The compact one in an app or a sign-in page."], avoid: ["Inside a dialog or a tool that fills the screen."], tips: ["Write social networks as words. They need no logos, and everyone can read them."],
+    access: ["Each group is a named list, so people can jump between them.", "The address, email and phone are marked up as contact details."], keyboard: [TAB], states: ["Expanded", "Compact"],
+    speed: "Only HTML and CSS. It runs no code in the browser.", mobile: "Groups sit two in a row, and then the small print.", related: ["responsive-navbar", "newsletter-subscription", "link"], tags: "footer bottom links sitemap legal privacy terms copyright social contact address navigation", ask: "Add BlueKit's footer to every page, with the links I already have.",
+  }),
+  /* ---------- Dashboard ---------- */
+  b("statistics-overview", "dashboard", "Statistics overview", {
+    about: "A few numbers on one ruled sheet, each with what it was before. The one that matters most gets the room.",
+    controls: [words("title", "Heading"), words("period", "Period"), words("compared", "Compared with"), rows("metrics", "Numbers", "number"), toggle("loading", "Loading"), choice("currency", "Currency", "USD", "EUR", "GBP", "SGD", "JPY")],
+    demo: { title: "Studio", period: "14 to 20 December, sample data", compared: "the week before", metrics: [{ id: "income", name: "Income", value: 486000, before: 432000, unit: "money", good: "up", about: "Classes, kiln hours and clay", trend: [392000, 418000, 401000, 455000, 432000, 486000] }, { id: "places", name: "Places booked", value: 74, before: 81, good: "up" }, { id: "full", name: "Classes that were full", value: 63, before: 58, unit: "percent", good: "up" }, { id: "wait", name: "Time to answer", value: 96, before: 140, unit: "minutes", good: "down" }, { id: "firings", name: "Kiln firings", value: 9, before: 9 }] },
+    wire: [], needs: ["Send values and the period before. The block works out the change.", "Keep money in the smallest unit, such as cents."],
+    situations: [{ name: "Ready" }, { name: "Loading", values: { loading: true } }, { name: "No numbers yet", values: { metrics: [] } }], preview: { wide: true, height: 400 },
+    principles: [{ id: "visual-hierarchy", how: "The first number is twice the size of the rest, because people look at it every day." }, { id: "wcag", how: "A change has an arrow and words. Colour only repeats them." }, { id: "cognitive-load", how: "Five numbers at most, and each says what it's compared with." }],
+    hierarchy: "One large number with its line, then four smaller ones that explain it.", load: "Lines divide the numbers. There are no cards, icons or tinted squares to look past.",
+    mistakes: ["“+12%” with no word on what it's compared with.", "Green for up, when up is bad news.", "A chart with nothing to read from it.", "Ten numbers, all the same size."],
+    alternatives: [{ id: "stat", when: "You need one number inside something else." }, { id: "table", when: "People compare many rows." }, { id: "progress-overview", when: "There's a target to reach." }],
+    uses: ["The top of a dashboard.", "The start of a weekly report."], avoid: ["Numbers nobody acts on."], tips: ["Set good to down for things like waiting time and refunds.", "Put the number people ask about first."],
+    access: ["It's a list of names and values, so each number is read with its name.", "The line is hidden, because the change is already in words.", "Loading is said once."], keyboard: [["None", "There's nothing to press."]], states: ["Ready", "Loading", "Empty", "Up", "Down", "The same"],
+    speed: "Only HTML, CSS and one small line of SVG. It runs no code in the browser.", mobile: "Two in a row, then one. The large number stays on top.", related: ["stat", "progress-overview", "table"], tags: "statistics stats metrics kpi dashboard numbers overview analytics revenue trend chart comparison summary", ask: "Add a statistics overview to the top of my dashboard, using the numbers I already load.",
+  }),
+  b("progress-overview", "dashboard", "Progress overview", {
+    about: "How far something is, how much is left and what comes next, on one bar with marks along it.",
+    controls: [words("title", "Heading"), words("about", "Line under it"), range("value", "Now, in cents", 0, 3000000, 5000), range("target", "Target, in cents", 500000, 5000000, 50000), words("unit", "Unit"), rows("milestones", "Marks", "mark"), words("due", "Due"), words("doneText", "When it's done"), choice("currency", "Currency", "USD", "EUR", "GBP", "SGD", "JPY")],
+    demo: { title: "A new kiln for the back room", about: "Members and visitors, since September. Sample data.", value: 1435000, target: 2200000, currency: "GBP", milestones: [{ at: 600000, name: "Deposit" }, { at: 1600000, name: "Delivery" }, { at: 2200000, name: "Wiring and shelves" }], due: "1 March" },
+    wire: [], needs: ["Give it the real total each time. It doesn't add anything up."],
+    situations: [{ name: "On the way" }, { name: "Just started", values: { value: 45000 } }, { name: "Done", values: { value: 2260000 } }], preview: { wide: true, height: 360 },
+    principles: [{ id: "goal-gradient", how: "The next mark is always closer than the end, so there's a nearer thing to aim for." }, { id: "feedback", how: "It gives the amount, the percentage and what's left, so nobody has to work it out." }, { id: "peak-end", how: "Reaching the target changes the bar and the words, and says so plainly." }],
+    hierarchy: "The amount so far is the largest thing. The percentage is small, because it's the same fact again.", load: "Three marks are enough. The line below puts it into one sentence.",
+    mistakes: ["A percentage with no amounts.", "Rounding 99.6% up to 100%.", "Making the start look fuller than it is."],
+    alternatives: [{ id: "progress", when: "Something is loading or uploading." }, { id: "steps", when: "People go through stages one after another." }],
+    uses: ["Fundraising, savings and reading goals.", "A project with a few clear stages."], avoid: ["Comparing people with each other.", "Things with no end."], tips: ["Name marks after what they make possible.", "Leave out due if nobody will hold you to it."],
+    access: ["The bar is a real progress element with a name and a percentage.", "Each mark says whether it's been reached."], keyboard: [["None", "There's nothing to press."]], states: ["Started", "On the way", "Done", "Past the target"],
+    speed: "Only HTML and CSS. It runs no code in the browser.", mobile: "The marks become a list, so their names never run into each other.", related: ["progress", "statistics-overview", "steps"], tags: "progress goal target milestone fundraising fundraiser savings percentage remaining dashboard completion tracker", ask: "Show how far our fundraiser is with BlueKit's progress overview.",
+  }),
+  /* ---------- Settings ---------- */
+  b("profile-settings", "settings", "Profile settings", {
+    about: "Picture, name, address and a few words. It says when there's something to save, and can put it all back.",
+    controls: [words("title", "Heading"), words("about", "Who can see it"), toggle("bio", "A few words"), range("maxBio", "Most characters", 60, 600, 20), range("maxPicture", "Largest picture", 1, 10, 1, " MB")],
+    demo: { title: "Your profile", about: "Other members of the studio can see this.", profile: { name: "Ines Okafor", email: "ines@example.com", bio: "Mostly bowls. Ask me about the slow kiln." } },
+    wire: ["onSave={async ({ picture, ...profile }) => {\n    const avatar = picture ? await uploadPicture(picture) : profile.avatar;\n    await saveProfile({ ...profile, avatar: picture === null ? undefined : avatar });\n  }}"], needs: ["Upload the picture yourself in onSave. Until then it stays on the person's device.", "Check its type and size again on your server.", "Confirm a new address before you replace the old one."],
+    situations: [...FORM, { name: "Server says no to the email", answer: "field" }], preview: { wide: true, height: 640 },
+    principles: [{ id: "feedback", how: "A line at the bottom says that changes aren't saved, are being saved, or are saved." }, { id: "error-prevention", how: "Save and Cancel only work when there's something to save or put back." }, { id: "proximity", how: "Each subject has its name on the left and its fields on the right." }],
+    hierarchy: "Subjects on the left are easy to scan. The actions are at the end, where people finish.", load: "Three short groups, divided by lines. Nothing sits in a box.",
+    mistakes: ["Saving some fields at once and others with a button.", "A square to drag a picture into, and no button.", "Changing the address people sign in with, without telling the old one."],
+    alternatives: [{ id: "file-drop", when: "People add several files." }, { id: "dialog", when: "There's only one thing to change." }],
+    uses: ["The first page of someone's settings."], avoid: ["Passwords and payment. They need a page of their own."], tips: ["Say who can see each thing.", "Give the picture you get back from your server as avatar."],
+    access: [LABELS, FIRST, "Whether changes are saved is read out.", "The picture has a button. Dragging isn't needed."], keyboard: [TAB, ENTER], states: ["Nothing changed", "Changed", "Picture refused", "Saving", "Failed", "Saved"],
+    mobile: "The names of the groups move above their fields.", related: ["notification-preferences", "avatar", "file-drop"], tags: "profile settings account avatar picture photo name email bio edit save preferences user", ask: "Build my profile page with BlueKit's profile settings, and save it through my API.",
+  }),
+  b("notification-preferences", "settings", "Notification preferences", {
+    about: "What people hear about, and how. Each row says what it is, and marketing starts switched off.",
+    controls: [words("title", "Heading"), words("about", "Line under it"), rows("groups", "Groups", "group"), choice("frequency", "Emails come", "now", "daily", "weekly")],
+    demo: { title: "What we tell you about", about: "Changes count for every device you use.", frequencies: [{ value: "now", label: "As things happen" }, { value: "daily", label: "Once a day, at 8 in the morning" }, { value: "weekly", label: "Once a week, on Monday" }], frequency: "daily", groups: [{ name: "Your account", items: [{ id: "security", name: "Security", about: "A new device signs in, or your password changes.", email: true, always: true }] }, { name: "The studio", items: [{ id: "firing", name: "Your pots are ready", about: "A firing you're in has cooled, and can be opened.", email: true, push: true }, { id: "comments", name: "Replies and mentions", about: "Someone answers you, or writes your name.", email: false, push: true }, { id: "classes", name: "Class changes", about: "A class you booked moves or is cancelled.", email: true, push: true }] }, { name: "From us", items: [{ id: "product", name: "What's new in Kilnboard", about: "New things in the app. Once a month at most.", email: true }, { id: "offers", name: "Offers", about: "Prices and events. Off unless you turn it on.", email: false }] }] },
+    wire: ["onSave={(preferences) => savePreferences(preferences)}"], needs: ["Leave marketing off until someone turns it on. In many places that's the law.", "Ask the browser before you send push notifications.", "Use the same choices for the link at the end of your emails."],
+    situations: FORM, preview: { wide: true, height: 760 },
+    principles: [{ id: "choice-architecture", how: "Optional marketing starts off, and says so." }, { id: "similarity", how: "Email and push are two columns, so one way of being told can be read from top to bottom." }, { id: "recognition-over-recall", how: "Every row has an example of what sets it off." }],
+    hierarchy: "Groups first, then what each thing is. The switches line up on the right.", load: "Two switches in a row at most. How often is asked once, for all of it.",
+    mistakes: ["One switch for everything.", "Names such as “Type 3 alerts”.", "Letting people turn off security messages without a word.", "Turning marketing on for them."],
+    alternatives: [{ id: "switch", when: "There are one or two things, and each can save at once." }, { id: "checkbox", when: "It's part of a longer form." }],
+    uses: ["A notifications page in settings.", "Where the link at the end of an email leads."], avoid: ["Asking on the first visit, before people know what they'd hear about."], tips: ["Write each one from the reader's side: your pots are ready.", "Leave email or push out of an item, and its place shows a dash."],
+    access: ["It's a real table, and each switch is read with its row and its column.", "Whether changes are saved is read out."], keyboard: [TAB, ["Space", "Turns a switch on or off."]], states: ["Nothing changed", "Changed", "Saving", "Failed", "Saved", "Always on"],
+    mobile: "Both columns of switches stay, and the words take the rest.", related: ["profile-settings", "switch", "select"], tags: "notification notifications preferences settings email push alerts marketing unsubscribe frequency toggles", ask: "Add a notifications page to my settings with BlueKit, for the messages my app sends.",
+  }),
+  /* ---------- E-commerce ---------- */
+  b("product-card", "ecommerce", "Product card", {
+    about: "A picture, a price and a choice of finish. It adds to the cart where it stands, and says so.",
+    controls: [words("name", "Name"), words("detail", "Detail"), range("price", "Price, in cents", 100, 40000, 100), range("was", "Price before, in cents", 0, 40000, 100), choice("ratio", "Picture shape", "4 / 5", "1 / 1", "4 / 3", "3 / 4"), words("variantName", "Choice of"), rows("variants", "Choices", "choice"), toggle("saved", "Saved"), toggle("soldOut", "Sold out"), choice("currency", "Currency", "USD", "EUR", "GBP", "SGD", "JPY")],
+    demo: { name: "Breakfast mug", image: "/examples/mugs.webp", alt: "Three red and pink mugs", price: 2800, detail: "Stoneware, 340 ml. Safe in a dishwasher.", saved: false, variantName: "Glaze", variants: [{ id: "brick", name: "Brick", color: "#B4473A" }, { id: "rose", name: "Rose", color: "#E3A1A0" }, { id: "slate", name: "Slate", color: "#5B6B7A", soldOut: true }] },
+    wire: ["onAdd={(variant) => cart.add(\"breakfast-mug\", variant)}", "onSave={(saved) => wishlist.set(\"breakfast-mug\", saved)}"], needs: ["Add to your own cart in onAdd. Throw an error, and the button offers to try again.", "Use your own pictures, about twice as wide as they're shown."],
+    situations: [{ name: "Ready" }, { name: "Reduced", values: { was: 3600 } }, { name: "Sold out", values: { soldOut: true } }, { name: "Adding fails", answer: "fails" }], preview: { wide: false, height: 640 },
+    principles: [{ id: "visual-hierarchy", how: "The picture takes most of the room, because that's what people choose by." }, { id: "feedback", how: "The button says Adding, then Added to cart, in the same place." }, { id: "recognition-over-recall", how: "Each finish shows its colour, and its name appears when it's chosen." }],
+    hierarchy: "Picture, then name and price on one line, then the choice, then one button.", load: "One line of detail. The rest belongs on the product's own page.",
+    mistakes: ["Badges for new, popular and sale all at once.", "Hiding that something is sold out until the last step.", "Showing a finish only by its colour."],
+    alternatives: [{ id: "card", when: "You only need a picture and a link, with nothing to choose." }, { id: "list", when: "People already know what they want and compare details." }],
+    uses: ["Shop pages, two to four in a row.", "Something related, at the end of an article."], avoid: ["A page about one product. It needs more room and more pictures."], tips: ["Use the same shape and background for every picture.", "Give a grid of them the same choices in the same order."],
+    access: ["The picture has its own description.", "Choices are real radio buttons, with sold out in their names.", "A price that's reduced is read as now and was."], keyboard: [TAB, ["Arrow keys", "Change the finish."], ["Space", "Presses a button."]], states: ["Ready", "Adding", "Added", "Failed", "Sold out", "Saved"],
+    mobile: "It fills the column it's in, up to 360 pixels.", related: ["cart-summary", "card", "badge"], tags: "product item shop store ecommerce buy cart price variant swatch wishlist favourite catalogue retail", ask: "Show my products as BlueKit product cards, and connect them to my cart.", featured: true,
+  }),
+  b("cart-summary", "ecommerce", "Shopping cart summary", {
+    about: "What's in the cart and what it comes to. Sums are in whole cents, so they're always right.",
+    controls: [words("title", "Heading"), rows("items", "Items", "item"), range("shipping", "Delivery, in cents", 0, 3000, 50), range("freeShippingFrom", "Free from, in cents", 0, 30000, 500), words("note", "Line under the total"), words("checkoutText", "Button"), choice("currency", "Currency", "USD", "EUR", "GBP", "SGD", "JPY")],
+    demo: { items: [{ id: "mug", name: "Breakfast mug", detail: "Brick glaze", image: "/examples/small/mugs.webp", price: 2800, quantity: 2, max: 6 }, { id: "bowls", name: "Nesting bowls", detail: "Set of four", image: "/examples/small/bowls.webp", price: 6450, quantity: 1, max: 3 }], discount: { name: "Winter sale, 10% off", percent: 10 }, shipping: 650, freeShippingFrom: 12000, note: "Tax is included.", shopHref: "#shop" },
+    wire: ["onChange={(items) => cart.save(items)}", "onCheckout={async (items) => {\n    const { url } = await createCheckout(items);\n    window.location.assign(url);\n  }}"], needs: ["Work the total out again on your server, from your own prices.", "Take payment with your payment provider. This block never sees a card.", "Keep prices in the smallest unit, such as cents."],
+    situations: [{ name: "Two things" }, { name: "Empty", values: { items: [] } }, { name: "Checkout fails", answer: "fails" }], preview: { wide: false, height: 620 },
+    principles: [{ id: "feedback", how: "Every sum changes the moment a quantity does." }, { id: "error-prevention", how: "Removing something can be undone, so it doesn't need to ask first." }, { id: "visual-hierarchy", how: "The total is the largest number, right above the one button." }],
+    hierarchy: "Items, then sums, then the total and the button. The discount is named, so people see why the price dropped.", load: "Delivery is shown before checkout, because a surprise at the end is why people leave.",
+    mistakes: ["Hiding delivery until the last step.", "Adding prices as decimals, where 0.1 and 0.2 don't make 0.3.", "A box for codes so large that people leave to look for one."],
+    alternatives: [{ id: "table", when: "It's an order that can't change any more." }, { id: "drawer", when: "It opens over the shop. Put this inside it." }],
+    uses: ["A cart page.", "A drawer at the side of a shop."], avoid: ["Bookings with dates and names. Those need more than a quantity."], tips: ["Give each item a max, so nobody orders more than you have.", "cartTotals does the sums, and you can use it on your server too."],
+    access: ["The number fields are named after their product.", "The total is read out when it changes.", "After something is removed, focus goes to the heading, and undo is next to it."], keyboard: [TAB, ["Up and Down", "Change a quantity."]], states: ["Filled", "Something removed", "Empty", "Opening checkout", "Failed"],
+    mobile: "The quantity and the price move below the name.", related: ["product-card", "number-field", "empty-state"], tags: "cart basket shopping checkout order summary total subtotal discount shipping quantity ecommerce shop", ask: "Add a functional shopping cart summary, and connect it to my cart.",
+  }),
+  /* ---------- AI ---------- */
+  b("ai-prompt-input", "ai", "AI prompt composer", {
+    about: "A box that grows as people type, with files, a choice of model, and a send button that turns into stop.",
+    controls: [words("placeholder", "While it's empty"), words("note", "Line under it"), toggle("attachments", "Files"), range("maxFiles", "Most files", 1, 10, 1), range("maxLength", "Most characters", 100, 8000, 100), rows("models", "Models", "model"), toggle("busy", "Writing an answer"), toggle("disabled", "Turned off")],
+    demo: { placeholder: "Ask about the March orders", models: [{ id: "quick", name: "Quick" }, { id: "careful", name: "Careful" }], note: "Answers can be wrong. Check them against the order." },
+    wire: ["onSend={({ text, files, model }) => ask({ text, files, model })}", "onStop={() => controller.abort()}"], needs: ["Call your AI service from your own server, so its key never reaches the browser.", "Set busy while an answer is coming, and stop the request in onStop.", "Check the size and type of files on your server too."],
+    situations: [{ name: "Ready" }, { name: "Writing an answer", values: { busy: true } }, { name: "Turned off", values: { disabled: true, placeholder: "You've used today's questions. They come back at midnight." } }], preview: { wide: false, height: 260 },
+    principles: [{ id: "jakobs-law", how: "Enter sends and Shift with Enter makes a new line, as in the chat apps people use." }, { id: "feedback", how: "Send turns into Stop while an answer is coming, in the same place." }, { id: "progressive-disclosure", how: "The count of characters appears only near the limit." }],
+    hierarchy: "The words people type come first. One filled button sends them, and the tools beside it stay quiet.", load: "Two tools and one button. Settings that people change once belong somewhere else.",
+    mistakes: ["Sending on Enter while someone is still choosing a Japanese or Chinese word.", "No way to stop a long answer.", "Clearing the box when sending failed.", "A sparkle in place of a label."],
+    alternatives: [{ id: "textarea", when: "People write one long text and send it with a form." }, { id: "command-menu", when: "People search or run commands, and nobody writes an answer." }],
+    uses: ["The bottom of a chat.", "The first screen of an assistant, on its own."], avoid: ["Search. People expect results, not a reply."], tips: ["Write a placeholder that shows what it's good at.", "Keep it in the same place when the first answer arrives."],
+    access: ["The box has a name, and the keys are described with it.", "Every icon button has a name.", "Starting to answer is read out."], keyboard: [["Enter", "Sends."], ["Shift and Enter", "Starts a new line."], ["Escape", "Stops the answer."]], states: ["Empty", "Ready to send", "Near the limit", "Writing an answer", "Turned off"],
+    mobile: "It fills the width. The box stops growing at 240 pixels and scrolls.", related: ["chat-messages", "textarea", "command-menu"], tags: "ai prompt chat composer message input ask assistant llm model attachment send stop generate copilot", ask: "Add BlueKit's AI prompt composer to my chat page, and connect it to my existing API route.", featured: true,
+  }),
+  b("chat-messages", "ai", "Chat messages", {
+    about: "A conversation with an assistant. It formats answers safely, follows new words as they arrive, and can try again.",
+    controls: [words("assistant", "The assistant's name"), range("height", "Scrolls after", 240, 900, 20, "px"), words("empty", "Before the first message")],
+    demo: { assistant: "Kilnboard", messages: [{ id: "1", from: "person", text: "How long until I can open kiln 2?", time: "2026-12-21T09:41:00" }, { id: "2", from: "assistant", time: "2026-12-21T09:41:06", text: "About **5 hours**. It's at 410 °C and has been cooling by roughly 70 °C an hour.\n\n- Under 200 °C, you can open the vent.\n- Under 90 °C, it's safe to open the door.\n\nIf you'd like an alert, this works in the firing log:\n\n```js\nkiln(2).when({ below: 90 }).notify(\"Ready to open\");\n```" }, { id: "3", from: "person", text: "Can I open it a crack at 250?", time: "2026-12-21T09:42:30" }, { id: "4", from: "assistant", time: "2026-12-21T09:42:37", text: "Better not. Between 300 and 200 °C, the quartz in the clay shrinks suddenly, and a draught can crack pots that look finished. Wait for `200 °C`." }] },
+    wire: ["onRetry={(id) => askAgain(id)}", "onRate={(id, rating) => saveRating(id, rating)}"], needs: ["Add words to the last message while they arrive, with its status set to writing.", "Don't put secrets or system prompts in messages. Everything here can be copied."],
+    situations: [{ name: "A conversation" }, { name: "Writing an answer", answer: "stream" }, { name: "It stopped", answer: "fails" }, { name: "Nothing yet", values: { messages: [] } }], preview: { wide: false, height: 620 },
+    principles: [{ id: "similarity", how: "What people wrote always looks the same and sits on the right. Answers are plain text on the left." }, { id: "feedback", how: "A mark shows that words are still coming, and a failure says so and offers another try." }, { id: "proximity", how: "Copy and the ratings sit right under the answer they belong to." }],
+    hierarchy: "The answer gets the full width and no box, because it's what people read.", load: "Lines stay under 70 characters. The buttons are quiet until people need them.",
+    mistakes: ["Answers in coloured bubbles, which make long text hard to read.", "Putting a model's answer on the page as HTML.", "Jumping to the end while someone reads further up.", "Reading every new word out to screen readers."],
+    alternatives: [{ id: "timeline", when: "It's a history of events, and nobody answers." }, { id: "list", when: "It's an inbox." }],
+    uses: ["An assistant inside a product.", "A support chat that a model answers first."], avoid: ["Chats between many people. It has two sides."], tips: ["Put the prompt composer under it.", "Say what the assistant can't do before someone asks."],
+    access: ["The messages are a list, and each says who wrote it.", "A finished answer is announced once. Single words aren't.", "Links from a model only open web and email addresses."], keyboard: [TAB, ["Arrow keys", "Scroll the conversation when it has a height."]], states: ["Empty", "Thinking", "Writing", "Finished", "Failed", "Rated"],
+    reduced: "The mark at the end of the words stands still.", speed: "It formats text with a small reader of its own, so there's no Markdown library to load.", mobile: "What people wrote can take nearly the whole width.", related: ["ai-prompt-input", "code-block", "list"], tags: "chat messages conversation ai assistant llm answer markdown code streaming copy feedback retry bubble copilot", ask: "Show my assistant's conversation with BlueKit's chat messages, and stream answers from my API.",
+  }),
+  /* ---------- Productivity ---------- */
+  b("daily-task-list", "productivity", "Daily task list", {
+    about: "Today's tasks, in kind words. On a hard day, it can show only one.",
+    controls: [words("title", "Heading"), rows("tasks", "Tasks", "task"), toggle("oneAtATime", "Can show just one"), words("doneText", "When it's all done"), range("maxLength", "Most characters", 40, 240, 10)],
+    demo: { title: "Today", tasks: [{ id: "a", text: "Answer the school about Saturday", done: true }, { id: "b", text: "Unload kiln 2", done: false }, { id: "c", text: "Order more white clay", done: false }, { id: "d", text: "Ten minutes on the glaze notes", done: false }] },
+    wire: ["onChange={(tasks) => saveTasks(tasks)}"], needs: ["Save the list in onChange. The block only keeps it while the page is open."],
+    situations: [{ name: "Part of the way" }, { name: "Nothing planned", values: { tasks: [] } }, { name: "All done", values: { tasks: [{ id: "a", text: "Answer the school about Saturday", done: true }, { id: "b", text: "Unload kiln 2", done: true }] } }], preview: { wide: false, height: 520 },
+    principles: [{ id: "goal-gradient", how: "A thin line fills up as things get done. There's no score, and nothing to lose." }, { id: "progressive-disclosure", how: "“Show me just one” hides the rest, so there's only one thing to decide." }, { id: "error-prevention", how: "Deleting can be undone, so nobody has to be sure first." }],
+    hierarchy: "The tasks themselves. How far along the day is takes one quiet line.", load: "Finished tasks move out of sight, and the list only gets shorter.",
+    mistakes: ["Streaks and red numbers for days someone missed.", "Counting what's overdue, first thing in the morning.", "Exclamation marks for finishing something small."],
+    alternatives: [{ id: "table", when: "Tasks have owners, dates and states." }, { id: "steps", when: "They have to be done in order." }],
+    uses: ["Personal planners and wellbeing apps.", "The start page of a tool people open every day."], avoid: ["Team planning.", "Medicine and other things that can't be missed."], tips: ["Keep doneText calm. It's read at the end of a long day.", "Start with two or three tasks, not ten."],
+    access: ["Each task is a real checkbox.", "Change and Delete name their task.", "How far along the day is, and what was deleted, are read out."], keyboard: [TAB, ["Enter", "Adds a task, or keeps a change."], ["Escape", "Leaves a change."], ["Space", "Ticks a task."]], states: ["Nothing planned", "To do", "Changing one", "One at a time", "Deleted, with undo", "All done"],
+    reduced: "The line jumps to its new length.", mobile: "It fills the width. Buttons stay large enough for a thumb.", related: ["checkbox", "progress-overview", "empty-state"], tags: "task tasks todo to-do list daily planner checklist productivity habit day calm motivation", ask: "Add a daily task list to my app with BlueKit, and save it with the code I already have.",
+  }),
+  /* ---------- Bloom ---------- */
+  b("floral-newsletter", "bloom", "Floral newsletter", {
+    about: "A sign-up beside a bed of hand-drawn flowers. They're in bud until someone subscribes, and then they open.",
+    controls: [words("title", "Heading"), words("about", "What people get"), words("submitText", "Button"), words("privacy", "About their address"), words("successTitle", "Once it works"), words("successText", "What comes next"), { prop: "petals", label: "Petals", kind: "color", from: "petal" }],
+    demo: { plants: ["violet", "cosmos", "carnation", "daisy"] },
+    wire: ["onSubscribe={async ({ email }) => {\n    const added = await newsletter.add(email);\n    if (!added) return { fields: { email: \"That address is already on the list.\" } };\n  }}"], needs: ["Save the address with your newsletter service, from your own server.", "Send a message to confirm it before you write to it."],
+    situations: [...FORM, { name: "Already on the list", answer: "field" }], preview: { wide: true, height: 480 },
+    principles: [{ id: "aesthetic-usability", how: "The drawing sets the mood, and the form stays plain, so it works like any other." }, { id: "peak-end", how: "The one thing that moves is saved for the end, when someone has signed up." }, { id: "proximity", how: "What happens to the address is written right under the field." }],
+    hierarchy: "A large serif heading, one paragraph and one field. The flowers fill the other side, and never sit behind words.", load: "One field. The rest is said in two short lines.",
+    mistakes: ["Flowers in every corner.", "Pink everywhere. One plant can carry it.", "Letting the flowers move while people type."],
+    alternatives: [{ id: "newsletter-subscription", when: "The page has a plain look." }, { id: "input", when: "It's a small line in a footer." }],
+    uses: ["The end of a blog, a studio's page or a garden shop.", "Pages that already use a Bloom aesthetic."], avoid: ["Products with a plain or technical look.", "More than one on a page."], tips: ["Set an aesthetic's variables on the page, and this follows them.", "Say how often you write."],
+    access: ["The flowers are decoration, so they're hidden from screen readers.", LABELS, "The result replaces the form, and is read out."], keyboard: [TAB, ENTER], states: ["In bud", "Field wrong", "Sending", "Failed", "In flower"],
+    reduced: "The flowers are open at once.", speed: "Four drawings made of lines. They're drawn again for about two seconds after someone signs up.", mobile: "The flowers move below the words, and get smaller.", related: ["newsletter-subscription", "input", "link"], tags: "newsletter floral flowers bloom feminine botanical garden subscribe email signup editorial letter", ask: "Build a floral signup section using BlueKit Bloom.", featured: true,
+  }),
+];

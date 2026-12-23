@@ -2,7 +2,7 @@
 
 React components, animations, design guidance and a visual editor for your AI coding agent. It's an MCP server, so it works with Claude Code, Codex, Cursor, VS Code and others.
 
-- **55 components, 40 animations and the 20 in Bloom.** Your agent finds them, changes their styles and adds the files to your project. You can change them there. TypeScript and JavaScript both work.
+- **55 components, 20 blocks, 40 animations and the 20 in Bloom.** Blocks are whole sections, such as a login form, a cart or a chat. Your agent finds what fits, changes the style and adds the files to your project. You can change them there. TypeScript and JavaScript both work.
 - **Design guidance.** Your agent picks a direction before it builds, and checks its work against 23 rules afterwards.
 - **A visual editor.** Click something in your running app, change it, and your agent updates the code.
 - **Project advice.** It reads how your React project is organised and plans the smallest useful tidy-up.

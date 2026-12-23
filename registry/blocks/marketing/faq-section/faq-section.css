@@ -1,0 +1,43 @@
+.bk-faq-section-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: calc(28px * var(--b-gap)) 72px;
+  align-items: start;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: calc(52px * var(--b-gap)) 32px;
+}
+
+.bk-faq-section h2 {
+  font-size: clamp(28px, 4cqi, 42px);
+  font-weight: 620;
+  line-height: 1.06;
+}
+
+.bk-faq-section header p {
+  margin-top: 14px;
+  color: var(--b-soft);
+}
+
+.bk-faq-section header a {
+  color: var(--b-ink);
+  font-weight: 550;
+}
+
+.bk-faq-section .bk-accordion summary {
+  padding-block: calc(15px * var(--b-gap));
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.bk-faq-section .bk-accordion details > div {
+  max-width: 64ch;
+  padding-bottom: calc(20px * var(--b-gap));
+}
+
+@container block (max-width: 760px) {
+  .bk-faq-section-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 20px;
+  }
+}

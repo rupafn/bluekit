@@ -42,6 +42,18 @@ The other is BlueKit Bloom (`registry/bloom`, everything under `/bloom`). It has
 - Colours come from `--bloom-` variables with a fallback, so all eight aesthetics work. `packages/bluekit/test/bloom.test.ts` checks contrast.
 - It must work with a keyboard, on a phone, and with reduced motion before it's pretty.
 
+## Blocks
+
+Blocks (`registry/blocks`) are whole sections that people put in their own product, so they stay quiet and take on its colours.
+
+- Build them from BlueKit's components. Don't write a second button or field.
+- Divide with space and lines, not boxes. One filled button in each block.
+- Every colour comes from a `--b-` variable, which follows the background. Text has to pass WCAG AA on any background people pick.
+- Handle empty, wrong, waiting, failed and finished. Keep what people typed when something fails.
+- No server address, key, payment or sign-in provider. Those are typed callbacks.
+- Marketing starts switched off, and terms start unticked. No countdowns, false scarcity or made-up reviews.
+- Example data says it's an example, and reads like a real business.
+
 ## Website: colours, type and corners
 
 Use the variables at the top of `app/site.css`. Don't write new values in the page styles.
@@ -97,7 +109,7 @@ People put these in their own apps, so they stay neutral: near-black, white and 
 
 - British spelling. Short, common words, and short sentences.
 - Sentence case everywhere, including buttons and menus.
-- Headings say something: "Blocks are next. Early birds hear first."
+- Headings say something: "Blocks are here. Early birds hear what's next."
 - Buttons say what happens: "Browse components", not "Get started".
 - Errors say what happened and what to do.
 - Write for someone who hasn't used a coding agent before. Steps are numbered, with one action in each.
@@ -109,9 +121,10 @@ People put these in their own apps, so they stay neutral: near-black, white and 
 | Pages | `views/`, shown by a one-line file in `app/` |
 | Parts of the website | `components/` |
 | Header and footer | `components/shell.tsx`. Both use the same menu |
-| Website styles | `app/site.css`. Motion pages use `app/motion/motion.css`, and Bloom pages add `app/bloom/bloom.css` |
+| Website styles | `app/site.css`. Motion pages use `app/motion/motion.css`, Bloom pages add `app/bloom/bloom.css`, and Blocks pages `app/blocks/blocks.css` |
 | Components people install | `registry/components/<type>/<name>/` |
 | Animations people install | `registry/motion/<type>/<name>/` |
+| Blocks people install | `registry/blocks/<category>/<name>/`, with their words in `registry/blocks.ts` |
 | Bloom components people install | `registry/bloom/<motion or ui>/<name>/`, with their words in `registry/bloom.ts` |
 
 ## Before you finish

@@ -6,6 +6,9 @@ import { LIMITS } from "./intelligence/design/audit/audit.ts";
 import type { AuditResult } from "./intelligence/design/audit/types.ts";
 import type { IssueType, Plan, ProjectManifest } from "./intelligence/architecture/types.ts";
 import { findPiece } from "./bloom.ts";
+import { blockBrief, blockSummary } from "./block-brief.ts";
+import { blockCategories, findBlock } from "./blocks.ts";
+import { recommendBlocks, searchBlocks } from "./intelligence/blocks/index.ts";
 import { aestheticBrief, aesthetics, aestheticTokens, findAesthetic, recommendBloom, searchBloom } from "./intelligence/bloom/index.ts";
 import { motion, motionCategories } from "./motion.ts";
 import { motionBrief } from "./motion-brief.ts";
@@ -82,6 +85,7 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
     inputSchema: { id: z.string().max(80).describe("Such as water-ripple."), settings: z.record(z.string(), z.unknown()).default({}).describe('Options for the example, such as { "intensity": 0.3 }.'), have: z.array(z.string().max(80)).max(10).default([]).describe("Shared files already in the project, such as motion-kit."), language: z.enum(["ts", "js"]).default("ts").describe("js if the project doesn't use TypeScript.") },
   }, ({ id, settings, have, language }) => safely(() => {
     const item = findPiece(id);
+    if (!item && findBlock(id)) throw new Error(`${id} is a block. Call get_block with that id.`);
     if (!item) { const words = id.replace(/-/g, " "), near = [...design.searchMotion({ query: words }), ...searchBloom({ query: words })].sort((a, b) => b.points - a.points).slice(0, 3).map(({ item: m }) => m.id); throw new Error(`There's no animation called ${id}.${near.length ? ` Did you mean ${near.join(", ")}?` : " Call search_motion or search_bloom to see them."}`); }
     const text = motionBrief(item, { language, values: settings, have });
     return { content: [{ type: "text" as const, text }], structuredContent: { id: item.id, name: item.name, dependencies: item.dependencies, shared: item.shared, performance: item.performance } };
@@ -120,6 +124,33 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
     description: "Plan a page or feature with BlueKit Bloom from what the person asked for: whether it suits, which aesthetic, matching CSS variables, which components, and what decoration to leave out. Use it when they name Bloom, one of its aesthetics, or a look like that.",
     inputSchema: { request: z.string().min(1).max(600).describe("What the person asked for, in their words."), productType: z.string().max(200).default(""), pageType: z.string().max(200).default(""), aesthetic: look.optional().describe("If they chose one, or the project already uses one."), alreadyUsed: z.array(z.string().max(80)).max(20).default([]).describe("Bloom components the project already has."), darkMode: z.boolean().optional().describe("True if the product needs a dark version."), limit: z.number().int().min(1).max(8).default(4) },
   }, (input) => safely(() => answer(recommendBloom(input))));
+
+  /* ---------- Blocks ---------- */
+
+  mcp.registerTool("search_blocks", {
+    title: "Search blocks", annotations: readOnly,
+    description: "Find BlueKit blocks, which are whole sections ready to connect, such as a login form, a pricing table, a cart or a chat. Search by plain words or by category. Leave both out to list them all. For one button or field, use search_components.",
+    inputSchema: { query: z.string().max(300).default(""), category: z.enum(Object.keys(blockCategories) as [string, ...string[]]).optional() },
+  }, (input) => safely(() => {
+    const found = searchBlocks(input);
+    return answer({ total: found.length, blocks: found.map(({ item: b }) => ({ id: b.id, name: b.title, about: b.about, category: b.category, builtFrom: b.components, tags: b.tags })), next: found.length ? "Call get_block with an id for its files." : "Nothing fits those words. Try fewer, or build the section with recommend_components." });
+  }));
+
+  mcp.registerTool("get_block", {
+    title: "Get a block", annotations: readOnly,
+    description: "Get one BlueKit block: all its files, an example with your settings, what the project's own code has to do, every option, and the design reasons behind it. Pass have with files the project already has, so they aren't sent again.",
+    inputSchema: { id: z.string().max(80).describe("Such as login-form."), settings: z.record(z.string(), z.unknown()).default({}).describe('Options for the example, such as { "primary": "#1F4D3A", "title": "Welcome back" }.'), have: z.array(z.string().max(80)).max(60).default([]).describe("Files already in the project, such as block-kit or solid-button."), language: z.enum(["ts", "js"]).default("ts").describe("js if the project doesn't use TypeScript.") },
+  }, ({ id, settings, have, language }) => safely(() => {
+    const item = findBlock(id);
+    if (!item) { const near = searchBlocks({ query: id.replace(/-/g, " ") }).slice(0, 3).map(({ item: b }) => b.id); throw new Error(`There's no block called ${id}.${near.length ? ` Did you mean ${near.join(", ")}?` : " Call search_blocks to see them."}`); }
+    return { content: [{ type: "text" as const, text: blockBrief(item, { language, values: settings, have }) }], structuredContent: blockSummary(item) };
+  }));
+
+  mcp.registerTool("recommend_blocks", {
+    title: "Recommend blocks", annotations: readOnly,
+    description: "Decide which BlueKit blocks suit what someone asked for, such as “add a login form” or “build a landing page”: why each fits, what it's built from, how to install it, and what the project has to provide. It says so when no block fits.",
+    inputSchema: { request: z.string().min(1).max(600).describe("What the person asked for, in their words."), productType: z.string().max(200).default(""), alreadyHas: z.array(z.string().max(80)).max(30).default([]).describe("Blocks or sections the project already has, such as footer."), limit: z.number().int().min(1).max(8).default(4) },
+  }, (input) => safely(() => answer(recommendBlocks(input))));
 
   const auditInput = {
     files: fileList.optional().describe("The code to check. Add CSS files so colours and tokens are known."),
