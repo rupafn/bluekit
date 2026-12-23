@@ -69,7 +69,7 @@ export function useFirstWrong(form: RefObject<HTMLElement | null>, fields: objec
 export const isEmail = (text: string) => /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(text.trim());
 
 /** Money is kept in the smallest unit, such as cents, so sums are always exact. */
-export function money(amount: number, currency = "USD", locale?: string, /** Shows .00 as well, so that a column of prices lines up. */ cents = false) {
+export function money(amount: number, currency = "USD", locale = "en-US", /** Shows .00 as well, so that a column of prices lines up. */ cents = false) {
   const format = new Intl.NumberFormat(locale, { style: "currency", currency }), digits = format.resolvedOptions().maximumFractionDigits ?? 2;
   return new Intl.NumberFormat(locale, { style: "currency", currency, ...(!cents && amount % 10 ** digits === 0 ? { minimumFractionDigits: 0 } : {}) }).format(amount / 10 ** digits);
 }
