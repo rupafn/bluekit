@@ -81,3 +81,35 @@ Interface
 
 - [x] The owner's paintings are out of the repository. The traced flowers stay
 - [ ] Commit, push and publish
+
+## Bloom blocks
+
+Each was used in a browser and looked at at 375, 768, 1024 and 1440 pixels, in light and dark, with drawings on and off.
+
+- [x] Grow your garden (`bloom-task-garden`)
+- [x] Floral developer introduction (`bloom-developer-intro`)
+- [x] Pomodoro focus timer (`bloom-focus-timer`)
+- [x] Weekly habit tracker (`bloom-habit-tracker`)
+- [x] Animated invitation (`bloom-invitation`)
+- [x] Personal link in bio (`bloom-link-in-bio`)
+- [x] Botanical daily checklist (`bloom-daily-checklist`)
+- [x] Reading progress (`bloom-reading-progress`)
+- [x] Gratitude journal (`bloom-gratitude-journal`)
+- [x] Floral contact form (`bloom-contact-form`)
+- [x] Career timeline (`bloom-career-timeline`)
+- [x] Floral project showcase (`bloom-project-showcase`)
+- [x] Botanical newsletter (`bloom-newsletter`)
+
+Around them
+
+- [x] `/bloom/blocks`, and a filter for Bloom on `/blocks`. Each block has one definition and one page, `/blocks/<id>`
+- [x] `/bloom/illustrations`, with the twelve plants, four flowers and five stages of growth
+- [x] Five working blocks on the Bloom page
+- [x] Eight colour collections, light and dark, checked for contrast on all thirteen
+- [x] Playground: collection, own colours, type, size, decoration, drawings, movement, undo and redo
+- [x] `search_blocks`, `get_block` and `recommend_blocks` know Bloom, its collections and brand colours
+
+Asked for, and done another way
+
+- Tulip and lavender. There are no drawings of them, so the garden uses blossom, cosmos, daisy and violet, with rose, lily and daffodil behind. When there's a drawing, it can be added.
+- A flower pot and a watering can. No block needed them.

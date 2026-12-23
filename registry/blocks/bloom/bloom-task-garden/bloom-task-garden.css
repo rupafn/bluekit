@@ -1,0 +1,152 @@
+.bk-bloom-task-garden {
+  overflow: clip;
+}
+
+/* The drawing keeps its size, and the ground stretches. So plants are as tall on a phone as on a desk, and only stand closer. */
+.bk-bloom .bk-bloom-task-garden-scene {
+  display: block;
+  width: 100%;
+  height: calc(140px + 210px * var(--a));
+  overflow: hidden;
+}
+
+.bk-bloom .bk-bloom-task-garden-soil {
+  fill: var(--p-wash);
+}
+
+.bk-bloom .bk-bloom-task-garden-line,
+.bk-bloom .bk-bloom-task-garden-grass {
+  fill: none;
+  stroke: color-mix(in oklab, var(--b-ink) 45%, var(--p-stem));
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bk-bloom .bk-bloom-task-garden-grass {
+  stroke: var(--p-stem);
+}
+
+.bk-bloom[data-artwork="line"] .bk-bloom-task-garden-soil {
+  fill: transparent;
+}
+
+/* A plant leans once, as if someone brushed past, when its task is pointed at or finished. Then it's still. */
+.bk-bloom .bk-bloom-task-garden-plant[data-stirred],
+.bk-bloom .bk-bloom-task-garden-plant[data-open] {
+  animation: bk-bloom-task-garden-lean 2.4s ease-in-out 1;
+}
+
+@keyframes bk-bloom-task-garden-lean {
+  20% {
+    transform: rotate(2.6deg);
+  }
+
+  48% {
+    transform: rotate(-1.7deg);
+  }
+
+  74% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.bk-bloom .bk-bloom-task-garden-in {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 32px 64px;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: calc(36px * var(--b-gap)) 40px calc(44px * var(--b-gap));
+}
+
+.bk-bloom-task-garden h2 {
+  font-size: calc(34px * var(--f));
+  line-height: 1.12;
+}
+
+.bk-bloom .bk-bloom-task-garden-words {
+  margin-top: 10px;
+  font-size: calc(18px * var(--f));
+  line-height: 1.45;
+}
+
+.bk-bloom .bk-bloom-task-garden-count,
+.bk-bloom .bk-bloom-task-garden-none {
+  color: var(--b-soft);
+}
+
+.bk-bloom .bk-bloom-task-garden-none {
+  max-width: 46ch;
+  padding-top: 4px;
+}
+
+.bk-bloom .bk-bloom-task-garden-side > form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+  margin-top: calc(26px * var(--b-gap));
+}
+
+.bk-bloom .bk-bloom-task-garden-gone {
+  margin-top: 14px;
+  color: var(--b-soft);
+}
+
+.bk-bloom-task-garden li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0 4px;
+  align-items: start;
+  padding-block: calc(12px * var(--b-gap));
+  border-bottom: 1px solid var(--b-line);
+}
+
+.bk-bloom-task-garden li:first-child {
+  padding-top: 0;
+}
+
+.bk-bloom-task-garden li .bk-checkbox-row {
+  padding-top: 6px;
+  font-size: calc(17px * var(--f));
+  overflow-wrap: anywhere;
+}
+
+.bk-bloom .bk-bloom-task-garden-do {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 2;
+  gap: 0 18px;
+  align-items: center;
+  min-height: 32px;
+  padding-left: 30px;
+}
+
+.bk-bloom .bk-bloom-task-garden-state {
+  min-width: 82px;
+  color: var(--b-soft);
+  font-size: calc(15px * var(--f));
+}
+
+.bk-bloom-task-garden li > form {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.bk-bloom .bk-bloom-task-garden-clear {
+  margin-top: calc(18px * var(--b-gap));
+}
+
+.bk-bloom .bk-bloom-task-garden-clear .bk-bloom-plain + .bk-bloom-plain {
+  margin-left: 14px;
+}
+
+@container block (max-width: 760px) {
+  .bk-bloom .bk-bloom-task-garden-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 20px;
+  }
+}

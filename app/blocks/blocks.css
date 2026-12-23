@@ -13,6 +13,16 @@
 .blk-tools { display: flex; gap: 10px; grid-row: 1; grid-column: 3; }
 .blk-find .seg button { color: var(--soft); background: none; border: 0; }
 .blk-find .seg button[aria-pressed="true"] { color: var(--ink); background: var(--paper); }
+/* Bloom blocks take their fonts from the page. Here, that's the pair the Bloom pages use. */
+.blk-frame[data-bloom] { --bloom-display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif; --bloom-hand: "Reenie Beanie", "Bradley Hand", cursive; }
+.blk-palettes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.blk-palettes button { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 11px; font: inherit; font-size: var(--t2); line-height: 20px; color: var(--soft); background: none; border: 1px solid var(--line); border-radius: var(--r2); cursor: pointer; }
+.blk-palettes button:hover { color: var(--ink); border-color: var(--edge); }
+.blk-palettes button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 620; }
+.blk-palettes span { display: flex; border: 1px solid var(--edge); }
+.blk-palettes i { width: 12px; height: 16px; }
+.blk-of { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; color: var(--soft); font-size: var(--t2); font-weight: 400; letter-spacing: 0; vertical-align: 1px; }
+.blk-of svg { width: 14px; height: 14px; }
 .blk-section { margin-top: 56px; }
 .blk-section > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .blk-section > header h2 { font-size: var(--t6); }
@@ -80,3 +90,5 @@
 
 @media (max-width: 1100px) { .blk-lab { grid-template-columns: minmax(0, 1fr); } .blk-lab .blk-lab:not([data-wide]) .mo-tune, .blk-lab:not([data-wide]) .mo-tune { position: static; max-height: none; } .blk-lab[data-wide] .mo-lines, .blk-lab .mo-lines { display: block; } .blk-find { grid-template-columns: minmax(0, 1fr); } .blk-find > p, .blk-tools { grid-column: 1; grid-row: auto; } }
 @media (max-width: 860px) { .blk-section > div { grid-template-columns: minmax(0, 1fr); } .blk-tools { flex-wrap: wrap; } .blk-frame:not([data-wide]) { padding: 24px 14px; } }
+.blk-in { margin-top: 10px; }
+.blk-in a { display: inline-flex; align-items: center; gap: 7px; color: var(--soft); font-size: var(--t2); }

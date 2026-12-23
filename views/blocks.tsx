@@ -8,6 +8,8 @@ import { Frame, Shell } from "../components/shell";
 import { SiteCode } from "../components/site-code";
 import { SourceCode } from "../components/source-code";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
+import { BloomMark } from "../components/bloom/mark";
+import { findBloom } from "../packages/bluekit/src/bloom.ts";
 import { blockCategories, blocks, findBlock } from "../packages/bluekit/src/blocks.ts";
 import { find } from "../packages/bluekit/src/catalog.ts";
 import { principleById } from "../packages/bluekit/src/intelligence/design/principles.ts";
@@ -20,7 +22,7 @@ const List = ({ lines }: { lines: string[] }) => <ul>{lines.map((line) => <li ke
 const Part = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => <section className="after" id={id}><h2>{title}</h2>{children}</section>;
 const TABS = [["preview", "Preview"], ["installation", "Installation"], ["code", "Code"], ["connect", "Connect it"], ["options", "Options"], ["design-intelligence", "Design intelligence"], ["for-everyone", "For everyone"], ["for-your-agent", "For your agent"]] as const;
 /** A component or another block, by id. */
-const other = (id: string) => { const block = findBlock(id); return block ? { href: `/blocks/${id}`, title: block.title, about: block.about } : { href: `/components/${id}`, title: kinds[id as KindId].title, about: kinds[id as KindId].about }; };
+const other = (id: string) => { const piece = findBloom(id); if (piece) return { href: `/bloom/${id}`, title: piece.title, about: piece.about }; const block = findBlock(id); return block ? { href: `/blocks/${id}`, title: block.title, about: block.about } : { href: `/components/${id}`, title: kinds[id as KindId].title, about: kinds[id as KindId].about }; };
 
 export function BlocksHome() {
   return (
@@ -28,7 +30,7 @@ export function BlocksHome() {
       <Frame label="Blocks" side={<Side />}>
         <h1>Blocks</h1>
         <p className="lead blk-lead">Whole sections for the React app you already have. Try them here, change the words and colours, and add the ones you need. Each brings only its own files.</p>
-        <BlockGallery categories={blockCategories} items={blocks.map(({ id, title, about, category, tags, demo, preview }) => ({ id, title, about, category, tags, demo, preview: preview! }))} />
+        <BlockGallery categories={blockCategories} items={blocks.map(({ id, title, about, category, tags, demo, preview, collection }) => ({ id, title, about, category, tags, demo, preview: preview!, collection }))} />
       </Frame>
     </Shell>
   );
@@ -37,23 +39,25 @@ export function BlocksHome() {
 export function BlockDetail({ item }: { item: MotionItem }) {
   const { id, name, title, props } = item, show = (value: unknown) => (value === undefined || value === "" ? "" : ` Starts as ${JSON.stringify(value)}.`);
   const own = props.filter((p) => !LOOK.has(p.name)), look = props.filter((p) => LOOK.has(p.name)), reasons = item.principles!.map((p) => ({ ...p, principle: principleById(p.id)! }));
-  const from = item.components!.map((c) => ({ id: c, kind: find(c)!.kind as KindId, title: find(c)!.name === kinds[find(c)!.kind as KindId].title ? find(c)!.name : `${find(c)!.name} ${kinds[find(c)!.kind as KindId].title.toLowerCase()}` }));
+  const bloomy = item.collection === "bloom", from = item.components!.map((c) => findBloom(c) ? { id: c, to: `/bloom/${c}`, title: `Bloom ${findBloom(c)!.title}` } : ({ id: c, to: `/components/${find(c)!.kind}`, title: find(c)!.name === kinds[find(c)!.kind as KindId].title ? find(c)!.name : `${find(c)!.name} ${kinds[find(c)!.kind as KindId].title.toLowerCase()}` }));
   return (
     <Shell>
       <Frame label="Blocks" side={<Side here={id} />}>
         <h1>{title}</h1>
         <p className="lead">{item.about}</p>
+        {bloomy && <p className="blk-in"><Link href="/bloom/blocks"><BloomMark /> One of the Bloom blocks</Link></p>}
         <nav className="mo-tabs" aria-label="Main parts of this page">{TABS.map(([to, label]) => <a key={to} href={`#${to}`}>{label}</a>)}</nav>
-        <div id="preview" className="mo-anchor"><BlockPlayground key={id} item={{ id, name, title, props, controls: item.controls, demo: item.demo, inside: item.inside, wire: item.wire, situations: item.situations, preview: item.preview }} /></div>
+        <div id="preview" className="mo-anchor"><BlockPlayground key={id} item={{ id, name, title, props, controls: item.controls, demo: item.demo, inside: item.inside, wire: item.wire, situations: item.situations, preview: item.preview, collection: item.collection }} /></div>
         <Part id="installation" title="Installation">
           <SiteCode tabs={[{ name: "Install", code: `npx shadcn@latest add "{site}/r/${id}.json"` }]} />
           <p className="mo-after">It puts the block in components/bluekit, with {item.shared.map((f) => `${f}.tsx`).join(", ")}{from.length ? " and the BlueKit components it's built from" : ""}. Files that other blocks share are only there once. In a project without TypeScript, you get .jsx files.</p>
-          {from.length > 0 && <><h3>Built from</h3><p className="inline-links">{from.map((c) => <Link key={c.id} href={`/components/${c.kind}`}>{c.title}</Link>)}</p></>}
-          <h3>What it needs</h3><p>React 18 or newer, and nothing else. It uses the fonts of the page it&apos;s on.</p>
+          {from.length > 0 && <><h3>Built from</h3><p className="inline-links">{from.map((c) => <Link key={c.id} href={c.to}>{c.title}</Link>)}</p></>}
+          <h3>What it needs</h3><p>React 18 or newer, and nothing else. {bloomy ? "Text uses the font of your page, and headings use --bloom-display or a serif that's already on the device. To use another, load it and pass titleFont." : "It uses the fonts of the page it's on."}</p>
+          {item.art && <><h3>Drawings</h3><p>{item.art} They come as code with the block, only the ones it uses, and you can use them in your own projects. Set decoration to none to leave them all out.</p></>}
         </Part>
         <Part id="code" title="Code">
           <p>The whole block, in TypeScript and JavaScript.</p>
-          <SourceCode first={item.tsx} files={[...(["tsx", "jsx", "css"] as const).map((part) => ({ name: `${id}.${part}`, id, part })), ...item.shared.filter((s) => s === "block-kit").flatMap((s) => [{ name: `${s}.tsx`, id: s, part: "tsx" as const }, { name: `${s}.css`, id: s, part: "css" as const }])]} />
+          <SourceCode first={item.tsx} files={[...(["tsx", "jsx", "css"] as const).map((part) => ({ name: `${id}.${part}`, id, part })), ...item.shared.filter((s) => s === "block-kit" || s === "bloom-block").flatMap((s) => [{ name: `${s}.tsx`, id: s, part: "tsx" as const }, { name: `${s}.css`, id: s, part: "css" as const }])]} />
         </Part>
         <Part id="connect" title="Connect it">
           <p>The block handles the screen. Your project handles the rest.</p>
@@ -62,7 +66,7 @@ export function BlockDetail({ item }: { item: MotionItem }) {
         </Part>
         <Part id="options" title="Options">
           <dl className="props">{own.map((p) => <div key={p.name}><dt><code>{p.name}</code></dt><dd><code>{p.type}</code><p>{p.about}{p.required ? " Always needed." : show(p.default)}</p></dd></div>)}</dl>
-          <details className="why blk-look"><summary>Look<span>Colours, corners and space, the same for every block</span></summary><div><dl className="props">{look.map((p) => <div key={p.name}><dt><code>{p.name}</code></dt><dd><code>{p.type}</code><p>{p.about}{show(p.default)}</p></dd></div>)}</dl></div></details>
+          <details className="why blk-look"><summary>Look<span>{bloomy ? "Colours, drawings, type and space, the same for every Bloom block" : "Colours, corners and space, the same for every block"}</span></summary><div><dl className="props">{look.map((p) => <div key={p.name}><dt><code>{p.name}</code></dt><dd><code>{p.type}</code><p>{p.about}{show(p.default)}</p></dd></div>)}</dl></div></details>
           <h3>States</h3><p>{item.states!.join(", ")}.</p>
         </Part>
         <Part id="design-intelligence" title="Design intelligence">
@@ -93,4 +97,4 @@ export function BlockDetail({ item }: { item: MotionItem }) {
     </Shell>
   );
 }
-const LOOK = new Set(["className", "style", "theme", "primary", "accent", "paper", "ink", "corners", "density", "shadow", "motion"]);
+const LOOK = new Set(["className", "style", "theme", "primary", "accent", "paper", "ink", "corners", "density", "shadow", "motion", "palette", "decoration", "artwork", "artSize", "titleFont", "bodyFont", "textSize"]);

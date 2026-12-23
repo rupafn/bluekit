@@ -1,0 +1,176 @@
+.bk-bloom .bk-bloom-reading-progress-in {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: center;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: calc(52px * var(--b-gap)) 40px calc(60px * var(--b-gap));
+}
+
+.bk-bloom .bk-bloom-reading-progress-book {
+  position: relative;
+  aspect-ratio: 300 / 440;
+}
+
+.bk-bloom .bk-bloom-reading-progress-book > :is(img, div) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: 0 1px 2px #1413192E, 0 12px 26px #14131929;
+  object-fit: cover;
+}
+
+/* A cover for a book without one. The dark line is where it bends. */
+.bk-bloom .bk-bloom-reading-progress-cover {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  padding: 30px 26px 24px 38px;
+  background: linear-gradient(90deg, transparent 13px, #0000002B 14px, #0000000F 17px, transparent 20px), var(--p-wash);
+  color: var(--b-ink);
+}
+
+.bk-bloom .bk-bloom-reading-progress-cover > b {
+  font-family: var(--p-display);
+  font-size: calc(27px * var(--f));
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  padding-right: 42px;
+}
+
+.bk-bloom .bk-bloom-reading-progress-cover > svg {
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-block: 14px;
+}
+
+.bk-bloom .bk-bloom-reading-progress-cover > span {
+  grid-row: 3;
+  font-size: calc(15px * var(--f));
+}
+
+/* A ribbon that lies on the cover. It's as long as the part that's been read, and hangs out of the bottom at the end. */
+.bk-bloom .bk-bloom-reading-progress-book > i {
+  position: absolute;
+  top: -10px;
+  right: 26px;
+  width: 24px;
+  height: calc(34px + (100% + 4px) * var(--read));
+  background-color: var(--b-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%);
+}
+
+.bk-bloom .bk-bloom-reading-progress-words {
+  display: grid;
+  gap: 0;
+}
+
+.bk-bloom-reading-progress h2 {
+  font-size: calc(clamp(32px, 4.6cqi, 46px) * var(--f));
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.bk-bloom .bk-bloom-reading-progress-by {
+  margin-top: 8px;
+  color: var(--b-soft);
+  font-size: calc(17px * var(--f));
+}
+
+.bk-bloom .bk-bloom-reading-progress-far {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: baseline;
+  margin-top: calc(28px * var(--b-gap));
+}
+
+.bk-bloom .bk-bloom-reading-progress-far > b {
+  font-family: var(--p-display);
+  font-size: calc(40px * var(--f));
+  font-variant-numeric: lining-nums;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 46px;
+}
+
+.bk-bloom .bk-bloom-reading-progress-bar {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  background-color: var(--b-line);
+  border: 0;
+}
+
+.bk-bloom .bk-bloom-reading-progress-bar::-webkit-progress-bar {
+  background-color: var(--b-line);
+}
+
+.bk-bloom .bk-bloom-reading-progress-bar::-webkit-progress-value {
+  background-color: var(--b-primary);
+}
+
+.bk-bloom .bk-bloom-reading-progress-bar::-moz-progress-bar {
+  background-color: var(--b-primary);
+}
+
+.bk-bloom .bk-bloom-reading-progress-do {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px 24px;
+  margin-block: calc(26px * var(--b-gap)) calc(20px * var(--b-gap));
+}
+
+.bk-bloom .bk-bloom-reading-progress-do > form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.bk-bloom .bk-bloom-reading-progress-do .bk-solid-button {
+  margin-top: 26px;
+}
+
+@container block (max-width: 760px) {
+  .bk-bloom .bk-bloom-reading-progress-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(36px * var(--b-gap)) 20px;
+  }
+
+  .bk-bloom .bk-bloom-reading-progress-book {
+    width: 190px;
+  }
+
+  .bk-bloom .bk-bloom-reading-progress-cover {
+    padding: 20px 12px 14px 28px;
+  }
+
+  .bk-bloom .bk-bloom-reading-progress-cover > b {
+    padding-right: 28px;
+    font-size: calc(17px * var(--f));
+  }
+}
+
+@container block (max-width: 760px) {
+  .bk-bloom .bk-bloom-reading-progress-book > i {
+    right: 12px;
+    width: 18px;
+  }
+}
+
+@container block (max-width: 460px) {
+  .bk-bloom .bk-bloom-reading-progress-do {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

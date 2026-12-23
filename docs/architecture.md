@@ -16,6 +16,11 @@ The website, the components and the MCP server share one repository. `npm run li
 | `components/bloom/`, `views/bloom.tsx`, `app/bloom/` | The Bloom pages. Its fonts are in `app/bloom/fonts`, with their licence |
 | `registry/blocks/<category>/<id>/`, `registry/blocks.ts` | Blocks: whole sections made from the components. They use the same build as Motion |
 | `registry/blocks/block-kit.tsx`, `block-kit.css` | What all blocks share: colours worked out from the background, sending a form, focus on the first mistake, and prices |
+| `registry/blocks/bloom/<id>/` | Bloom blocks. They have `collection: "bloom"` in `registry/blocks.ts` and show up on `/blocks` and `/bloom/blocks` |
+| `registry/blocks/bloom-block.tsx`, `bloom-block.css` | What Bloom blocks share: colour collections, decoration, growth, and keeping things in the browser |
+| `packages/bluekit/src/intelligence/bloom/palettes.ts`, `scripts/palettes.ts` | The eight colour collections, and the script that writes them into `bloom-block.css` |
+| `registry/bloom/plant-<name>.tsx`, `bloom-plant.tsx` | One hand-drawn plant in each file, and what grows it. `bloom-plants.tsx` has all twelve by name |
+| `registry/bloom/bloom-stalk.tsx`, `bloom-stamp.tsx` | A flower that grows from a seed, and a postage stamp |
 | `packages/bluekit/src/intelligence/blocks/`, `block-brief.ts` | Finding blocks, planning a page with them, and what an agent gets |
 | `components/blocks/`, `views/blocks.tsx`, `app/blocks/` | The Blocks pages. `demos.tsx` has the made-up answers of a server |
 | `registry/groups/` | A live example and the code to copy for each component. One file for each group, so a page loads only its own |

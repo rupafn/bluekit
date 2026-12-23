@@ -290,3 +290,31 @@
 .bl-cover[data-look="coquette"] > div { background: var(--bloom-wash); }
 .bl-paper { position: absolute; inset: 0; }
 .bl-cover[data-look="coquette"] > div > div { position: relative; width: min(100%, 420px); height: 78%; }
+
+/* ---------- The parts of Bloom, its blocks and its drawings ---------- */
+.bl-rooms { display: flex; gap: 26px; max-width: 1240px; margin: 0 auto; padding: 14px 32px 0; overflow-x: auto; scrollbar-width: none; }
+.bl-rooms a { flex: none; padding: 6px 0 8px; color: var(--soft); text-decoration: none; border-bottom: 2px solid transparent; }
+.bl-rooms a:hover { color: var(--ink); }
+.bl-rooms a[aria-current] { color: var(--ink); border-color: var(--bloom-accent); font-weight: 600; }
+.bl-first { padding-top: 48px; }
+.bl-first h1 { font-size: clamp(40px, 5vw, 60px); }
+.bl-first h2 { margin: 56px 0 8px; font-size: 30px; }
+.bl-first > p { max-width: 62ch; color: var(--soft); }
+.bl-featured > div:first-child { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.bl-featured > div:first-child button { margin-bottom: -1px; padding: 8px 0 10px; font: inherit; color: var(--soft); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.bl-featured > div:first-child button:hover { color: var(--ink); }
+.bl-featured > div:first-child button[aria-pressed="true"] { color: var(--ink); border-color: var(--bloom-accent); font-weight: 600; }
+.bl-featured > p { max-width: 74ch; margin-top: 14px; color: var(--soft); }
+.bl-featured > p a { color: var(--bloom-accent); }
+.bl-sheet-do { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 28px 0 14px; }
+.bl-sheet-do label { display: flex; align-items: center; gap: 12px; color: var(--soft); }
+.bl-sheet-do input { width: 200px; accent-color: var(--bloom-accent); }
+.bl-sheet-do select { font: inherit; color: var(--ink); background: var(--bloom-surface); border: 1px solid var(--edge); border-radius: 3px; padding: 7px 10px; }
+.bl-sheet { margin-top: 16px; padding: 28px; border: 1px solid var(--line); }
+.bl-sheet ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
+.bl-sheet .bl-sheet-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bl-sheet li { display: grid; justify-items: center; align-content: end; text-align: center; }
+.bl-sheet svg { width: 100%; max-width: 220px; overflow: visible; }
+.bl-sheet span { margin-top: 10px; }
+.bl-sheet code { font-size: 13px; opacity: 0.75; }
+@media (max-width: 720px) { .bl-rooms { padding-inline: 20px; gap: 20px; } .bl-sheet ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bl-sheet .bl-sheet-five { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bl-sheet { padding: 20px 14px; } }

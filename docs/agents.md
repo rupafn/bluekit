@@ -29,6 +29,8 @@ Once BlueKit is connected, use your own words. Your agent decides which tools to
 | "Build a responsive account settings page." | It picks a direction and components, builds, then audits |
 | "Improve my dashboard without changing what it does." | It audits, shows a plan, and changes what you choose |
 | "Add a responsive login form to my application." | It finds the block, adds its files, and connects it to your sign-in |
+| "Add a matcha-themed Pomodoro timer." | It finds the Bloom focus timer and sets `palette="matcha"` |
+| "Use Bloom, but keep my brand colours." | It leaves the palette out, and sets the `--bloom-` variables to your colours |
 | "Add a subtle water ripple to my homepage logo." | It checks that it suits the page, then adds it with quiet settings |
 | "Recommend subtle animations for my SaaS dashboard." | It suggests a little feedback, and says what to leave still |
 | "Review how my React project is organised." | It tells you what works and what doesn't. No files change |
@@ -48,8 +50,8 @@ Connecting a server doesn't make an agent use it every time. The [Design intelli
 | `recommend_bloom` | A plan with BlueKit Bloom: the aesthetic, its CSS variables, the components, and what to leave out |
 | `search_bloom` | Finds a Bloom component by words, aesthetic or trigger |
 | `get_bloom_aesthetic` | One aesthetic in full, as rules, CSS and design tokens |
-| `recommend_blocks` | Which whole sections suit a request, why, and what the project has to provide. It says so when none fits |
-| `search_blocks` | Finds a block by words or category |
+| `recommend_blocks` | Which whole sections suit a request, why, and what the project has to provide. It says so when none fits. It knows the Bloom blocks and their colour collections |
+| `search_blocks` | Finds a block by words, category or collection |
 | `get_block` | One block: its files, an example with your settings, what to connect, and the design reasons |
 | `get_motion_component` | The files, options and limits of an animation or a Bloom component |
 | `audit_ui` | Checks JSX and TSX. It never runs the code |

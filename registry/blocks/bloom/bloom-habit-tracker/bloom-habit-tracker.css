@@ -1,0 +1,242 @@
+.bk-bloom .bk-bloom-habit-tracker-in {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 32px 56px;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: calc(44px * var(--b-gap)) 40px;
+}
+
+.bk-bloom-habit-tracker header {
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  align-content: start;
+}
+
+.bk-bloom-habit-tracker h2 {
+  font-size: calc(38px * var(--f));
+  line-height: 1.1;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-range {
+  margin-top: 8px;
+  font-size: calc(17px * var(--f));
+}
+
+.bk-bloom .bk-bloom-habit-tracker-weeks {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin: 10px 0 0 -9px;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-weeks .bk-bloom-plain {
+  margin-left: 8px;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-sum {
+  margin-top: 14px;
+  color: var(--b-soft);
+}
+
+/* It stands on the bottom of the block, and grows with the week. */
+.bk-bloom-habit-tracker header > svg {
+  align-self: end;
+  width: min(100%, 220px);
+  margin-bottom: calc(-44px * var(--b-gap));
+  overflow: visible;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-days,
+.bk-bloom-habit-tracker li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: center;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-days,
+.bk-bloom-habit-tracker li > div {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.bk-bloom .bk-bloom-habit-tracker-days {
+  max-width: 420px;
+  margin-left: auto;
+  color: var(--b-soft);
+  font-size: calc(14px * var(--f));
+  line-height: 20px;
+  text-align: center;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-days b {
+  display: block;
+  width: 26px;
+  margin: 2px auto 8px;
+  color: var(--b-ink);
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-days [data-today] b {
+  background-color: var(--b-primary);
+  color: var(--b-on-primary);
+  border-radius: 3px;
+}
+
+.bk-bloom-habit-tracker li {
+  border-top: 1px solid var(--b-line);
+}
+
+.bk-bloom-habit-tracker li > p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 4px;
+  align-items: center;
+  padding: 10px 12px 10px 0;
+}
+
+.bk-bloom-habit-tracker li strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.bk-bloom-habit-tracker li > p > span {
+  grid-row: 2;
+  min-height: 20px;
+  color: var(--b-soft);
+  font-size: calc(14px * var(--f));
+  line-height: 20px;
+}
+
+.bk-bloom-habit-tracker li > p > button {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.bk-bloom-habit-tracker li > div {
+  display: grid;
+}
+
+.bk-bloom-habit-tracker li > div > button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 4px;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.bk-bloom-habit-tracker li > div > button:not([aria-disabled]):hover {
+  background-color: color-mix(in oklab, var(--b-ink) 6%, transparent);
+}
+
+.bk-bloom-habit-tracker li > div > button[aria-disabled] {
+  cursor: default;
+}
+
+.bk-bloom-habit-tracker li > div svg {
+  width: min(100%, calc(50px * min(1.1, var(--a))));
+  overflow: visible;
+}
+
+/* An empty day is a small ring, and a day still to come is a dotted one. A day that's done is a whole flower, so it never depends on colour. */
+.bk-bloom .bk-bloom-habit-tracker-empty {
+  fill: none;
+  stroke: var(--b-edge);
+  stroke-width: 5;
+  transition: opacity 200ms;
+}
+
+.bk-bloom-habit-tracker svg[viewBox="0 0 24 24"] > .bk-bloom-habit-tracker-empty {
+  stroke-width: 1.4;
+}
+
+.bk-bloom-habit-tracker [aria-disabled] .bk-bloom-habit-tracker-empty {
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-tick {
+  fill: none;
+  stroke: var(--b-primary);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-mark {
+  opacity: 0;
+  transition: opacity 140ms;
+}
+
+.bk-bloom-habit-tracker [aria-pressed="true"] .bk-bloom-habit-tracker-mark {
+  opacity: 1;
+}
+
+.bk-bloom-habit-tracker [aria-pressed="true"] svg[viewBox^="-106"] > .bk-bloom-habit-tracker-empty {
+  opacity: 0;
+}
+
+.bk-bloom .bk-bloom-habit-tracker-none,
+.bk-bloom .bk-bloom-habit-tracker-gone {
+  padding-block: 18px;
+  color: var(--b-soft);
+}
+
+.bk-bloom .bk-bloom-habit-tracker-none {
+  border-top: 1px solid var(--b-line);
+}
+
+.bk-bloom-habit-tracker form {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) auto;
+  justify-content: start;
+  gap: 8px;
+  align-items: start;
+  padding-top: calc(22px * var(--b-gap));
+  border-top: 1px solid var(--b-line);
+}
+
+.bk-bloom-habit-tracker form .bk-solid-button {
+  margin-top: 26px;
+}
+
+@container block (max-width: 820px) {
+  .bk-bloom .bk-bloom-habit-tracker-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(28px * var(--b-gap)) 20px;
+  }
+
+  .bk-bloom-habit-tracker header {
+    position: relative;
+  }
+
+  .bk-bloom-habit-tracker header > svg {
+    position: absolute;
+    right: 0;
+    bottom: -32px;
+    width: 128px;
+    margin: 0;
+  }
+
+  .bk-bloom .bk-bloom-habit-tracker-sum {
+    max-width: calc(100% - 136px);
+  }
+}
+
+@container block (max-width: 640px) {
+  .bk-bloom-habit-tracker li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 8px;
+  }
+
+  .bk-bloom-habit-tracker li > p {
+    padding: 8px 0 0;
+  }
+
+  .bk-bloom-habit-tracker form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

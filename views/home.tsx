@@ -30,7 +30,7 @@ export function Home() {
         <section className="early">
           <div>
             <h2>Blocks are here. Early birds hear what's next.</h2>
-            <p><Link href="/blocks">Twenty whole sections</Link>, from a sign-in form to a chat with an assistant. Change the words and colours, then add them to your app. We'll write when there are more.</p>
+            <p><Link href="/blocks">Thirty-two whole sections</Link>, from a sign-in form to a garden of tasks that grows. Change the words and colours, then add them to your app. We'll write when there are more.</p>
           </div>
           <div>
             <EarlyBirds />

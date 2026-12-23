@@ -151,6 +151,10 @@ export type MotionItem = {
   /** Blocks only: components or blocks to use in place of it. */
   alternatives?: { id: string; when: string }[];
   version?: string;
+  /** Blocks only: a collection with a look of its own. */
+  collection?: "bloom";
+  /** Bloom blocks only: what's drawn, and by whom. */
+  art?: string;
 };
 /** The same without its source. */
 export type MotionFact = Omit<MotionItem, "tsx" | "jsx" | "css">;

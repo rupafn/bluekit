@@ -123,17 +123,17 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
     title: "Plan with Bloom", annotations: readOnly,
     description: "Plan a page or feature with BlueKit Bloom from what the person asked for: whether it suits, which aesthetic, matching CSS variables, which components, and what decoration to leave out. Use it when they name Bloom, one of its aesthetics, or a look like that.",
     inputSchema: { request: z.string().min(1).max(600).describe("What the person asked for, in their words."), productType: z.string().max(200).default(""), pageType: z.string().max(200).default(""), aesthetic: look.optional().describe("If they chose one, or the project already uses one."), alreadyUsed: z.array(z.string().max(80)).max(20).default([]).describe("Bloom components the project already has."), darkMode: z.boolean().optional().describe("True if the product needs a dark version."), limit: z.number().int().min(1).max(8).default(4) },
-  }, (input) => safely(() => answer(recommendBloom(input))));
+  }, (input) => safely(() => { const whole = recommendBlocks({ request: `${input.request} bloom`, productType: input.productType }).blocks.map(({ id, name, about }) => ({ id, name, about })); return answer({ ...recommendBloom(input), ...(whole.length ? { blocks: whole, blocksNote: "Whole sections in this look. Get them with get_block." } : {}) }); }));
 
   /* ---------- Blocks ---------- */
 
   mcp.registerTool("search_blocks", {
     title: "Search blocks", annotations: readOnly,
-    description: "Find BlueKit blocks, which are whole sections ready to connect, such as a login form, a pricing table, a cart or a chat. Search by plain words or by category. Leave both out to list them all. For one button or field, use search_components.",
-    inputSchema: { query: z.string().max(300).default(""), category: z.enum(Object.keys(blockCategories) as [string, ...string[]]).optional() },
+    description: "Find BlueKit blocks, which are whole sections ready to connect, such as a login form, a pricing table, a cart or a chat. Search by plain words by category, or by collection: bloom has hand-drawn plants. Leave them out to list all. For one button or field, use search_components.",
+    inputSchema: { query: z.string().max(300).default(""), category: z.enum(Object.keys(blockCategories) as [string, ...string[]]).optional(), collection: z.enum(["plain", "bloom"]).optional().describe("bloom for the ones with drawings.") },
   }, (input) => safely(() => {
     const found = searchBlocks(input);
-    return answer({ total: found.length, blocks: found.map(({ item: b }) => ({ id: b.id, name: b.title, about: b.about, category: b.category, builtFrom: b.components, tags: b.tags })), next: found.length ? "Call get_block with an id for its files." : "Nothing fits those words. Try fewer, or build the section with recommend_components." });
+    return answer({ total: found.length, blocks: found.map(({ item: b }) => ({ id: b.id, name: b.title, about: b.about, category: b.category, ...(b.collection ? { collection: b.collection } : {}), builtFrom: b.components, tags: b.tags })), next: found.length ? "Call get_block with an id for its files." : "Nothing fits those words. Try fewer, or build the section with recommend_components." });
   }));
 
   mcp.registerTool("get_block", {
@@ -148,7 +148,7 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
 
   mcp.registerTool("recommend_blocks", {
     title: "Recommend blocks", annotations: readOnly,
-    description: "Decide which BlueKit blocks suit what someone asked for, such as “add a login form” or “build a landing page”: why each fits, what it's built from, how to install it, and what the project has to provide. It says so when no block fits.",
+    description: "Decide which BlueKit blocks suit what someone asked for, such as “add a login form”, “build a landing page” or “a matcha-themed focus timer”: why each fits, what it's built from, how to install it, and what the project has to provide. It says so when no block fits.",
     inputSchema: { request: z.string().min(1).max(600).describe("What the person asked for, in their words."), productType: z.string().max(200).default(""), alreadyHas: z.array(z.string().max(80)).max(30).default([]).describe("Blocks or sections the project already has, such as footer."), limit: z.number().int().min(1).max(8).default(4) },
   }, (input) => safely(() => answer(recommendBlocks(input))));
 

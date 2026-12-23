@@ -17,7 +17,7 @@ import { principleById } from "../src/intelligence/design/index.ts";
 import { motion } from "../src/motion.ts";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url)), ids = blocks.map((b) => b.id);
-const WANTED = "login-form registration-form forgot-password newsletter-subscription contact-form responsive-navbar footer pricing-comparison faq-section hero-section statistics-overview progress-overview profile-settings notification-preferences product-card cart-summary ai-prompt-input chat-messages daily-task-list floral-newsletter".split(" ");
+const WANTED = "login-form registration-form forgot-password newsletter-subscription contact-form responsive-navbar footer pricing-comparison faq-section hero-section statistics-overview progress-overview profile-settings notification-preferences product-card cart-summary ai-prompt-input chat-messages daily-task-list bloom-task-garden bloom-developer-intro bloom-link-in-bio bloom-newsletter bloom-daily-checklist bloom-focus-timer bloom-habit-tracker bloom-reading-progress bloom-gratitude-journal bloom-contact-form bloom-invitation bloom-career-timeline bloom-project-showcase".split(" ");
 
 /** Compiles the files people install, in one folder, the way they'd be in a project. */
 const folder = mkdtempSync(join(root, "node_modules/.cache-blocks-")), require = createRequire(import.meta.url);
@@ -28,7 +28,7 @@ const load = (id: string) => require(join(folder, `${id}.js`));
 const nothing = () => {}, callbacks = (b: (typeof blocks)[number]) => Object.fromEntries(b.props.filter((p) => /^on[A-Z]/.test(p.name)).map((p) => [p.name, nothing]));
 const html = (b: (typeof blocks)[number], more: object = {}) => renderToString(createElement(load(b.id)[b.name], { ...b.demo, ...callbacks(b), ...more }, b.inside ? createElement("p", null, "What's inside") : undefined));
 
-test("blocks: all twenty, free, with everything filled in", () => {
+test("blocks: all thirty-two, free, with everything filled in", () => {
   assert.deepEqual([...ids].sort(), [...WANTED].sort());
   for (const b of blocks) {
     assert.equal(b.type, "block"); assert.equal(b.tier, "free"); assert.match(b.version!, /^\d+\.\d+\.\d+$/); assert.ok(blockCategories[b.category], b.id);
@@ -66,7 +66,8 @@ test("blocks: styles stay inside, and nothing is hardcoded", () => {
     assert.doesNotMatch(b.css, /text-transform: *uppercase|border-left: *[2-9]|\bInter\b|backdrop-filter|@font-face/, b.id);
     for (const [name] of b.css.matchAll(/@keyframes ([\w-]+)/g)) assert.match(name, /bk-/, b.id);
     assert.doesNotMatch(b.tsx, /https?:\/\/(?!example\.com)|localStorage|\bfetch\(|dangerouslySetInnerHTML|process\.env|\beval\(/, b.id);
-    if (/setInterval|setTimeout|addEventListener|Observer\(/.test(b.tsx)) assert.match(b.tsx, /clearInterval|clearTimeout|removeEventListener|disconnect/, `${b.id} doesn't clean up`);
+    // Letting go of a file that was just downloaded is the one thing that may wait without being stopped.
+    if (/setInterval|setTimeout(?!\(\(\) => URL)|addEventListener|Observer\(/.test(b.tsx)) assert.match(b.tsx, /clearInterval|clearTimeout|removeEventListener|disconnect/, `${b.id} doesn't clean up`);
   }
 });
 test("blocks: sums are right to the cent", () => {
@@ -84,11 +85,11 @@ test("blocks: optional marketing is off to begin with, and terms aren't ticked",
   assert.doesNotMatch(html(findBlock("registration-form")!), /checked/);
 });
 test("blocks: answers the five requests from the brief, and knows when none fits", () => {
-  for (const [request, id] of [["Add a responsive login form to my application.", "login-form"], ["Create a pricing section using BlueKit blocks.", "pricing-comparison"], ["Add a newsletter subscription matching my brand colours.", "newsletter-subscription"], ["Build a floral signup section using BlueKit Bloom.", "floral-newsletter"], ["Add a functional shopping cart summary.", "cart-summary"], ["Let people reset their password", "forgot-password"], ["notification settings", "notification-preferences"], ["show our products", "product-card"]]) { const r = recommendBlocks({ request }); assert.deepEqual(r.blocks.map((b) => b.id), [id], request); assert.match(r.blocks[0].install.shadcn, new RegExp(`/r/${id}\\.json`)); assert.ok(r.blocks[0].youProvide!.length); }
+  for (const [request, id] of [["Add a responsive login form to my application.", "login-form"], ["Create a pricing section using BlueKit blocks.", "pricing-comparison"], ["Add a newsletter subscription matching my brand colours.", "newsletter-subscription"], ["Build a floral signup section using BlueKit Bloom.", "bloom-newsletter"], ["Add a functional shopping cart summary.", "cart-summary"], ["Let people reset their password", "forgot-password"], ["notification settings", "notification-preferences"], ["show our products", "product-card"]]) { const r = recommendBlocks({ request }); assert.deepEqual(r.blocks.map((b) => b.id), [id], request); assert.match(r.blocks[0].install.shadcn, new RegExp(`/r/${id}\\.json`)); assert.ok(r.blocks[0].youProvide!.length); }
   const page = recommendBlocks({ request: "Build a landing page for my invoicing app with pricing", alreadyHas: ["footer"] }); assert.ok(page.blocks.some((b) => b.id === "pricing-comparison") && !page.blocks.some((b) => b.id === "footer"));
   for (const request of ["Build a 3D map", "write me a poem"]) assert.equal(recommendBlocks({ request }).verdict, "no block fits", request);
-  assert.ok(!recommendBlocks({ request: "a newsletter for women" }).blocks.some((b) => b.id === "floral-newsletter"));
-  assert.throws(() => recommendBlocks({ request: " " }), /Say what/); assert.throws(() => searchBlocks({ category: "nope" }), /no category/); assert.equal(searchBlocks({}).length, 20);
+  assert.ok(!recommendBlocks({ request: "a newsletter for women" }).blocks.some((b) => b.id === "bloom-newsletter"));
+  assert.throws(() => recommendBlocks({ request: " " }), /Say what/); assert.throws(() => searchBlocks({ category: "nope" }), /no category/); assert.equal(searchBlocks({}).length, 32);
 });
 test("blocks: an agent gets one block, its settings, and only the files it's missing", () => {
   const b = findBlock("Login form")!, all = blockBrief(b, { values: { primary: "#1F4D3A", title: "Hello again" } }), less = blockBrief(b, { language: "js", have: ["block-kit", "solid-button.tsx"] });

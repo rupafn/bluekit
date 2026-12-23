@@ -48,6 +48,7 @@ These rules are for the page and for each component in it. If the person asks fo
 - New page: call `get_design_direction` and `recommend_components` first.
 - Page that exists: call `audit_ui` and `suggest_ui_improvements`. Show the plan, and change only what the person chooses.
 - A whole section, such as sign-in, pricing, a cart, settings or a chat: call `recommend_blocks`, then `get_block`. Give it the app's colours, connect its callbacks to the app's own code, and replace every example word and number.
+- A section in the Bloom look, such as a garden of tasks, a focus timer or an invitation: `recommend_blocks` finds it. Let the person choose the palette, or leave it out to keep their own colours. Only one block on a page gets a lot of decoration.
 - Animation or effects: call `recommend_motion` first, and say why it fits. Add one only if the person wants it.
 - BlueKit Bloom, or a look such as botanical, coquette, porcelain or quiet luxury: call `recommend_bloom`. Set the variables it gives you once, build the page, and add one decorative piece last. Never choose this look because of someone's gender.
 - Finished: call `audit_ui` on the files you changed, and fix confirmed issues.

@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { BlockGallery } from "../components/blocks/gallery";
+import { Featured } from "../components/bloom/featured";
+import { Plants } from "../components/bloom/plants";
 import { Code } from "../components/code";
 import { QuietLink as Link } from "../components/link";
 import { Catalogue } from "../components/bloom/catalogue";
@@ -14,6 +17,7 @@ import { Frame, Shell } from "../components/shell";
 import { SiteCode } from "../components/site-code";
 import { SourceCode } from "../components/source-code";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
+import { blockCategories, blocks } from "../packages/bluekit/src/blocks.ts";
 import { bloom, bloomCategories, findBloom } from "../packages/bluekit/src/bloom.ts";
 import { aesthetics } from "../packages/bluekit/src/intelligence/bloom/index.ts";
 import type { MotionItem } from "../packages/bluekit/src/types.ts";
@@ -88,11 +92,43 @@ const ASKS = ["Build a personal portfolio using BlueKit Bloom's Vintage Journal 
 /** The order people meet them in: loudest first, with quiet ones between. */
 const SHELF = ["soft-editorial", "porcelain", "botanical", "french-patisserie", "quiet-luxury", "vintage-journal", "coquette", "midnight-feminine"];
 
+const ROOMS = [["/bloom", "Overview"], ["/bloom#collection", "Components"], ["/bloom/blocks", "Blocks"], ["/bloom#motion", "Motion"], ["/bloom/illustrations", "Illustrations"]] as const;
+/** The parts of Bloom, on each of its own pages. */
+const Rooms = ({ here }: { here: string }) => <nav className="bl-rooms" aria-label="Bloom">{ROOMS.map(([to, name]) => <Link key={to} href={to} aria-current={here === to ? "page" : undefined}>{name}</Link>)}</nav>;
+const bloomBlocks = blocks.filter((b) => b.collection === "bloom");
+const FEATURED = ["bloom-task-garden", "bloom-developer-intro", "bloom-invitation", "bloom-focus-timer", "bloom-habit-tracker"];
+
+/** The same blocks as on /blocks, and the same pages for each. This only shows them together. */
+export function BloomBlocks() {
+  return (
+    <Shell>
+      <div className="bloom bl-home">
+        <Rooms here="/bloom/blocks" />
+        <section className="bl-part bl-first"><header><h1>Bloom blocks</h1><p>Whole sections with drawings that do something. They come in eight sets of colours, work with a keyboard, and keep working with every drawing turned off.</p></header>
+          <BlockGallery only="bloom" categories={blockCategories} items={bloomBlocks.map(({ id, title, about, category, tags, demo, preview, collection }) => ({ id, title, about, category, tags, demo, preview: preview!, collection }))} />
+        </section>
+      </div>
+    </Shell>
+  );
+}
+/** Every drawing in Bloom, and who made it. */
+export function BloomIllustrations() {
+  return (
+    <Shell>
+      <div className="bloom bl-home">
+        <Rooms here="/bloom/illustrations" />
+        <section className="bl-part bl-first"><header><h1>Illustrations</h1><p>Twelve plants and four flowers, drawn by hand in Procreate by the maker of BlueKit, then traced line by line. They&apos;re code, so they take your colours and can grow.</p></header><Plants /></section>
+      </div>
+    </Shell>
+  );
+}
+
 export function BloomHome() {
   const sorted = [...bloom].sort((a, b) => a.title.localeCompare(b.title));
   return (
     <Shell>
       <div className="bloom bl-home">
+        <Rooms here="/bloom" />
         <section className="bl-hero">
           <div>
             <h1><span>BlueKit</span> Bloom</h1>
@@ -104,6 +140,9 @@ export function BloomHome() {
         </section>
 
         <div className="bl-hero-credit"><p className="bl-credit">Every flower in Bloom was drawn by hand in Procreate, then traced line by line so it can draw itself on your page.</p></div>
+        <section className="bl-part" id="blocks"><header><h2>Whole sections, in flower</h2><p>These are the real blocks. Finish a task, start the timer or break the seal. <Link href="/bloom/blocks">See all {bloomBlocks.length} Bloom blocks</Link></p></header>
+          <Featured items={FEATURED.map((id) => { const b = bloomBlocks.find((b) => b.id === id)!; return { id, title: b.title, about: b.about, demo: b.demo, height: b.preview!.height }; })} />
+        </section>
         <section className="bl-part"><h2 className="bl-far">Try these first</h2><Invitation /></section>
         <section className="bl-band"><div className="bl-part"><Habits /></div></section>
         <section className="bl-part"><header><h2>Motion with a reason to move</h2><p>Each one opens, marks or answers something. Then it stops. With reduced motion switched on, everything is simply there.</p></header><Moments /></section>

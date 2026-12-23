@@ -82,7 +82,7 @@ for (const b of blocks) {
   const bad = [...b.principles.filter((p) => !principleById(p.id)).map((p) => p.id), ...b.alternatives.map((a) => a.id).filter((id) => !(id in kinds) && !blocks.some((x) => x.id === id)), ...[b, ...motion, ...bloom, ...components].filter((x) => x !== b && x.id === b.id).map(() => "id of its own")];
   if (bad.length) throw new Error(`registry/blocks.ts, ${b.id}: there is no ${bad.join(", ")}.`);
 }
-const blocky = await buildMotion(BLOCKS, blocks, blockCategories, toJavaScript, { ...moving.shared, ...blooming.shared }, components, Object.keys(kinds));
+const blocky = await buildMotion(BLOCKS, blocks, blockCategories, toJavaScript, { ...moving.shared, ...blooming.shared }, [...components, ...blooming.items], Object.keys(kinds));
 
 const data: PanelData = {
   components: components.filter((c) => c.html).map(({ id, name, kind, note, className, css, html }) => ({ id, name, kind: kind as PanelData["components"][number]["kind"], note, className, css, html })),

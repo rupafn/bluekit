@@ -67,6 +67,10 @@ In the CSS, keep one plain rule for the main class (`.bk-solid-button {`) with o
 4. Add its words to `registry/blocks.ts`, and a demo to `components/blocks/demos.tsx`. Only the demo may pretend.
 5. Look at it at 375, 768, 1024 and 1440 pixels, in light and dark. Try every situation, with only the keyboard too.
 
+### Add a Bloom block
+
+It goes in `registry/blocks/bloom/`, with `useBloom` from `bloom-block.tsx`, and `bloom(…)` in `registry/blocks.ts`. Import only the plants it needs, each from its own file. It has to make sense with `decoration="none"`, and `art` has to say who drew what. To change a colour collection, edit `palettes.ts` and run `node scripts/palettes.ts`.
+
 ## Add to Bloom
 
 Bloom works like Motion, with its files in `registry/bloom/motion/` or `registry/bloom/ui/` and its words in `registry/bloom.ts`. Colours come from `--bloom-` variables with a fallback. The flowers are the owner's drawings, traced into `bloom-flower.tsx` and `bloom-plants.tsx`, so ask for a new one instead of drawing it.

@@ -40,6 +40,8 @@ The other is BlueKit Bloom (`registry/bloom`, everything under `/bloom`). It has
 - A drawing does a job: it shows a state, holds something, or marks progress. One decorative moment in each view.
 - The flowers are the owner's own Procreate drawings, traced into `bloom-flower.tsx` (from the front) and `bloom-plants.tsx` (whole plants). Use these. `components/bloom/paper.tsx` makes them into paper, a stamp and a tart. Never put the owner's original paintings in this repository. Never invent another flower or use an icon set. If something is missing, ask for a drawing.
 - Colours come from `--bloom-` variables with a fallback, so all eight aesthetics work. `packages/bluekit/test/bloom.test.ts` checks contrast.
+- Bloom blocks (`registry/blocks/bloom`) use a colour collection from `palettes.ts`, and pink isn't the default. Each has its own composition: a planner page, a letter, a wreath, a garden. The drawing shows something, such as time or progress, and the same thing is written in words.
+- Never scold: no streaks, no wilting, nothing about missed days. Don't claim that flowers or colours make people calmer or faster.
 - It must work with a keyboard, on a phone, and with reduced motion before it's pretty.
 
 ## Blocks

@@ -18,7 +18,7 @@ export function Catalogue({ items, categories, looks }: { items: Entry[]; catego
         <p role="status">{shown.length === items.length ? `${items.length} components` : `${shown.length} of ${items.length}`}</p>
       </div>
       <div className="bl-index-names">
-        {Object.entries(categories).map(([id, c]) => { const list = shown.filter((i) => i.category === id); return list.length > 0 && <div key={id}><h3>{c.title}</h3><ul>{list.map((i) => <li key={i.id} data-now={i.id === at || undefined}><Link href={`/bloom/${i.id}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setAt(i.id); }} onFocus={() => setAt(i.id)}>{i.title}</Link><span>{i.about}</span></li>)}</ul></div>; })}
+        {Object.entries(categories).map(([id, c]) => { const list = shown.filter((i) => i.category === id); return list.length > 0 && <div key={id} id={id === "motion" ? "motion" : undefined}><h3>{c.title}</h3><ul>{list.map((i) => <li key={i.id} data-now={i.id === at || undefined}><Link href={`/bloom/${i.id}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setAt(i.id); }} onFocus={() => setAt(i.id)}>{i.title}</Link><span>{i.about}</span></li>)}</ul></div>; })}
         {!shown.length && <p>Nothing fits. <button type="button" className="bl-quiet" onClick={() => { setQuery(""); setLook(""); }}>Show everything</button></p>}
       </div>
       <div className="bl-index-show"><Stage id={now.id} category={now.category} values={now.demo} look={{}} tall={460} label={`${now.title}, live example`} /><p><strong>{now.title}</strong> {now.about}</p></div>

@@ -1,0 +1,201 @@
+.bk-bloom .bk-bloom-project-showcase-in {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: calc(60px * var(--b-gap)) 40px;
+}
+
+.bk-bloom-project-showcase header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 40px;
+  align-items: end;
+  margin-bottom: calc(32px * var(--b-gap));
+}
+
+.bk-bloom-project-showcase h2 {
+  font-size: calc(clamp(38px, 5.8cqi, 68px) * var(--f));
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.bk-bloom .bk-bloom-project-showcase-about {
+  grid-column: 1;
+  max-width: 48ch;
+  color: var(--b-soft);
+}
+
+.bk-bloom .bk-bloom-project-showcase-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 1;
+  grid-column: 2;
+  gap: 4px 22px;
+}
+
+.bk-bloom .bk-bloom-project-showcase-kinds > button {
+  min-height: 36px;
+  padding: 4px 0;
+  background: none;
+  color: var(--b-soft);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.bk-bloom .bk-bloom-project-showcase-kinds > button:hover {
+  color: var(--b-ink);
+}
+
+.bk-bloom .bk-bloom-project-showcase-kinds > button[aria-pressed="true"] {
+  color: var(--b-ink);
+  border-color: var(--b-primary);
+  font-weight: 600;
+}
+
+/* Pictures of different shapes, on a grid of twelve. The pattern repeats after four. */
+.bk-bloom-project-showcase ul {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(56px * var(--b-gap)) 32px;
+}
+
+.bk-bloom-project-showcase li {
+  grid-column: span 5;
+  --shape: 4 / 5;
+}
+
+.bk-bloom-project-showcase li:not([data-featured]):nth-child(4n + 3) {
+  grid-column: span 7;
+  --shape: 7 / 5;
+}
+
+.bk-bloom-project-showcase li:not([data-featured]):nth-child(4n) {
+  grid-column: span 7;
+  --shape: 7 / 5;
+}
+
+.bk-bloom-project-showcase li:not([data-featured]):nth-child(4n + 2) {
+  --shape: 5 / 4;
+}
+
+.bk-bloom-project-showcase li[data-featured] {
+  grid-column: 1 / -1;
+  --shape: 8 / 5;
+}
+
+.bk-bloom-project-showcase li[data-featured] > article {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 44px;
+  align-items: end;
+}
+
+.bk-bloom-project-showcase :is(article > img, .bk-bloom-project-showcase-cover) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--shape);
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.bk-bloom .bk-bloom-project-showcase-cover {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--p-wash);
+}
+
+.bk-bloom .bk-bloom-project-showcase-cover > svg {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  height: calc(80% * min(1.15, var(--a)));
+  overflow: visible;
+}
+
+.bk-bloom .bk-bloom-project-showcase-cover > b {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  max-width: 52%;
+  font-family: var(--p-display);
+  font-size: calc(30px * var(--f));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.bk-bloom-project-showcase article > div:last-child {
+  padding-top: 16px;
+}
+
+.bk-bloom-project-showcase li[data-featured] article > div:last-child {
+  padding: 0 0 6px;
+}
+
+.bk-bloom-project-showcase h3 {
+  font-size: calc(25px * var(--f));
+  line-height: 1.25;
+}
+
+.bk-bloom-project-showcase li[data-featured] h3 {
+  font-size: calc(clamp(30px, 3.6cqi, 42px) * var(--f));
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.bk-bloom .bk-bloom-project-showcase-words {
+  max-width: 54ch;
+  margin-top: 8px;
+}
+
+.bk-bloom .bk-bloom-project-showcase-stack,
+.bk-bloom .bk-bloom-project-showcase-none {
+  margin-top: 10px;
+  color: var(--b-soft);
+  font-size: calc(15px * var(--f));
+}
+
+.bk-bloom .bk-bloom-project-showcase-links {
+  display: flex;
+  gap: 22px;
+  margin-top: 8px;
+}
+
+.bk-bloom .bk-bloom-project-showcase-links > a {
+  padding-block: 4px;
+}
+
+@container block (max-width: 760px) {
+  .bk-bloom .bk-bloom-project-showcase-in {
+    padding: calc(36px * var(--b-gap)) 20px;
+  }
+
+  .bk-bloom-project-showcase header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-bloom-project-showcase .bk-bloom-project-showcase-kinds {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .bk-bloom-project-showcase ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-bloom-project-showcase li:nth-child(n):nth-child(n) {
+    grid-column: 1;
+  }
+
+  .bk-bloom-project-showcase li[data-featured] > article {
+    display: block;
+  }
+
+  .bk-bloom-project-showcase li[data-featured] article > div:last-child {
+    padding-top: 16px;
+  }
+}

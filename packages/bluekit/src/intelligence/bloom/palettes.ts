@@ -1,0 +1,25 @@
+// Bloom's eight colour collections. An aesthetic is a whole direction, with type and spacing. A collection is only colour, for Bloom blocks.
+// brand, paper and ink are the colours each one began with. The rest are worked out from those, so that text can be read.
+// registry/blocks/bloom-block.css has the same colours, and a test compares the two.
+
+type Tones = { paper: string; surface: string; ink: string; primary: string; petal: string; petalDeep: string; heart: string; leaf: string; stem: string; wash: string };
+export type Palette = { id: string; name: string; about: string; /** The colour it's named for. It's for decoration, because it's often too light for text. */ brand: string; tags: string[]; light: Tones; dark: Tones; /** The version it was made for. */ made: "light" | "dark" };
+const names = ["paper", "surface", "ink", "primary", "petal", "petalDeep", "heart", "leaf", "stem", "wash"] as const;
+const tones = (list: string) => Object.fromEntries(list.split(" ").map((c, i) => [names[i], `#${c}`])) as Tones;
+
+export const palettes: Palette[] = [
+  { id: "rosewater", name: "Rosewater", about: "Romantic and editorial. Orchid petals and navy ink on blush paper.", brand: "#CD9FCC", tags: ["rosewater", "rose", "romantic", "orchid", "blush", "pink", "wedding"], made: "light", light: tones("FAE8EB FFF7F8 0A014F 6B2F73 CD9FCC 7D4C82 E3B756 9BAE97 56725B F3D6E0"), dark: tones("1B1530 262040 F6E6EE D9B0D8 C795C6 E9CBE8 DDB45A 7F9680 93AD94 33284A") },
+  { id: "matcha", name: "Matcha", about: "Calm and grounded. Tea green, with pale yellow flowers.", brand: "#A8B89A", tags: ["matcha", "green", "sage", "calm", "natural", "tea", "botanical"], made: "light", light: tones("F6F5EB FDFCF6 344E41 3F5F4B EBD68C 94762A B9853F A8B89A 4F6B4C E4E8D3"), dark: tones("17211B 212D25 EEF0DF B9CBA8 E2CB7C F1E2A8 C08E4A 8FA382 9DB592 2B3A2F") },
+  { id: "lavender", name: "Lavender", about: "Soft and dreamy. Violet on the palest lilac.", brand: "#C4B5FD", tags: ["lavender", "violet", "lilac", "dreamy", "soft"], made: "light", light: tones("F5F0FF FDFBFF 493267 5B3F9B C4B5FD 6E57B8 E6C260 A3B39B 5A7059 E5DBFB"), dark: tones("1C162B 28203B EFE8FC C9BBFB B3A2F2 DDD3FF DDB95C 82967E 99B095 372C50") },
+  { id: "buttercream", name: "Buttercream", about: "Warm and cheerful. Butter yellow and cocoa.", brand: "#F5D880", tags: ["buttercream", "butter", "yellow", "warm", "cheerful", "sunny"], made: "light", light: tones("FFF9E8 FFFEF9 694C36 6B4A1E F5D880 A47C1D 8A5A3A A9B187 636E3E FAECBE"), dark: tones("241B12 31261A FBF1D9 F5D880 E9C968 FBE9B0 B07A4E 8E976C A6B07F 43351F") },
+  { id: "porcelain", name: "Porcelain", about: "Airy and refined. Cobalt lines on white china.", brand: "#A9C4E8", tags: ["porcelain", "blue", "china", "airy", "refined", "cobalt"], made: "light", light: tones("F5F8FC FFFFFF 243B64 2C5290 A9C4E8 47689C E5C768 9DB3A8 4A6A62 DCE7F5"), dark: tones("131B2A 1C2739 EAF1FA A9C4E8 93B2DC C8DBF3 D9BB5E 7E968B 95B0A4 26354E") },
+  { id: "cherry", name: "Cherry", about: "Playful and sure of itself. Cherry red with pink petals.", brand: "#E98B99", tags: ["cherry", "red", "playful", "bold", "confident", "pink"], made: "light", light: tones("FFF1F2 FFFBFB 861C36 A32242 E98B99 A93550 E9BE5C 9BAE8C 557050 FBDADF"), dark: tones("26111A 341A25 FDE6EA F2A0AD E08391 F9C4CC DDB255 869A79 9CB38F 4A2331") },
+  { id: "mocha", name: "Mocha", about: "Quiet and earthy. Coffee, linen and dried roses.", brand: "#BEA18E", tags: ["mocha", "coffee", "brown", "earthy", "neutral", "understated"], made: "light", light: tones("F5EEE8 FDFAF7 51372C 6A4636 D2ABA0 8C5A4C C39A48 A3A585 636346 E8DACF"), dark: tones("211915 2E241E F4EAE1 D6BBA9 C59C90 E7CDC3 BC934A 8B8E70 A4A785 40332B") },
+  { id: "midnight", name: "Midnight Bloom", about: "Dark and elegant. A garden after sunset.", brand: "#B89ACD", tags: ["midnight", "dark", "night", "purple", "evening", "elegant"], made: "dark", light: tones("F3ECF6 FCF9FD 191329 5E3F78 B89ACD 6E4B8C D9AF52 95A592 526A56 E3D6EA"), dark: tones("191329 251D39 F6EAF5 CDB3DF B89ACD E0CCEC E2BE6B 7F9A86 93AE9B 332848") },
+];
+export const findPalette = (id: string | undefined) => { const plain = (id ?? "").toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/-?bloom$/, ""); return palettes.find((p) => p.id === plain); };
+const css = (name: string) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+/** The rule for one collection. light-dark() follows the theme of the block, or of the page. */
+export const paletteCss = (p: Palette) => `.bk-bloom[data-palette="${p.id}"] {\n${[`  --p-brand: ${p.brand};`, ...names.map((n) => `  --p-${css(n)}: light-dark(${p.light[n]}, ${p.dark[n]});`)].join("\n")}\n}`;
+/** Design tokens, for a colour tool or a design file. */
+export const paletteTokens = (p: Palette) => ({ [p.id]: { brand: { $type: "color", $value: p.brand }, ...Object.fromEntries((["light", "dark"] as const).map((mode) => [mode, Object.fromEntries(names.map((n) => [css(n), { $type: "color", $value: p[mode][n] }]))])) } });

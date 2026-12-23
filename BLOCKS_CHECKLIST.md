@@ -2,7 +2,7 @@
 
 What was asked for, and where it is. A box is ticked only when the block works, has been used in a browser, and has been looked at at 375, 768, 1024 and 1440 pixels, in light and dark.
 
-## The 20 blocks
+## The first 20 blocks
 
 Authentication
 
@@ -52,7 +52,7 @@ Productivity
 
 Bloom
 
-- [x] Floral newsletter (`floral-newsletter`)
+- [x] Floral newsletter. It's now the Botanical newsletter (`bloom-newsletter`), and its old address still works. The other Bloom blocks are in BLOOM_CHECKLIST.md
 
 ## Pages
 

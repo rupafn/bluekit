@@ -1,0 +1,249 @@
+/* Colours and type for BlueKit's Bloom blocks.
+   A block with a palette uses it. A block without one follows the --bloom- variables of the page, and has quiet colours of its own if there are none.
+   Text, buttons and lines go through block-kit.css, which keeps them readable. --p- names are for drawings and paper. */
+.bk-bloom {
+  --p-paper: var(--bloom-paper, light-dark(#F7F6F3, #1D1B20));
+  --p-surface: var(--bloom-surface, light-dark(#FFFFFF, #29262D));
+  --p-ink: var(--bloom-ink, light-dark(#2B2633, #F1ECF0));
+  --p-primary: var(--bloom-accent, light-dark(#54375F, #D3B8DC));
+  --p-petal: var(--bloom-petal, light-dark(#D9A7BB, #C993A8));
+  --p-petal-deep: var(--bloom-petal-deep, light-dark(#94546F, #E6C2D0));
+  --p-heart: var(--bloom-heart, light-dark(#DDB352, #D6AE55));
+  --p-leaf: var(--bloom-leaf, light-dark(#9BAE97, #7F9680));
+  --p-stem: var(--bloom-stem, light-dark(#56725B, #93AD94));
+  --p-wash: var(--bloom-wash, light-dark(#ECE4EA, #38323E));
+  --p-brand: var(--p-petal);
+  --p-display: var(--bloom-display, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif);
+  --block-paper: var(--p-paper);
+  --block-ink: var(--p-ink);
+  --block-primary: var(--p-primary);
+  --block-accent: var(--p-primary);
+  --block-corners: 3px;
+  --a: var(--art, 1);
+  --f: var(--text, 1);
+  font-family: var(--bloom-body, inherit);
+  font-size: calc(16px * var(--f));
+}
+
+/* Made for the dark, so it stays dark unless someone sets theme. */
+.bk-bloom[data-palette="midnight"] {
+  color-scheme: dark;
+}
+
+/* What drawings and other Bloom components inside it read. */
+.bk-bloom > * {
+  --bloom-paper: var(--b-paper);
+  --bloom-surface: var(--p-surface);
+  --bloom-ink: var(--b-ink);
+  --bloom-soft: var(--b-soft);
+  --bloom-line: var(--b-line);
+  --bloom-accent: var(--b-primary);
+  --bloom-on-accent: var(--b-on-primary);
+  --bloom-petal: var(--p-petal);
+  --bloom-petal-deep: var(--p-petal-deep);
+  --bloom-heart: var(--p-heart);
+  --bloom-leaf: var(--p-leaf);
+  --bloom-stem: var(--p-stem);
+  --bloom-wash: var(--p-wash);
+  --bloom-bad: var(--b-bad);
+}
+
+/* Only the ink. */
+.bk-bloom[data-artwork="line"] > * {
+  --bloom-petal: transparent;
+  --bloom-leaf: transparent;
+  --bloom-heart: transparent;
+}
+
+.bk-bloom :is(h2, h3) {
+  font-family: var(--p-display);
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.bk-bloom :is(.bk-basic-input, .bk-textarea, .bk-select) {
+  font-family: inherit;
+}
+
+/* A quiet button that reads as words. Large enough for a thumb. */
+.bk-bloom-plain {
+  min-height: 32px;
+  padding: 4px 2px;
+  background: none;
+  color: var(--b-ink);
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+  font-size: calc(15px * var(--f));
+  line-height: 24px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--b-ink) 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.bk-bloom-plain:hover {
+  text-decoration-color: currentColor;
+}
+
+.bk-bloom-plain[aria-disabled="true"] {
+  color: var(--b-soft);
+  text-decoration-color: transparent;
+  cursor: default;
+}
+
+/* A square button with only a drawing in it. It has a name for screen readers. */
+.bk-bloom-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  color: var(--b-soft);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.bk-bloom-icon:hover {
+  background-color: color-mix(in oklab, var(--b-ink) 8%, transparent);
+  color: var(--b-ink);
+}
+
+.bk-bloom[data-gentle] * {
+  transition-duration: 120ms !important;
+  animation-duration: 240ms !important;
+}
+
+/* For browsers from before 2024, which don't know light-dark(). */
+@supports not (color: light-dark(red, blue)) {
+  .bk-bloom {
+    --p-paper: #F7F6F3;
+    --p-surface: #FFFFFF;
+    --p-ink: #2B2633;
+    --p-primary: #54375F;
+    --p-petal: #D9A7BB;
+    --p-petal-deep: #94546F;
+    --p-heart: #DDB352;
+    --p-leaf: #9BAE97;
+    --p-stem: #56725B;
+    --p-wash: #ECE4EA;
+  }
+}
+
+/* ---------- The eight colour collections. The same as palettes.ts, which a test checks ---------- */
+.bk-bloom[data-palette="rosewater"] {
+  --p-brand: #CD9FCC;
+  --p-paper: light-dark(#FAE8EB, #1B1530);
+  --p-surface: light-dark(#FFF7F8, #262040);
+  --p-ink: light-dark(#0A014F, #F6E6EE);
+  --p-primary: light-dark(#6B2F73, #D9B0D8);
+  --p-petal: light-dark(#CD9FCC, #C795C6);
+  --p-petal-deep: light-dark(#7D4C82, #E9CBE8);
+  --p-heart: light-dark(#E3B756, #DDB45A);
+  --p-leaf: light-dark(#9BAE97, #7F9680);
+  --p-stem: light-dark(#56725B, #93AD94);
+  --p-wash: light-dark(#F3D6E0, #33284A);
+}
+
+.bk-bloom[data-palette="matcha"] {
+  --p-brand: #A8B89A;
+  --p-paper: light-dark(#F6F5EB, #17211B);
+  --p-surface: light-dark(#FDFCF6, #212D25);
+  --p-ink: light-dark(#344E41, #EEF0DF);
+  --p-primary: light-dark(#3F5F4B, #B9CBA8);
+  --p-petal: light-dark(#EBD68C, #E2CB7C);
+  --p-petal-deep: light-dark(#94762A, #F1E2A8);
+  --p-heart: light-dark(#B9853F, #C08E4A);
+  --p-leaf: light-dark(#A8B89A, #8FA382);
+  --p-stem: light-dark(#4F6B4C, #9DB592);
+  --p-wash: light-dark(#E4E8D3, #2B3A2F);
+}
+
+.bk-bloom[data-palette="lavender"] {
+  --p-brand: #C4B5FD;
+  --p-paper: light-dark(#F5F0FF, #1C162B);
+  --p-surface: light-dark(#FDFBFF, #28203B);
+  --p-ink: light-dark(#493267, #EFE8FC);
+  --p-primary: light-dark(#5B3F9B, #C9BBFB);
+  --p-petal: light-dark(#C4B5FD, #B3A2F2);
+  --p-petal-deep: light-dark(#6E57B8, #DDD3FF);
+  --p-heart: light-dark(#E6C260, #DDB95C);
+  --p-leaf: light-dark(#A3B39B, #82967E);
+  --p-stem: light-dark(#5A7059, #99B095);
+  --p-wash: light-dark(#E5DBFB, #372C50);
+}
+
+.bk-bloom[data-palette="buttercream"] {
+  --p-brand: #F5D880;
+  --p-paper: light-dark(#FFF9E8, #241B12);
+  --p-surface: light-dark(#FFFEF9, #31261A);
+  --p-ink: light-dark(#694C36, #FBF1D9);
+  --p-primary: light-dark(#6B4A1E, #F5D880);
+  --p-petal: light-dark(#F5D880, #E9C968);
+  --p-petal-deep: light-dark(#A47C1D, #FBE9B0);
+  --p-heart: light-dark(#8A5A3A, #B07A4E);
+  --p-leaf: light-dark(#A9B187, #8E976C);
+  --p-stem: light-dark(#636E3E, #A6B07F);
+  --p-wash: light-dark(#FAECBE, #43351F);
+}
+
+.bk-bloom[data-palette="porcelain"] {
+  --p-brand: #A9C4E8;
+  --p-paper: light-dark(#F5F8FC, #131B2A);
+  --p-surface: light-dark(#FFFFFF, #1C2739);
+  --p-ink: light-dark(#243B64, #EAF1FA);
+  --p-primary: light-dark(#2C5290, #A9C4E8);
+  --p-petal: light-dark(#A9C4E8, #93B2DC);
+  --p-petal-deep: light-dark(#47689C, #C8DBF3);
+  --p-heart: light-dark(#E5C768, #D9BB5E);
+  --p-leaf: light-dark(#9DB3A8, #7E968B);
+  --p-stem: light-dark(#4A6A62, #95B0A4);
+  --p-wash: light-dark(#DCE7F5, #26354E);
+}
+
+.bk-bloom[data-palette="cherry"] {
+  --p-brand: #E98B99;
+  --p-paper: light-dark(#FFF1F2, #26111A);
+  --p-surface: light-dark(#FFFBFB, #341A25);
+  --p-ink: light-dark(#861C36, #FDE6EA);
+  --p-primary: light-dark(#A32242, #F2A0AD);
+  --p-petal: light-dark(#E98B99, #E08391);
+  --p-petal-deep: light-dark(#A93550, #F9C4CC);
+  --p-heart: light-dark(#E9BE5C, #DDB255);
+  --p-leaf: light-dark(#9BAE8C, #869A79);
+  --p-stem: light-dark(#557050, #9CB38F);
+  --p-wash: light-dark(#FBDADF, #4A2331);
+}
+
+.bk-bloom[data-palette="mocha"] {
+  --p-brand: #BEA18E;
+  --p-paper: light-dark(#F5EEE8, #211915);
+  --p-surface: light-dark(#FDFAF7, #2E241E);
+  --p-ink: light-dark(#51372C, #F4EAE1);
+  --p-primary: light-dark(#6A4636, #D6BBA9);
+  --p-petal: light-dark(#D2ABA0, #C59C90);
+  --p-petal-deep: light-dark(#8C5A4C, #E7CDC3);
+  --p-heart: light-dark(#C39A48, #BC934A);
+  --p-leaf: light-dark(#A3A585, #8B8E70);
+  --p-stem: light-dark(#636346, #A4A785);
+  --p-wash: light-dark(#E8DACF, #40332B);
+}
+
+.bk-bloom[data-palette="midnight"] {
+  --p-brand: #B89ACD;
+  --p-paper: light-dark(#F3ECF6, #191329);
+  --p-surface: light-dark(#FCF9FD, #251D39);
+  --p-ink: light-dark(#191329, #F6EAF5);
+  --p-primary: light-dark(#5E3F78, #CDB3DF);
+  --p-petal: light-dark(#B89ACD, #B89ACD);
+  --p-petal-deep: light-dark(#6E4B8C, #E0CCEC);
+  --p-heart: light-dark(#D9AF52, #E2BE6B);
+  --p-leaf: light-dark(#95A592, #7F9A86);
+  --p-stem: light-dark(#526A56, #93AE9B);
+  --p-wash: light-dark(#E3D6EA, #332848);
+}

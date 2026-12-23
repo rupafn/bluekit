@@ -59,5 +59,17 @@ export const demos: Record<string, LazyExoticComponent<ComponentType<DemoProps>>
     const messages = last && shown < last.text.length ? [...all.slice(0, -1), { ...last, text: last.text.slice(0, shown), status: stopped ? "failed" : "writing", error: "The connection dropped before the answer was finished." }] : all;
     return <Block {...values} messages={messages} onRate={nothing} onRetry={() => { setStopped(false); setShown(0); }} />;
   }),
-  "floral-newsletter": demo(() => import("@/registry/blocks/bloom/floral-newsletter/floral-newsletter").then((m) => m.FloralNewsletter), (a) => ({ onSubscribe: letters(a) })),
+  "bloom-newsletter": demo(() => import("@/registry/blocks/bloom/bloom-newsletter/bloom-newsletter").then((m) => m.BloomNewsletter), (a) => ({ onSubscribe: letters(a) })),
+  "bloom-task-garden": live(() => import("@/registry/blocks/bloom/bloom-task-garden/bloom-task-garden").then((m) => m.BloomTaskGarden), ({ Block, values }) => <Block key={JSON.stringify(values.defaultTasks)} {...values} />),
+  "bloom-developer-intro": demo(() => import("@/registry/blocks/bloom/bloom-developer-intro/bloom-developer-intro").then((m) => m.BloomDeveloperIntro)),
+  "bloom-focus-timer": live(() => import("@/registry/blocks/bloom/bloom-focus-timer/bloom-focus-timer").then((m) => m.BloomFocusTimer), ({ Block, values }) => <Block key={JSON.stringify([values.focus, values.shortBreak, values.longBreak, values.defaultElapsed])} {...values} />),
+  "bloom-habit-tracker": live(() => import("@/registry/blocks/bloom/bloom-habit-tracker/bloom-habit-tracker").then((m) => m.BloomHabitTracker), ({ Block, values }) => <Block key={JSON.stringify(values.defaultRecord)} {...values} />),
+  "bloom-invitation": live(() => import("@/registry/blocks/bloom/bloom-invitation/bloom-invitation").then((m) => m.BloomInvitation), ({ Block, values, answer }) => <Block key={String(values.envelope)} {...values} onReply={replies("Your answer didn't go through. It's still here, so please try again.", {})(answer)} />),
+  "bloom-link-in-bio": demo(() => import("@/registry/blocks/bloom/bloom-link-in-bio/bloom-link-in-bio").then((m) => m.BloomLinkInBio), (a) => ({ onSubscribe: letters(a) })),
+  "bloom-daily-checklist": live(() => import("@/registry/blocks/bloom/bloom-daily-checklist/bloom-daily-checklist").then((m) => m.BloomDailyChecklist), ({ Block, values }) => <Block key={JSON.stringify(values.defaultTasks)} {...values} />),
+  "bloom-reading-progress": live(() => import("@/registry/blocks/bloom/bloom-reading-progress/bloom-reading-progress").then((m) => m.BloomReadingProgress), ({ Block, values }) => <Block key={JSON.stringify(values.defaultRecord)} {...values} />),
+  "bloom-gratitude-journal": live(() => import("@/registry/blocks/bloom/bloom-gratitude-journal/bloom-gratitude-journal").then((m) => m.BloomGratitudeJournal), ({ Block, values }) => <Block key={JSON.stringify(values.defaultEntries)} {...values} />),
+  "bloom-contact-form": demo(() => import("@/registry/blocks/bloom/bloom-contact-form/bloom-contact-form").then((m) => m.BloomContactForm), (a) => ({ onSubmit: note(a) })),
+  "bloom-career-timeline": demo(() => import("@/registry/blocks/bloom/bloom-career-timeline/bloom-career-timeline").then((m) => m.BloomCareerTimeline)),
+  "bloom-project-showcase": demo(() => import("@/registry/blocks/bloom/bloom-project-showcase/bloom-project-showcase").then((m) => m.BloomProjectShowcase)),
 };

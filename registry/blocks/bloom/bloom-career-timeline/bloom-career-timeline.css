@@ -1,0 +1,182 @@
+.bk-bloom .bk-bloom-career-timeline-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: 32px 40px;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: calc(56px * var(--b-gap)) 40px;
+}
+
+.bk-bloom-career-timeline header {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+
+.bk-bloom-career-timeline h2 {
+  font-size: calc(clamp(34px, 4.6cqi, 48px) * var(--f));
+  font-weight: 400;
+  line-height: 1.06;
+}
+
+.bk-bloom .bk-bloom-career-timeline-about {
+  max-width: 34ch;
+  margin-top: 14px;
+  color: var(--b-soft);
+}
+
+.bk-bloom-career-timeline ol > li {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) 72px minmax(0, 1fr);
+  padding: 0;
+}
+
+.bk-bloom .bk-bloom-career-timeline-stem {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.bk-bloom .bk-bloom-career-timeline-stem > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bk-bloom .bk-bloom-career-timeline-stem > svg:first-child > path {
+  fill: none;
+  stroke: var(--p-stem);
+  stroke-width: 2.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.bk-bloom .bk-bloom-career-timeline-stem > svg:last-child {
+  position: absolute;
+  top: calc(-20px * var(--a) + 14px);
+  left: calc(50% - 36px * min(1.2, var(--a)));
+  width: calc(72px * min(1.2, var(--a)));
+  overflow: visible;
+}
+
+.bk-bloom .bk-bloom-career-timeline-dot {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: center;
+  width: 1px;
+  background-color: var(--b-edge);
+}
+
+.bk-bloom .bk-bloom-career-timeline-dot::before {
+  position: absolute;
+  top: 10px;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--b-ink);
+  border-radius: 5px;
+  content: "";
+}
+
+.bk-bloom .bk-bloom-career-timeline-when {
+  padding-top: 4px;
+  font-variant-numeric: lining-nums;
+  text-align: right;
+}
+
+.bk-bloom .bk-bloom-career-timeline-when > span {
+  display: block;
+  color: var(--b-soft);
+  font-size: calc(15px * var(--f));
+}
+
+.bk-bloom .bk-bloom-career-timeline-what {
+  min-width: 0;
+  padding: 0 0 calc(44px * var(--b-gap)) 14px;
+}
+
+.bk-bloom-career-timeline h3 {
+  font-size: calc(25px * var(--f));
+  line-height: 1.28;
+}
+
+.bk-bloom .bk-bloom-career-timeline-place {
+  font-weight: 550;
+}
+
+.bk-bloom .bk-bloom-career-timeline-what > div {
+  max-width: 58ch;
+  margin-top: 8px;
+}
+
+.bk-bloom-career-timeline summary {
+  width: fit-content;
+  margin-top: 8px;
+  color: var(--b-soft);
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.bk-bloom-career-timeline summary:hover {
+  color: var(--b-ink);
+}
+
+.bk-bloom-career-timeline details li {
+  position: relative;
+  max-width: 58ch;
+  padding: 5px 0 5px 18px;
+}
+
+.bk-bloom-career-timeline details li::before {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background-color: var(--b-ink);
+  content: "";
+}
+
+.bk-bloom .bk-bloom-career-timeline-link {
+  margin-top: 8px;
+}
+
+@container block (max-width: 860px) {
+  .bk-bloom .bk-bloom-career-timeline-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 24px;
+  }
+
+  .bk-bloom-career-timeline header {
+    position: static;
+  }
+}
+
+@container block (max-width: 620px) {
+  .bk-bloom .bk-bloom-career-timeline-in {
+    padding: calc(36px * var(--b-gap)) 16px;
+  }
+
+  .bk-bloom-career-timeline ol > li {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .bk-bloom-career-timeline :is(.bk-bloom-career-timeline-stem, .bk-bloom-career-timeline-dot) {
+    grid-row: 1 / 3;
+    grid-column: 1;
+  }
+
+  .bk-bloom-career-timeline .bk-bloom-career-timeline-when {
+    display: flex;
+    gap: 10px;
+    padding-left: 10px;
+    text-align: left;
+  }
+
+  .bk-bloom-career-timeline .bk-bloom-career-timeline-what {
+    grid-column: 2;
+    padding-left: 10px;
+  }
+}

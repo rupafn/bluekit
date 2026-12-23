@@ -43,7 +43,7 @@ The files go into your project, so you can change them. TypeScript and JavaScrip
 ## What's in it
 
 - **[Components](https://bluekit.dev/components).** 55 React components in 81 styles, from buttons to tables.
-- **[Blocks](https://bluekit.dev/blocks).** 20 whole sections, such as a login form, pricing, a cart and a chat. They're made from the components above and handle waiting, mistakes and small screens. You connect them to your own code.
+- **[Blocks](https://bluekit.dev/blocks).** 32 whole sections, such as a login form, pricing, a cart and a chat. They're made from the components above and handle waiting, mistakes and small screens. [Thirteen are in Bloom](https://bluekit.dev/bloom/blocks), with drawings that grow, open and count. You connect them to your own code.
 - **[Motion](https://bluekit.dev/motion).** 40 interactive animations that need only React, and advice on when to use none.
 - **[Bloom](https://bluekit.dev/bloom).** 20 more decorative components in eight aesthetics, with flowers drawn by hand.
 - **[Design intelligence](https://bluekit.dev/design).** 25 principles and 23 audit rules that help an agent choose a direction, then check its own work.
@@ -56,6 +56,7 @@ The files go into your project, so you can change them. TypeScript and JavaScrip
 ## Things to ask your agent
 
 - "Add a responsive login form to my application."
+- "Build a daily task tracker where flowers bloom when I complete tasks."
 - "Build a responsive account settings page."
 - "Improve my dashboard without changing what it does."
 - "Add a subtle water ripple to my homepage logo."

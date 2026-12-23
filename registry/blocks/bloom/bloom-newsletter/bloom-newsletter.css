@@ -1,12 +1,4 @@
-/* It follows BlueKit Bloom's variables, so it takes on whichever aesthetic the page has. */
-.bk-floral-newsletter {
-  --block-paper: var(--bloom-paper, light-dark(#FBF8F4, #241A20));
-  --block-primary: var(--bloom-accent, light-dark(#702D45, #E9A9B9));
-  --bloom-ink: var(--b-ink);
-  font-family: var(--bloom-body, inherit);
-}
-
-.bk-floral-newsletter-in {
+.bk-bloom .bk-bloom-newsletter-in {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
   gap: 24px 48px;
@@ -15,29 +7,27 @@
   padding-inline: 48px;
 }
 
-.bk-floral-newsletter-words {
+.bk-bloom .bk-bloom-newsletter-words {
   align-self: center;
   padding-block: calc(56px * var(--b-gap));
 }
 
-.bk-floral-newsletter h2 {
-  font-family: var(--bloom-display, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif);
-  font-size: clamp(34px, 5.4cqi, 56px);
-  font-stretch: 100%;
+.bk-bloom-newsletter h2 {
+  font-size: calc(clamp(34px, 5.4cqi, 56px) * var(--f));
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.04;
 }
 
-.bk-floral-newsletter-words > p {
+.bk-bloom .bk-bloom-newsletter-words > p {
   max-width: 44ch;
   margin-top: 16px;
   color: var(--b-soft);
-  font-size: 17px;
+  font-size: calc(17px * var(--f));
   line-height: 27px;
 }
 
-.bk-floral-newsletter form {
+.bk-bloom-newsletter form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
@@ -46,17 +36,17 @@
   margin-top: calc(28px * var(--b-gap));
 }
 
-.bk-floral-newsletter .bk-basic-input,
-.bk-floral-newsletter .bk-solid-button {
+.bk-bloom-newsletter .bk-basic-input,
+.bk-bloom-newsletter .bk-solid-button {
   min-height: 46px;
 }
 
 /* Level with the field, below its label. */
-.bk-floral-newsletter .bk-solid-button {
+.bk-bloom-newsletter .bk-solid-button {
   margin-top: 26px;
 }
 
-.bk-floral-newsletter-privacy {
+.bk-bloom .bk-bloom-newsletter-privacy {
   grid-column: 1 / -1;
   color: var(--b-soft);
   font-size: 14px;
@@ -64,34 +54,39 @@
 }
 
 /* The bed stands on the bottom edge of the block. */
-.bk-floral-newsletter svg {
+.bk-bloom-newsletter svg {
   align-self: end;
   width: 100%;
   max-height: 400px;
   overflow: visible;
 }
 
+/* With nothing drawn, the words have the whole page. */
+.bk-bloom[data-decoration="none"] .bk-bloom-newsletter-in {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @container block (max-width: 720px) {
-  .bk-floral-newsletter-in {
+  .bk-bloom .bk-bloom-newsletter-in {
     grid-template-columns: minmax(0, 1fr);
     padding-inline: 22px;
   }
 
-  .bk-floral-newsletter-words {
+  .bk-bloom .bk-bloom-newsletter-words {
     padding-block: calc(40px * var(--b-gap)) 0;
   }
 
-  .bk-floral-newsletter svg {
+  .bk-bloom-newsletter svg {
     max-height: 220px;
   }
 }
 
 @container block (max-width: 460px) {
-  .bk-floral-newsletter form {
+  .bk-bloom-newsletter form {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .bk-floral-newsletter .bk-solid-button {
+  .bk-bloom-newsletter .bk-solid-button {
     margin-top: 0;
   }
 }
