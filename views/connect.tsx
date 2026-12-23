@@ -30,16 +30,21 @@ export function Connect() {
 
       <h2 id="make-a-change">Make an edit</h2>
       <Steps>
+        <Step title="Ask your agent to watch">
+          <p>Say this once each time you start your agent:</p>
+          <Ask>Watch BlueKit.</Ask>
+          <p>It then waits for your changes, so choosing <strong>Send to agent</strong> is all you have to do. The panel says when your agent is watching.</p>
+        </Step>
         <Step title="Pick something"><p>Choose <strong>BlueKit</strong> at the bottom right of your app. Then click the button, alert or anything else you want to change.</p></Step>
         <Step title="Change it"><p><strong>Replace</strong> swaps it for a BlueKit component. <strong>Adjust</strong> changes the size, colour, corners or text of what's there. You see it on the page, but your code stays the same for now.</p></Step>
         <Step title="Send it">
-          <p>Choose <strong>Send to agent</strong>, then tell your agent:</p>
-          <Ask>Apply my BlueKit changes.</Ask>
-          <p>The panel says <strong>Done</strong> when the code is updated. To skip this message each time, say this once:</p>
-          <Ask>Watch BlueKit.</Ask>
-          <p>It then applies each change as you send it, until you tell it to stop.</p>
+          <p>Choose <strong>Send to agent</strong>. Your agent changes the code, and the panel says <strong>Done</strong>. If your agent asks to edit a file, allow it.</p>
         </Step>
       </Steps>
+      <p>While it watches, your agent is busy, and each wait uses a little of your plan. It stops after about ten quiet minutes, or when you press <code>Esc</code> or ask it to stop. Changes you send after that stay in the panel until you say it again.</p>
+      <p>If you'd rather send several changes and apply them together, don't ask it to watch. Send them all, then say:</p>
+      <Ask>Apply my BlueKit changes.</Ask>
+
 
         <h2 id="agent-tools">What your agent can do</h2>
         <dl className="props">
@@ -71,6 +76,7 @@ export function Connect() {
 
       <h2 id="connect-help">If something goes wrong</h2>
       <dl className="notes">
+        <div><dt>A change stays on “Waiting”</dt><dd>Your agent isn't watching. Say “Watch BlueKit” and it picks up what's waiting.</dd></div>
         <div><dt>There's no BlueKit button in your app</dt><dd>Check that your agent is running, then reload the page. If it still isn't there, <Link href="/docs/agents#agent-help">check the connection</Link>.</dd></div>
         <div><dt>The panel says BlueKit isn't running</dt><dd>Your agent starts it, so open your agent again in your project.</dd></div>
         <div><dt>It says the port is taken</dt><dd>Something else uses port 4747. Set <code>BLUEKIT_PORT</code> to another number, and change it in the script address too.</dd></div>

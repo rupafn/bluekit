@@ -48,13 +48,16 @@ export async function startServer() {
   console.log = console.info = console.debug = console.error;
   // Agents close stdin when they quit. Without this, the panel's server would keep the program running and hold its port.
   process.stdin.on("end", () => process.exit(0)).on("close", () => process.exit(0));
-  const ask = async <T = unknown>(path: string, body: object = {}): Promise<T> => {
+  const ask = async <T = unknown>(path: string, body: object = {}, signal?: AbortSignal): Promise<T> => {
     await ensureBridge(port, panel);
-    const response = await fetch(`http://127.0.0.1:${port}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const response = await fetch(`http://127.0.0.1:${port}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
     return data;
   };
+  /** Each empty wait costs the person a little of their agent's usage, so watching ends after about ten quiet minutes. */
+  let quiet = 0;
+  const QUIET_WAITS = 12;
   const tag = `<script src="http://localhost:${port}/bluekit.js" async></script>`;
 
   const mcp = new McpServer(
@@ -66,11 +69,13 @@ export async function startServer() {
     title: "Get changes",
     description: "Get the changes the person picked in BlueKit's visual editor, with the component files to add. Use it when they say to apply or watch their BlueKit changes. Set wait_seconds to wait for the next one.",
     inputSchema: { wait_seconds: z.number().min(0).max(50).default(0), language },
-  }, async ({ wait_seconds, language }) => {
+  }, async ({ wait_seconds, language }, { signal }) => {
     try {
-      const { changes } = await ask<{ changes: SavedChange[] }>("/agent/take", { wait: wait_seconds });
+      const { changes } = await ask<{ changes: SavedChange[] }>("/agent/take", { wait: wait_seconds }, signal);
+      quiet = changes.length || !wait_seconds ? 0 : quiet + 1;
+      if (quiet >= QUIET_WAITS) { quiet = 0; return text("Nothing has come for a while, so stop watching now. Tell the person that you've stopped, and that they can say “Watch BlueKit” to start again."); }
       if (!changes.length) return text(wait_seconds ? "No changes yet. Call get_changes again to keep watching." : "No changes are waiting. Ask the person to pick something in the BlueKit panel and choose Send to agent.");
-      return text(`${changes.map((change) => brief(change, language)).join("\n\n==========\n\n")}\n\nAfter each change, call finish_change with its number.`);
+      return text(`${changes.map((change) => brief(change, language)).join("\n\n==========\n\n")}\n\nAfter each change, call finish_change with its number.${wait_seconds ? " Then call get_changes with wait_seconds 50 again to keep watching." : " Then tell the person that they can say “Watch BlueKit” once, and you'll apply each change as they send it."}`);
     } catch (error) { return failed(error); }
   });
 
@@ -109,7 +114,7 @@ export async function startServer() {
     title: "Get setup",
     description: "Get the steps for adding BlueKit's visual editor to this app, for development only. Use it when someone says to set up BlueKit.",
     annotations: { readOnlyHint: true },
-  }, async () => text(`Load this script only in development:\n\n${tag}\n\nNext.js (app/layout.tsx, inside <body>):\n{process.env.NODE_ENV === "development" && ${tag.replace("></script>", " />")}}\n\nVite (index.html, inside <body>): add the script tag, and make sure it isn't in the production build.\n\nPlain HTML with no build step (end of <body>), so that it never loads on the live site:\n<script>if (/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("script"), { src: "http://localhost:${port}/bluekit.js" }));</script>\n\nThen reload the app. The panel opens from the BlueKit button at the bottom right.\n\nIt works with any React framework that runs in a browser: Next.js, Vite, React Router, Astro and others. It also works on plain HTML pages. The components use HTML and CSS, so don't add them to React Native screens.`));
+  }, async () => text(`If the app already has this script, don't add it again. Load it only in development:\n\n${tag}\n\nNext.js (app/layout.tsx, inside <body>):\n{process.env.NODE_ENV === "development" && ${tag.replace("></script>", " />")}}\n\nVite (index.html, inside <body>): add the script tag, and make sure it isn't in the production build.\n\nPlain HTML with no build step (end of <body>), so that it never loads on the live site:\n<script>if (/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("script"), { src: "http://localhost:${port}/bluekit.js" }));</script>\n\nThen reload the app. The panel opens from the BlueKit button at the bottom right.\n\nIt works with any React framework that runs in a browser: Next.js, Vite, React Router, Astro and others. It also works on plain HTML pages. The components use HTML and CSS, so don't add them to React Native screens.\n\nWhen the script is in, tell the person how to open the panel. Then offer to watch for their changes, so that choosing Send to agent is all they have to do. If they say yes, call get_changes with wait_seconds 50, apply what comes, and keep calling it until they stop you.`));
 
   const topics = ["all", ...skills.map((s) => s.path.match(/references\/(\w+)\.md/)?.[1]).filter((t) => t !== undefined)] as [string, ...string[]];
   mcp.registerTool("get_guidelines", {

@@ -12,6 +12,10 @@ export function createBridge(panel: string) {
   const waiting = new Set<() => void>();
   let nextId = 1;
   let agentSeen = 0;
+  /** When the agent last waited for changes, or worked on some it got that way. 0 means it isn't watching. */
+  let watchedAt = 0;
+  /** Between two waits and while it edits, the agent is still watching. After that long without a word, it has stopped. */
+  const isWatching = () => waiting.size > 0 || (watchedAt > 0 && Date.now() - watchedAt < (changes.some((c) => c.status === "working") ? 300_000 : 20_000));
 
   const publicList = (): BridgeStatus["changes"] => changes.map(({ id, status, summary, component, target }) => ({ id, status, summary, component, text: target.text, tag: target.tag }));
 
@@ -35,7 +39,7 @@ export function createBridge(panel: string) {
     }
 
     if (req.method === "GET" && (url.pathname === "/bluekit.js" || url.pathname === "/uiwise.js" /* the old name */)) return send(200, panel, "text/javascript");
-    if (req.method === "GET" && url.pathname === "/status") return send(200, { bluekit: true, agent: Date.now() - agentSeen < 90_000, listening: waiting.size > 0, changes: publicList() } satisfies BridgeStatus);
+    if (req.method === "GET" && url.pathname === "/status") return send(200, { bluekit: true, agent: Date.now() - agentSeen < 90_000, listening: isWatching(), changes: publicList() } satisfies BridgeStatus);
 
     if (req.method === "POST" && url.pathname === "/changes") {
       try {
@@ -61,13 +65,15 @@ export function createBridge(panel: string) {
         });
       }
       agentSeen = Date.now();
-      if (res.destroyed) return;
+      if (res.destroyed) { watchedAt = 0; return; } // The person stopped the agent. Whatever comes next stays in the queue.
+      if (wait) watchedAt = Date.now();
       const taken = ready();
       for (const change of taken) change.status = "working";
       return send(200, { changes: taken });
     }
     if (req.method === "POST" && url.pathname === "/agent/finish") {
       agentSeen = Date.now();
+      if (watchedAt) watchedAt = Date.now();
       const change = changes.find((c) => c.id === body.id);
       if (!change) return send(404, { error: `There is no change ${body.id}.` });
       change.status = body.done === false ? "failed" : "done";

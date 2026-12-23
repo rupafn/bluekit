@@ -324,6 +324,8 @@ function run() {
   .sent small { display: block; color: #52525B; font-size: 13px; }
   .foot { border-top: 1px solid #E4E4E7; padding: 12px 16px 14px; }
   .foot p { margin: 0 0 10px; color: #52525B; font-size: 13px; }
+  .say { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; padding: 3px 4px 3px 12px; background: #F4F4F5; border-radius: 8px; font-weight: 550; }
+  .say .quiet:hover { background: #E4E4E7; }
   .foot .row { display: flex; gap: 8px; }
   .main { flex: 1; border: 0; background: #18181B; color: #FFF; border-radius: 8px; padding: 9px 12px; cursor: pointer; font-weight: 560; }
   .main:hover { background: #3F3F46; }
@@ -373,7 +375,8 @@ function run() {
         h("button", { class: "quiet", type: "button", onclick: () => toggle(false) }, "Close")),
       h("div", { class: "scroll" }, picked ? editor() : emptyView(), sentView()),
       h("div", { class: "foot" },
-        h("p", { role: "status" }, sending || { off: "BlueKit isn't running. Start your agent, or run: bluekit bridge", ready: "BlueKit is running. Tell your agent: apply my BlueKit changes", agent: "Agent connected. Tell it: apply my BlueKit changes", listening: "Your agent is watching for changes." }[bridge]),
+        h("p", { role: "status" }, sending || status()),
+        !sending && (bridge === "ready" || bridge === "agent") && h("div", { class: "say" }, h("span", {}, WATCH), h("button", { class: "quiet", type: "button", onclick: copy }, copied ? "Copied" : "Copy")),
         h("div", { class: "row" },
           h("button", { class: "main", type: "button", disabled: !count || bridge === "off", onclick: send }, `Send to agent${count ? ` (${count})` : ""}`),
           count > 0 && h("button", { class: "quiet", type: "button", onclick: () => { [...drafts].forEach(discard); picked = null; render(); } }, "Discard"))),
@@ -381,6 +384,20 @@ function run() {
     const scroll = panel.querySelector(".scroll");
     if (scroll) scroll.scrollTop = at;
     refresh();
+  }
+  /** The one message that picks up what's waiting and everything sent after it. */
+  const WATCH = "Watch BlueKit.";
+  let copied = false;
+  function status() {
+    if (bridge === "off") return "BlueKit isn't running. Start your agent in this project.";
+    if (bridge === "listening") return "Your agent is watching. It applies each change when you send it.";
+    const count = sent.filter((c) => c.status === "waiting").length;
+    return count ? `${count === 1 ? "1 change is" : `${count} changes are`} waiting. To apply ${count === 1 ? "it" : "them"}, and each one you send after, tell your agent:` : "To have each change applied when you send it, tell your agent once:";
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(WATCH); } catch { return; }
+    copied = true; render();
+    setTimeout(() => { copied = false; render(); }, 2000);
   }
   const emptyView = () => h("div", { class: "empty" }, h("b", {}, "Click something in your app"), "Swap it for a component from the library, or change its size, colour and corners.");
   const sentView = () => sent.length > 0 && h("div", { class: "sent" }, sent.slice(-5).reverse().map((c) =>

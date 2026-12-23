@@ -77,3 +77,18 @@ test("every component has a JavaScript version without types", () => {
     assert.match(file.content, /export function \w+\(/);
   }
 });
+test("watching: shown between waits, and a stopped agent never swallows a change", async () => {
+  const server = createBridge(""); await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}`, change = { changes: [{ url: "http://localhost:3000/", target: { tag: "button", text: "Go", selector: "button" }, styles: { color: "red" } }] };
+  const post = (path: string, body: object, signal?: AbortSignal) => fetch(at + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal }).then((r) => r.json());
+  const status = () => fetch(`${at}/status`).then((r) => r.json()), soon = () => new Promise((r) => setTimeout(r, 80));
+  try {
+    assert.equal((await status()).listening, false);
+    await post("/agent/take", {}); assert.equal((await status()).listening, false); // Asking once isn't watching.
+    const stop = new AbortController(), wait = post("/agent/take", { wait: 5 }, stop.signal).catch(() => "stopped"); await soon(); assert.equal((await status()).listening, true);
+    stop.abort(); assert.equal(await wait, "stopped"); await soon(); assert.equal((await status()).listening, false);
+    const { ids } = await post("/changes", change); assert.equal((await status()).changes[0].status, "waiting"); // Still there for the next time.
+    const { changes } = await post("/agent/take", { wait: 5 }); assert.equal(changes[0].id, ids[0]); assert.equal((await status()).listening, true); // While it edits.
+    await post("/agent/finish", { id: ids[0], summary: "x" }); assert.equal((await status()).listening, true);
+  } finally { server.close(); server.closeAllConnections(); }
+});

@@ -125,13 +125,15 @@ export function DocsInstall() {
         <Step title="Open your app in the browser">
           <p>Start your app the way you usually do, such as <code>npm run dev</code>, in a second terminal window. Keep your agent open in the first. Then open the app, or reload it, and choose <strong>BlueKit</strong> at the bottom right.</p>
         </Step>
+        <Step title="Ask your agent to watch">
+          <p>Say this once each time you start your agent. It then waits for your changes, so you don't have to type anything else.</p>
+          <Ask>Watch BlueKit.</Ask>
+        </Step>
         <Step title="Click something and change it">
           <p><strong>Replace</strong> swaps it for a BlueKit component. <strong>Adjust</strong> changes its size, colour, corners or text. You see the change straight away, but your code stays the same for now.</p>
         </Step>
         <Step title="Send it to your agent">
-          <p>Choose <strong>Send to agent</strong> in the panel. Then tell your agent:</p>
-          <Ask>Apply my BlueKit changes.</Ask>
-          <p>The panel says <strong>Done</strong> when your code is updated.</p>
+          <p>Choose <strong>Send to agent</strong> in the panel. Your agent changes the code, and the panel says <strong>Done</strong>. If your agent asks to edit a file, allow it.</p>
         </Step>
       </Steps>
       <p>The <Link href="/docs/connect">visual edits guide</Link> shows how to add the panel yourself, and what to do if it doesn't appear.</p>

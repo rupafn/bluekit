@@ -81,7 +81,8 @@ Your agent decides for itself when to use a tool. Say "BlueKit" when you want to
 - "Build a responsive account settings page."
 - "Add a subtle water ripple to my homepage logo."
 - "Improve my dashboard without changing what it does."
-- "Apply my BlueKit changes." This applies what you picked in the visual editor.
+- "Watch BlueKit." Say it once, and each change you send from the visual editor is applied.
+- "Apply my BlueKit changes." This applies what you've sent so far, once.
 
 ## Settings
 

@@ -18,7 +18,7 @@ You need Node.js 22.6 or newer. You don't need to download this repository.
 1. In your app's folder, run `npx bluekitmcp init`. It asks which agents you use, shows every change, and writes nothing until you say yes. The [full guide](https://bluekit.dev/docs/agents) has steps for each one.
 2. In your app's project, tell your agent: "Set up BlueKit." It adds one script that only loads in development.
 3. Start your app, choose BlueKit at the bottom right, pick something and choose **Send to agent**.
-4. Tell your agent: "Apply my BlueKit changes." Or say "Watch BlueKit" once, and it keeps going.
+4. Tell your agent "Watch BlueKit" once, and it applies each change as you send it. Or say "Apply my BlueKit changes" to do it one time.
 
 It works with React apps in a browser, such as Next.js, Vite, React Router and Astro.
 

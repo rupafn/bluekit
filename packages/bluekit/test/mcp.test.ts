@@ -40,7 +40,7 @@ test("mcp: the tools that were there before still take and give the same", async
   assert.match(text, /border-radius: 4px/);
   assert.match(text, /Use Menu like this/);
   assert.match((await call("get_guidelines")).content[0].text, /BlueKit design skills/);
-  assert.match((await call("get_setup")).content[0].text, /bluekit\.js/);
+  const setup = (await call("get_setup")).content[0].text; assert.match(setup, /bluekit\.js/); assert.match(setup, /offer to watch/);
 });
 test("mcp: a component comes with its design guidance", async () => {
   const text: string = (await call("get_component", { id: "solid-button" })).content[0].text;
@@ -103,7 +103,7 @@ test("mcp: resources and prompts", async () => {
   assert.ok(uris.includes("bluekit://principles/wcag") && uris.includes("bluekit://visual-review"));
   const one = JSON.parse(((await client.readResource({ uri: "bluekit://principles/wcag" })).contents[0] as { text: string }).text);
   assert.equal(one.references[0].status, "verified");
-  assert.deepEqual((await client.listPrompts()).prompts.map((p) => p.name).sort(), ["build_page", "improve_page", "organise_project"]);
+  assert.deepEqual((await client.listPrompts()).prompts.map((p) => p.name).sort(), ["build_page", "improve_page", "organise_project", "watch"]);
   assert.match(JSON.stringify(await client.getPrompt({ name: "improve_page", arguments: { page: "src/App.tsx" } })), /Wait for my answer/);
 });
 test("mcp: long answers are shortened, and say so", async () => {
