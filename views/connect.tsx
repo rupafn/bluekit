@@ -1,37 +1,16 @@
 import { Code } from "../components/code";
 import { Ask, Docs, Step, Steps } from "./docs";
-import { ON_NPM, PACKAGE, PANEL_URL, REPO, RUN_MCP } from "../components/config";
-
-const [command, ...args] = RUN_MCP.split(" ");
-const json = JSON.stringify({ mcpServers: { bluekit: { command, args } } }, null, 2);
+import { PANEL_URL } from "../components/config";
+import { QuietLink as Link } from "../components/link";
 
 export function Connect() {
   return (
-    <Docs here="/docs/connect" title="Change your running app" lead="Connect BlueKit to your coding agent. You can then click things in your own app, change them in a side panel, and have your agent update the code."
+    <Docs here="/docs/connect" title="Change your running app" lead="Click things in your own app, change them in a side panel, and have your agent update the code."
       sections={[["set-it-up", "Set it up"], ["make-a-change", "Make a change"], ["agent-tools", "What your agent can do"], ["where-it-works", "Where it works"], ["connect-help", "If something goes wrong"]]}>
       <h2 id="set-it-up">Set it up</h2>
       <Steps>
-        {!ON_NPM && (
-        <Step title="Get BlueKit">
-          <p>BlueKit runs on your own computer. Download it once and install it. You need Node.js 22.6 or newer.</p>
-          <Code tabs={[{ name: "Terminal", code: `git clone ${REPO}.git bluekit\ncd bluekit\nnpm install\npwd` }]} />
-          <p>The last line prints the folder you're in. Use it in place of <code>/path/to/bluekit</code> in the next step.</p>
-        </Step>
-        )}
         <Step title="Connect your agent">
-          {ON_NPM ? (
-            <>
-              <p>In your own project's folder, run this. It finds the agent you use and adds BlueKit to its settings for this project. You need Node.js 22.6 or newer.</p>
-              <Code tabs={[{ name: "Terminal", code: `npx ${PACKAGE} init` }]} />
-              <p>It knows Claude Code, Codex, Cursor and VS Code. You can also connect one yourself:</p>
-            </>
-          ) : <p>Go to your own project's folder first, then run the command for your agent.</p>}
-          <Code tabs={[
-          { name: "Claude Code", code: `claude mcp add bluekit -- ${RUN_MCP}` },
-          { name: "Codex", code: `codex mcp add bluekit -- ${RUN_MCP}` },
-          { name: "Other agents", code: json },
-        ]} />
-          <p>Any agent that supports MCP can use it. For Grok Build and others, add the same command wherever that agent keeps its MCP servers.</p>
+          <p>If you haven't yet, <Link href="/docs/agents">connect BlueKit to Claude Code, Cursor, Codex or VS Code</Link>. One command does it.</p>
         </Step>
         <Step title="Add the panel to your app">
         <p>Start your agent in your project and ask:</p>
@@ -87,7 +66,7 @@ export function Connect() {
 
       <h2 id="connect-help">If something goes wrong</h2>
       <dl className="notes">
-        <div><dt>There's no BlueKit button in your app</dt><dd>Check that your agent is running, then reload the page. In Claude Code, type <code>/mcp</code> to see if bluekit is connected.</dd></div>
+        <div><dt>There's no BlueKit button in your app</dt><dd>Check that your agent is running, then reload the page. If it still isn't there, <Link href="/docs/agents#agent-help">check the connection</Link>.</dd></div>
         <div><dt>The panel says BlueKit isn't running</dt><dd>Your agent starts it, so open your agent again in your project.</dd></div>
         <div><dt>It says the port is taken</dt><dd>Something else uses port 4747. Set <code>BLUEKIT_PORT</code> to another number, and change it in the script address too.</dd></div>
       </dl>

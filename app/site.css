@@ -155,6 +155,14 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .doc > ul:not(.ways) { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 6px; }
 .doc .ask p { margin: 0; }
 .doc .notes { margin-bottom: 20px; }
+/* The Tabs component has its own light colours. Here it takes the site's, so it works in dark mode too. */
+.agents.bk-tabs { color: var(--ink); }
+.agents .bk-tabs-list { border-bottom-color: var(--line); }
+.agents .bk-tabs-list > button:not([aria-selected="true"], :hover) { color: var(--soft); }
+.agents.bk-tabs :is(button, .bk-tabs-panel):focus-visible { outline-color: var(--ink); }
+.agents .bk-tabs-panel { padding-top: 6px; }
+.doc .props + p { margin-top: 18px; }
+.doc .agent h3 { font-size: 19px; line-height: 28px; margin: 28px 0 8px; }
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 .steps > li { counter-increment: step; position: relative; padding: 0 0 26px 52px; }
 .steps > li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 8px; font-weight: 600; font-size: 15px; }
@@ -376,6 +384,7 @@ fieldset .tick::first-letter { text-transform: uppercase; }
   .page { padding: 32px 20px 72px; }
 }
 @media (max-width: 640px) {
+  .agents .bk-tabs-list { flex-wrap: wrap; gap: 0 20px; }
   .steps > li { padding-left: 0; }
   .steps > li::after { display: none; }
   .steps > li::before { position: static; margin-bottom: 10px; }

@@ -10,6 +10,7 @@ const pages = [
   ["/docs", "Start here"],
   ["/docs/install", "Install with shadcn"],
   ["/docs/skills", "Teach your agent"],
+  ["/docs/agents", "Connect your agent"],
   ["/docs/connect", "Change your running app"],
 ] as const;
 
@@ -48,15 +49,15 @@ export function DocsHome() {
         </li>
         <li>
           <h2><Link href="/design">Get design and project advice</Link></h2>
-          <p>Once BlueKit is connected, your agent can also plan a page, check it, and review how your project is organised.</p>
+          <p>Once you <Link href="/docs/agents">connect your agent</Link>, it can also plan a page, check it, and review how your project is organised.</p>
           <p className="time">Best if you build with an agent every day.</p>
         </li>
       </ul>
       <h2>What you need</h2>
       <ul>
-        <li><a href="https://nodejs.org">Node.js</a> 20 or newer. Check with <code>node -v</code>.</li>
+        <li><a href="https://nodejs.org">Node.js</a> 22.6 or newer. Check with <code>node -v</code>.</li>
         <li>A React app that runs in a browser, such as Next.js or Vite. TypeScript or JavaScript both work.</li>
-        <li>For the other ways, a coding agent such as Claude Code or Codex.</li>
+        <li>For the other ways, a coding agent such as Claude Code, Cursor or Codex. <Link href="/docs/agents">Connect it</Link> once.</li>
       </ul>
       <p>BlueKit doesn't work in React Native screens, because its components use HTML and CSS.</p>
     </Docs>
@@ -189,7 +190,7 @@ export function DocsSkills() {
       <h2 id="always-on">Make them always on</h2>
       <p>Agents decide for themselves when to open a skill. To make sure they use this one, add a line to the file your agent reads at the start of every chat. For Claude Code that's <code>CLAUDE.md</code>. For Codex, Cursor and most others it's <code>AGENTS.md</code>.</p>
       <SiteCode tabs={[{ name: "CLAUDE.md or AGENTS.md", code: `Before you build or change a page, screen or component, use the bluekit skill.\nCheck your work against its checklist before you say you're done.` }]} />
-      <p>If you <Link href="/docs/connect">connect BlueKit to your agent</Link>, it can also get the same rules through the connection, without these files.</p>
+      <p>If you <Link href="/docs/agents">connect BlueKit to your agent</Link>, it can also get the same rules through the connection, without these files.</p>
 
       <h2 id="update-them">Update them</h2>
       <p>Run the same command again. If you changed a BlueKit file yourself, shadcn asks before it replaces it. Your <code>brand.md</code> is never touched, so keep your own rules there.</p>

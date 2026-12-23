@@ -27,7 +27,7 @@ export function DesignHome() {
         <li><h2><Link href="/design/principles">Look up the reason</Link></h2><p>{principles.length} principles, with how strong the evidence is and where each one stops being useful.</p></li>
       </ul>
       <h2 id="just-ask">Just ask</h2>
-      <p>First <Link href="/docs/connect">connect BlueKit to your agent</Link>. Then use your own words. You don't need to know the names of tools.</p>
+      <p>First <Link href="/docs/agents">connect BlueKit to your agent</Link>. Then use your own words. You don't need to know the names of tools.</p>
       <Ask>Build a responsive account settings page. People need to edit their details, change their password and manage notifications.</Ask>
       <Ask>Improve my dashboard without changing what it does. Show me the plan first.</Ask>
       <Ask>Review this page. If it's already good, say so.</Ask>

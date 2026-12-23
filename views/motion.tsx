@@ -42,7 +42,7 @@ export function MotionHome() {
           <div>
             <h2>Install one</h2><p>Each animation comes on its own, with the small files it shares. React is the only thing it needs.</p>
             <SiteCode tabs={[{ name: "Install", code: `npx shadcn@latest add "{site}/r/masked-text-reveal.json"` }]} />
-            <h2>Ask your agent</h2><p>Motion is part of the BlueKit MCP server, so there&apos;s nothing extra to set up. If you haven&apos;t yet, <Link href="/docs/connect">connect your agent</Link> first.</p>
+            <h2>Ask your agent</h2><p>Motion is part of the BlueKit MCP server, so there&apos;s nothing extra to set up. If you haven&apos;t yet, <Link href="/docs/agents">connect your agent</Link> first.</p>
             <div className="mo-asks">{Object.values(ASK).map((line) => <div className="ask" key={line}><p>{line}</p><CopyAction text={line}>Copy</CopyAction></div>)}</div>
           </div>
         </section>

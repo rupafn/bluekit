@@ -1,11 +1,9 @@
 {
   "mcpServers": {
     "bluekit": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "bluekitmcp"
-      ]
+      "command": "node",
+      "args": ["/Users/rupafn/Desktop/dev/claude-projects/bluekit/packages/bluekit/bin/bluekit.mjs"],
+      "type": "stdio"
     }
   }
 }

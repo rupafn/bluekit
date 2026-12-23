@@ -15,7 +15,7 @@ Everything runs on your computer. There's no account, API key or extra AI servic
 
 You need Node.js 22.6 or newer. You don't need to download this repository.
 
-1. In your app's folder, run `npx bluekitmcp init`. It connects BlueKit to Claude Code, Codex, Cursor or VS Code. For another agent, add the command `npx -y bluekitmcp` to its MCP servers.
+1. In your app's folder, run `npx bluekitmcp init`. It asks which agents you use, shows every change, and writes nothing until you say yes. See [Connect your agent](#connect-your-agent).
 2. In your app's project, tell your agent: "Set up BlueKit." It adds one script that only loads in development.
 3. Start your app, choose BlueKit at the bottom right, pick something and choose **Send to agent**.
 4. Tell your agent: "Apply my BlueKit changes." Or say "Watch BlueKit" once, and it keeps going.
@@ -25,6 +25,24 @@ It works with React apps in a browser, such as Next.js, Vite, React Router and A
 **You don't need TypeScript.** BlueKit is written in TypeScript, but every component also comes as plain JavaScript. If your project has no `tsconfig.json`, your agent gets `.jsx` files. The shadcn CLI does the same when `components.json` has `"tsx": false`.
 
 The components are HTML and CSS, so they don't work in React Native screens.
+
+## Connect your agent
+
+`npx bluekitmcp init` knows these. The project's own file is the default. Your personal file only changes with `--scope user`.
+
+| Agent | Word for `--client` | Project file | Personal file | Checked against |
+| --- | --- | --- | --- | --- |
+| Claude Code | `claude` | `.mcp.json` | `~/.claude.json` | [Claude Code guide](https://code.claude.com/docs/en/mcp-quickstart) |
+| Cursor and Grok Build | `cursor` | `.cursor/mcp.json` | `~/.cursor/mcp.json` | [Grok Build guide](https://docs.grok.com/build/agents-window/mcp.md), where Cursor's now leads |
+| Codex | `codex` | `.codex/config.toml` | `~/.codex/config.toml` | [Codex guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) |
+| VS Code and GitHub Copilot | `vscode` | `.mcp.json` | `~/.copilot/mcp-config.json` | [VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) |
+
+- `--dry-run` shows the changes and stops. `--yes` writes without asking, for scripts. `--folder` uses a folder you name.
+- It only adds or updates the entry called `bluekit`. Before writing, it reads its own result again and stops if anything else differs.
+- It leaves a file alone if it's broken, if a different server is already called `bluekit`, or if a project's file is a link to somewhere outside the project.
+- Run from a download instead of npm, it connects that copy by its path.
+
+If an agent changes its format, update `packages/bluekit/src/clients.ts`. The website's guide takes its examples from the same file.
 
 ## Design and project advice
 
@@ -117,6 +135,8 @@ The website opens at http://localhost:3000. `npm install` also compiles the MCP 
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
 | `packages/bluekit/src/cli.ts`, `init.ts` | The commands, and the one that connects a project to an agent |
+| `packages/bluekit/src/clients.ts` | Each agent's files and what they look like |
+| `packages/bluekit/src/config-edit.ts` | Adds BlueKit to a settings file without touching the rest |
 | `packages/bluekit/src/server.ts` | The MCP server |
 | `packages/bluekit/src/tools.ts` | The design and project tools |
 | `packages/bluekit/src/workspace.ts` | The only code that reads project files |

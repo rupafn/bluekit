@@ -44,6 +44,8 @@
   "devDependencies": {
     "@babel/parser": "^7.29.21",
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.9.1",
     "zod": "^4.6.7"
   }
 }

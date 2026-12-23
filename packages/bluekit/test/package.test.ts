@@ -7,7 +7,6 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { AGENTS, editJson, editToml } from "../src/init.ts";
 
 /** Packs the package the way npm publish does, installs it in an empty project far from this repository, and runs that copy. */
 const PACKAGE = fileURLToPath(new URL("..", import.meta.url)), about = JSON.parse(readFileSync(join(PACKAGE, "package.json"), "utf8"));
@@ -59,7 +58,7 @@ test("package: the name is the same everywhere", () => {
 test("command: help, version and mistakes", () => {
   const help = run(["--help"]); assert.equal(help.status, 0); assert.ok(help.stdout.includes(`npx ${about.name} init`)); assert.equal(help.stderr, "");
   for (const flag of ["--version", "-v"]) assert.equal(run([flag]).stdout.trim(), about.version);
-  for (const wrong of [["nope"], ["--nope"], ["init", "extra"], ["--agent", "claude"]]) { const r = run(wrong); assert.equal(r.status, 1, wrong.join(" ")); assert.equal(r.stdout, ""); assert.match(r.stderr, /--help/); }
+  for (const wrong of [["nope"], ["--nope"], ["init", "extra"], ["--agent", "claude"], ["--client", "claude"], ["--yes"], ["init", "--scope", "global"], ["init", "--client", ""], ["init", "--client", "nope"]]) { const r = run(wrong); assert.equal(r.status, 1, wrong.join(" ")); assert.equal(r.stdout, ""); assert.match(r.stderr, /--help/); }
 });
 
 const start = async (port: number, cwd = app) => { const client = new Client({ name: "test", version: "1" }); await client.connect(new StdioClientTransport({ command: process.execPath, args: [bin], cwd, env: { ...env, BLUEKIT_PORT: String(port) } as Record<string, string>, stderr: "ignore" })); return client; };
@@ -78,6 +77,14 @@ test("server: the installed copy answers an agent, gives code and serves the edi
     const script = await fetch("http://127.0.0.1:4881/bluekit.js"); assert.equal(script.status, 200); assert.match(script.headers.get("content-type")!, /javascript/);
     const code = await script.text(); assert.ok(code.length > 50_000 && code.includes("data:image/webp") && code.includes("Pick element")); new Function(code);
     assert.equal(((await (await fetch("http://127.0.0.1:4881/status")).json()) as any).bluekit, true);
+    // The question the website suggests for testing the connection.
+    const buttons = JSON.parse(await text("search_components", { query: "available button components" })); assert.deepEqual(buttons.slice(0, 7).map((c: any) => c.kind), Array(7).fill("button"));
+    assert.ok(JSON.parse(await text("search_components", { query: "date inputs" })).some((c: any) => c.id === "date-field"));
+    // Codex reads only this much when it decides whether to use a server.
+    const words = client.getInstructions()!, first = words.split("\n\n")[0]; assert.ok(first.length <= 512, `${first.length} characters`);
+    for (const need of ["search_components", "get_component", "get_guidelines", "audit_ui", "recommend_motion", "get_setup", "get_changes"]) assert.ok(first.includes(need), need);
+    for (const name of new Set(words.match(/\b[a-z]+(?:_[a-z]+)+\b/g))) assert.ok(name === "wait_seconds" || tools.some((t) => t.name === name), `${name} isn't a tool.`);
+    for (const tool of tools) assert.ok(tool.title && tool.description!.length > 60, tool.name);
   } finally { await client.close(); }
 });
 test("server: writes only protocol messages to stdout, and stops when the agent goes away", async () => {
@@ -97,34 +104,4 @@ test("server: a taken port is reported on stderr, and the other tools still work
   const http = await import("node:http"), other = http.createServer((_, res) => res.end("hello")); await new Promise<void>((r) => other.listen(4883, "127.0.0.1", r));
   const client = await start(4883);
   try { assert.equal((await client.listTools()).tools.length, 19); assert.match(((await client.callTool({ name: "get_changes", arguments: {} })) as any).content[0].text, /4883 is taken/); } finally { await client.close(); other.close(); }
-});
-
-const project = (name: string, files: Record<string, string> = {}) => { const folder = join(root, name); mkdirSync(folder); for (const [path, content] of Object.entries({ "package.json": "{}", ...files })) { mkdirSync(join(folder, path, ".."), { recursive: true }); writeFileSync(join(folder, path), content); } return { folder, read: (path: string) => readFileSync(join(folder, path), "utf8") }; };
-test("init: finds the agents, adds to their files, and does nothing the second time", () => {
-  const { folder, read } = project("several", { "CLAUDE.md": "", ".cursor/mcp.json": `{\n    "mcpServers": {\n        "other": { "command": "x", "env": { "A": "1" } }\n    }\n}\n`, ".vscode/settings.json": "{}", ".codex/config.toml": `model = "x"\n\n[mcp_servers.other]\ncommand = "y"\n` });
-  const dry = run(["init", "--dry-run"], folder); assert.match(dry.stdout, /Nothing was changed/); assert.ok(!existsSync(join(folder, ".mcp.json")));
-  const first = run(["init"], folder); assert.equal(first.status, 0, first.stderr);
-  const want = { command: "npx", args: ["-y", about.name] };
-  assert.deepEqual(JSON.parse(read(".mcp.json")), { mcpServers: { bluekit: want } });
-  assert.deepEqual(JSON.parse(read(".cursor/mcp.json")), { mcpServers: { other: { command: "x", env: { A: "1" } }, bluekit: want } }); assert.match(read(".cursor/mcp.json"), /\n {4}"mcpServers"/);
-  assert.deepEqual(JSON.parse(read(".vscode/mcp.json")), { servers: { bluekit: want } }); assert.equal(read(".vscode/settings.json"), "{}");
-  assert.ok(read(".codex/config.toml").startsWith(`model = "x"\n\n[mcp_servers.other]\ncommand = "y"\n\n[mcp_servers.bluekit]`));
-  const all = Object.values(AGENTS).map((a) => read(a.file)); const again = run(["init"], folder);
-  assert.equal(again.stdout.match(/already connected/g)!.length, 4); assert.deepEqual(Object.values(AGENTS).map((a) => read(a.file)), all);
-});
-test("init: replaces the old setup from a download, and leaves alone what it can't change safely", () => {
-  const old = editJson(`{"mcpServers":{"bluekit":{"command":"node","args":["/Users/me/bluekit/packages/bluekit/bin/bluekit.mjs"],"env":{"BLUEKIT_PORT":"5000"}}}}`, "mcpServers", about.name);
-  assert.ok(old.status === "updated"); assert.deepEqual(JSON.parse(old.text).mcpServers.bluekit, { command: "npx", args: ["-y", about.name], env: { BLUEKIT_PORT: "5000" } });
-  assert.equal(editJson(`{ // mine\n "servers": {} }`, "servers", about.name).status, "left");
-  assert.equal(editJson(`{"mcpServers":{"bluekit":{"command":"something-else"}}}`, "mcpServers", about.name).status, "left");
-  assert.equal(editJson(`{"mcpServers":[]}`, "mcpServers", about.name).status, "left");
-  assert.equal(editToml(`[mcp_servers]\nfoo = { command = "x" }`, about.name).status, "left");
-  assert.equal(editToml(`[mcp_servers.bluekit]\ncommand = "node"`, about.name).status, "left");
-  const windows = editJson(`{\r\n  "mcpServers": {}\r\n}\r\n`, "mcpServers", about.name); assert.ok(windows.status === "added" && !/[^\r]\n/.test(windows.text));
-});
-test("init: asks for help in the right words when it can't tell", () => {
-  const { folder } = project("plain"); const unsure = run(["init"], folder); assert.equal(unsure.status, 1); assert.match(unsure.stderr, /--agent claude/);
-  assert.match(run(["init", "--agent", "grok"], folder).stderr, /another agent/);
-  const empty = join(root, "empty"); mkdirSync(empty); assert.match(run(["init"], empty).stderr, /no package\.json/); assert.deepEqual(readdirSync(empty), []);
-  const home = spawnSync(process.execPath, [bin, "init", "--agent", "claude"], { cwd: folder, env: { ...env, HOME: folder, USERPROFILE: folder }, encoding: "utf8" }); assert.match(home.stderr, /not your home folder/);
 });

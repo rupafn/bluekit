@@ -1,81 +1,159 @@
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, parse } from "node:path";
+import { basename, dirname, join, parse, relative, resolve, sep } from "node:path";
 import { createInterface } from "node:readline/promises";
+import { claudeUserFile, client, clientIds, type ClientId, type Place, type Scope } from "./clients.ts";
+import { currentEntry, editConfig, isCurrent, snippet, startsBlueKit, type Edit, type Run } from "./config-edit.ts";
 
-type Agent = { title: string; file: string; /** Any of these means the project already uses it. */ signs: string[]; key?: "mcpServers" | "servers"; next: string };
-/** Each agent's own settings file inside a project. */
-export const AGENTS = {
-  claude: { title: "Claude Code", file: ".mcp.json", signs: [".mcp.json", ".claude", "CLAUDE.md"], key: "mcpServers", next: "Start claude in this folder and approve bluekit when it asks." },
-  codex: { title: "Codex", file: ".codex/config.toml", signs: [".codex"], next: "Codex reads this file only in projects you trust." },
-  cursor: { title: "Cursor", file: ".cursor/mcp.json", signs: [".cursor"], key: "mcpServers", next: "Turn bluekit on in Cursor's MCP settings if it's off." },
-  vscode: { title: "VS Code", file: ".vscode/mcp.json", signs: [".vscode"], key: "servers", next: "Open .vscode/mcp.json and choose Start above bluekit." },
-} satisfies Record<string, Agent>;
-export type AgentId = keyof typeof AGENTS;
+type Choice = ClientId | "other";
+export type InitOptions = { name: string; cwd: string; run: Run; clients?: Choice[]; scope?: Scope; folder?: string; dryRun?: boolean; yes?: boolean };
+type Plan = { ids: ClientId[]; path: string; place: Place; before: string | null; edit: Edit };
 
-export type Edit = { status: "added" | "updated" | "same"; text: string } | { status: "left"; why: string };
-type Entry = { command?: unknown; args?: unknown; [key: string]: unknown };
+const isInside = (path: string, folder: string) => path === folder || path.startsWith(folder.endsWith(sep) ? folder : folder + sep);
+const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : null);
+const real = (path: string): string => (existsSync(path) ? realpathSync(path) : join(dirname(path) === path ? path : real(dirname(path)), basename(path)));
+const isHome = (folder: string) => folder === parse(folder).root || folder === real(homedir());
 
-/** Whether an entry was written by an earlier BlueKit setup, so it's safe to replace. */
-const isOurs = (entry: Entry, name: string) => Array.isArray(entry.args) && entry.args.some((a) => typeof a === "string" && (a === name || a.startsWith(`${name}@`) || /[\\/]bluekit[\\/]bin[\\/]bluekit\.mjs$/.test(a)));
-
-/** Adds BlueKit to a JSON settings file and keeps everything else in it. */
-export function editJson(before: string | null, key: "mcpServers" | "servers", name: string): Edit {
-  const start = { command: "npx", args: ["-y", name] };
-  let data: Record<string, any> = {};
-  if (before?.trim()) {
-    try { data = JSON.parse(before.replace(/^\uFEFF/, "")); } catch { return { status: "left", why: "It has comments or isn't plain JSON, so BlueKit didn't touch it." }; }
-    if (typeof data !== "object" || !data || Array.isArray(data) || (data[key] !== undefined && (typeof data[key] !== "object" || !data[key] || Array.isArray(data[key])))) return { status: "left", why: `Its ${key} isn't what BlueKit expected.` };
+/** Finds the project someone is in: the repository, or the nearest folder with a package.json. Agents look in the same place. */
+export function findProject(cwd: string): { folder: string; /** The package they stood in, if the project is bigger than that. */ part?: string } | null {
+  let repo: string | undefined, pack: string | undefined;
+  for (let at = realpathSync(cwd); !isHome(at) && !repo; at = dirname(at)) {
+    if (!pack && existsSync(join(at, "package.json"))) pack = at;
+    if (existsSync(join(at, ".git"))) repo = at;
   }
-  const now: Entry | undefined = data[key]?.bluekit;
-  if (now && !isOurs(now, name)) return { status: "left", why: "It already has a different server called bluekit." };
-  if (now?.command === start.command && JSON.stringify(now.args) === JSON.stringify(start.args)) return { status: "same", text: before! };
-  data[key] = { ...data[key], bluekit: { ...now, ...start } };
-  const indent = before?.match(/\n([ \t]+)"/)?.[1] ?? "  ", line = before?.includes("\r\n") ? "\r\n" : "\n";
-  return { status: now ? "updated" : "added", text: (JSON.stringify(data, null, indent) + "\n").replaceAll("\n", line) };
+  const folder = repo ?? pack;
+  return folder ? { folder, part: pack && pack !== folder ? pack : undefined } : null;
 }
-/** The same for Codex. It only ever adds to the end, so nothing already there can break. */
-export function editToml(before: string | null, name: string): Edit {
-  const block = tomlBlock(name), text = before ?? "", line = text.includes("\r\n") ? "\r\n" : "\n";
-  if (/^\s*\[\s*mcp_servers\s*\.\s*["']?bluekit["']?\s*\]/m.test(text)) return text.includes(JSON.stringify(name)) ? { status: "same", text } : { status: "left", why: "It already has a server called bluekit. Replace it with this:" };
-  if (/^\s*mcp_servers\s*[=.]|^\s*\[\s*mcp_servers\s*\]/m.test(text)) return { status: "left", why: "It lists servers in a way BlueKit can't add to safely." };
-  return { status: "added", text: `${text.trimEnd()}${text.trim() ? line.repeat(2) : ""}${block.replaceAll("\n", line)}${line}` };
-}
-const tomlBlock = (name: string) => `[mcp_servers.bluekit]\ncommand = "npx"\nargs = ["-y", ${JSON.stringify(name)}]\n# The first start downloads BlueKit.\nstartup_timeout_sec = 60`;
-/** What to paste by hand. */
-const snippet = (id: AgentId, name: string) => { const agent: Agent = AGENTS[id]; return agent.key ? JSON.stringify({ [agent.key]: { bluekit: { command: "npx", args: ["-y", name] } } }, null, 2) : tomlBlock(name); };
 
-async function choose(): Promise<AgentId[]> {
-  const ids = Object.keys(AGENTS) as AgentId[], ask = createInterface({ input: process.stdin, output: process.stdout });
-  console.log(`Which agent do you use?\n${ids.map((id, i) => `  ${i + 1}  ${AGENTS[id].title}`).join("\n")}`);
+export class Stopped extends Error {}
+/** Asks in the terminal. Ctrl+C stops everything before anything is written. */
+function terminal() {
+  const lines = createInterface({ input: process.stdin, output: process.stdout });
+  const closed = new Promise<never>((_, stop) => lines.once("close", () => stop(new Stopped("Stopped. Nothing was changed."))));
+  closed.catch(() => {});
+  const ask = (question: string) => Promise.race([lines.question(question), closed]);
+  return {
+    /** Shows a numbered list and gives back the chosen positions. */
+    async pick(title: string, options: string[], first: number[], several: boolean) {
+      console.log(`${title}\n${options.map((o, i) => `  ${i + 1}  ${o}`).join("\n")}`);
+      const hint = `${several ? "Type one or more numbers, such as 1, 3." : "Type a number."}${first.length ? ` Press Enter for ${first.map((i) => i + 1).join(", ")}.` : ""} `;
+      for (;;) {
+        const typed = (await ask(hint)).split(/[\s,]+/).filter(Boolean).map((n) => Number(n) - 1), chosen = typed.length ? [...new Set(typed)] : first;
+        if (chosen.length && chosen.every((i) => i in options) && (several || chosen.length === 1)) { console.log(); return chosen; }
+        console.log(`Use ${several ? "numbers" : "one number"} from 1 to ${options.length}.`);
+      }
+    },
+    async yes(question: string) { for (;;) { const answer = (await ask(`${question} (y/n) `)).trim().toLowerCase(); if (/^(y|yes)$/.test(answer)) return true; if (/^(n|no)$/.test(answer)) return false; } },
+    close: () => lines.close(),
+  };
+}
+
+/** Swaps the whole file in one step, so a crash can't leave half of it. It keeps the file's permissions. */
+function write(path: string, text: string, isPrivate: boolean) {
+  mkdirSync(dirname(path), { recursive: true });
+  const target = real(path), temporary = join(dirname(target), `.${basename(target)}.bluekit-${process.pid}`);
   try {
-    const answer = await ask.question("Type a number, or several with commas: ");
-    const chosen = answer.split(/[\s,]+/).filter(Boolean).map((n) => ids[Number(n) - 1]);
-    if (!chosen.length || chosen.includes(undefined as never)) throw new Error("That isn't one of the numbers.");
-    return [...new Set(chosen)];
-  } finally { ask.close(); }
+    writeFileSync(temporary, text, { flag: "wx", mode: existsSync(target) ? statSync(target).mode & 0o777 : isPrivate ? 0o600 : 0o644 });
+    renameSync(temporary, target);
+  } finally { rmSync(temporary, { force: true }); }
 }
 
-/** Connects the project in a folder to one or more agents. */
-export async function init({ name, folder, agents, dryRun = false }: { name: string; folder: string; agents?: AgentId[]; dryRun?: boolean }) {
-  const real = realpathSync(folder), ids = Object.keys(AGENTS) as AgentId[];
-  if (real === parse(real).root || real === realpathSync(homedir())) throw new Error("Run this in your project's folder, not your home folder.");
-  for (const id of agents ?? []) if (!ids.includes(id)) throw new Error(`BlueKit can't set up ${id} by itself. It knows ${ids.join(", ")}. For another agent, add this command wherever it keeps its MCP servers: npx -y ${name}`);
-  const found = ids.filter((id) => AGENTS[id].signs.some((sign) => existsSync(join(folder, sign))));
-  if (!agents?.length && !found.length && !existsSync(join(folder, "package.json"))) throw new Error("There's no package.json here. Run this in your project's folder.");
-  const chosen = agents?.length ? [...new Set(agents)] : found.length ? found : process.stdin.isTTY ? await choose() : null;
-  if (!chosen) throw new Error(`BlueKit couldn't tell which agent you use. Name it, such as: npx ${name} init --agent claude`);
+/** Connects a project, or all of someone's projects, to their coding agents. Nothing is written until they've seen it and agreed. */
+export async function init({ name, cwd, run, clients, scope, folder: given, dryRun = false, yes = false }: InitOptions) {
+  const start = given ? resolve(cwd, given) : cwd;
+  if (!existsSync(start) || !statSync(start).isDirectory()) throw new Error(`There's no folder at ${start}.`);
+  const project = given ? { folder: realpathSync(start), part: undefined } : findProject(start), wide = scope === "user";
+  if (!wide && project && isHome(project.folder)) throw new Error("Choose your project's folder, not your home folder.");
+  if (!wide && !project) throw new Error("There's no project here. Go to your project's folder, the one with package.json, and run this again. If your project has neither package.json nor Git, add --folder .");
+  const folder = project?.folder ?? realpathSync(start);
+  const show = (path: string, scope: Scope) => (scope === "project" ? relative(folder, path).split(sep).join("/") : isInside(path, homedir()) ? join("~", relative(homedir(), path)) : path);
 
-  let left = 0;
-  for (const id of chosen) {
-    const agent: Agent = AGENTS[id], path = join(folder, agent.file), before = existsSync(path) ? readFileSync(path, "utf8") : null;
-    const edit = agent.key ? editJson(before, agent.key, name) : editToml(before, name);
-    if (edit.status === "left") { left++; console.log(`${agent.title}: ${agent.file} wasn't changed. ${edit.why}\n\n${snippet(id, name)}\n`); continue; }
-    if (edit.status === "same") { console.log(`${agent.title}: already connected in ${agent.file}.`); continue; }
-    if (!dryRun) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, edit.text); }
-    console.log(`${agent.title}: ${dryRun ? "would be " : ""}${edit.status} in ${agent.file}.${dryRun ? "" : ` ${agent.next}`}`);
-  }
-  if (dryRun) return console.log("\nNothing was changed.");
-  if (left) process.exitCode = 1;
-  console.log(`\nNext, tell your agent: "Set up BlueKit in this project."\nIt adds the visual editor to your app, only for development.`);
+  const canAsk = Boolean(process.stdin.isTTY && process.stdout.isTTY) && !yes, talk = canAsk ? terminal() : null;
+  try {
+    // Who: agents this project already uses, or else the ones on this computer.
+    const here = project ? clientIds.filter((id) => [...client(id).signs, ...(id === "claude" ? [".mcp.json"] : [])].some((sign) => existsSync(join(folder, sign)))) : [];
+    const installed = clientIds.filter((id) => client(id).installed().some((path) => existsSync(path))), found = here.length ? here : installed;
+    if (project) console.log(`Project: ${folder}${project.part ? `\nThis is the whole repository. For only ${relative(folder, project.part)}, add --folder ${relative(cwd, project.part) || "."}` : ""}\n`);
+    let chosen: Choice[] | undefined = clients;
+    if (!chosen && talk) {
+      const list = [...clientIds.map((id) => `${client(id).title.padEnd(28)}${here.includes(id) ? "used in this project" : installed.includes(id) ? "on this computer" : ""}`.trimEnd()), "Another agent               shows what to paste"];
+      chosen = (await talk.pick("Which coding agents do you want to connect?", list, found.map((id) => clientIds.indexOf(id)), true)).map((i) => clientIds[i] ?? "other");
+    }
+    // Without someone to ask, only this project's own signs count. What's on the computer is a guess.
+    chosen ??= here;
+    if (!chosen.length) throw new Error(`BlueKit couldn't tell which agent you use. Name it, such as: npx ${name} init --client claude`);
+
+    const ids = chosen.filter((id) => id !== "other"), local = run.command !== "npx";
+    if (chosen.includes("other")) console.log(`For another agent, add this wherever it keeps its MCP servers:\n\n${snippet({ format: "json", key: "mcpServers", extra: { type: "stdio" } }, run)}\n`);
+    if (!ids.length) return;
+
+    // Where: this project, unless they ask for all of them.
+    let where: Scope = scope ?? "project";
+    if (!scope && talk) where = (await talk.pick("Where should it work?", ["This project. The settings go inside it, so your team can share them.", "All your projects. The settings go in your own files, outside this project."], [0], false))[0] ? "user" : "project";
+
+    // What: work out every change first.
+    const plans: Plan[] = [], notes: string[] = [];
+    for (const id of ids) {
+      const { title, project: inProject, user, older } = client(id), own = user();
+      const personal = currentEntry(read(own.file), own);
+      if (where === "project") {
+        if (!scope && isCurrent(personal, run, name)) { notes.push(`${title}: already connected for all your projects, in ${show(own.file, "user")}. To add it to this project as well, use --scope project.`); continue; }
+        if (startsBlueKit(personal, name) && !isCurrent(personal, run, name)) notes.push(`${title}: ${show(own.file, "user")} has an older or turned-off BlueKit too. This project's own entry is used instead of it. To update it, use --scope user.`);
+      }
+      if (id === "claude") {
+        // Claude Code keeps private entries for one project in the same file, and those win over the others.
+        let hidden: unknown; try { hidden = JSON.parse(read(claudeUserFile()) ?? "{}").projects?.[folder]?.mcpServers?.bluekit; } catch { /* It's reported below if it's the file to change. */ }
+        if (hidden && !isCurrent(hidden, run, name)) notes.push(`${title}: you also have a private BlueKit entry for this project, and Claude Code uses that one first. Remove it with: claude mcp remove bluekit --scope local`);
+      }
+      const old = where === "project" && older && currentEntry(read(join(folder, older.file)), older) !== undefined ? older : null;
+      const place = where === "user" ? own : old ?? inProject, path = where === "user" ? own.file : join(folder, place.file);
+      const same = plans.find((plan) => plan.path === path);
+      if (same) { same.ids.push(id); continue; }
+      let before: string | null = null, edit: Edit;
+      try {
+        before = read(path);
+        edit = where === "project" && !isInside(real(path), folder) ? { status: "left", why: `It's a link to ${real(path)}, which is outside this project.` } : editConfig(before, place, run, name);
+      } catch (error) { edit = { status: "left", why: `BlueKit couldn't read it. ${(error as Error).message}` }; }
+      plans.push({ ids: [id], path, place, before, edit });
+    }
+
+    // Show it.
+    const names = (plan: Plan) => plan.ids.map((id) => client(id).title).join(", "), at = (plan: Plan) => show(plan.path, where);
+    const changes = plans.filter((plan) => plan.edit.status === "added" || plan.edit.status === "updated"), left = plans.filter((plan) => plan.edit.status === "left");
+    if (changes.length) console.log(`${changes.length === 1 ? "This file" : "These files"} will change${where === "user" ? ", outside this project" : ""}:\n`);
+    for (const plan of changes) {
+      const edit = plan.edit as Extract<Edit, { text: string }>, lines = snippet(plan.place, run).split("\n");
+      console.log(`${at(plan)}  (${plan.before === null ? "new file" : edit.status === "added" ? "adds BlueKit" : "updates BlueKit"}, for ${names(plan)})`);
+      if (edit.was !== undefined) console.log(`  - ${edit.was}\n  + ${[run.command, ...run.args].join(" ")}`); else console.log(lines.map((line) => `  + ${line}`).join("\n"));
+      const stays = [edit.others.length ? `${edit.others.length} other ${edit.others.length === 1 ? "server" : "servers"} (${edit.others.join(", ")})` : "", edit.kept.length ? `your ${edit.kept.join(", ")} for BlueKit` : ""].filter(Boolean);
+      if (stays.length) console.log(`  Stays as it is: ${stays.join(" and ")}.`);
+      console.log();
+    }
+    for (const plan of plans) if (plan.edit.status === "same") console.log(`${names(plan)}: already connected in ${at(plan)}.${plan.edit.off ? " It's turned off there, and BlueKit left it that way." : ""}\n`);
+    for (const plan of left) console.log(`${names(plan)}: ${at(plan)} won't be changed. ${(plan.edit as { why: string }).why}\nTo add BlueKit yourself, it needs this:\n\n${snippet(plan.place, run)}\n`);
+    for (const note of notes) console.log(`${note}\n`);
+    if (local && changes.length) console.log(`This starts the copy of BlueKit in a folder on this computer, so keep that folder where it is.${where === "project" ? " It won't work for other people, so don't commit this file." : ""}\n`);
+
+    if (left.length) process.exitCode = 1;
+    if (dryRun) return console.log("Nothing was changed. This was a dry run.");
+    // Agree.
+    if (changes.length && !yes) {
+      if (!talk) { process.exitCode = 1; return console.log("Nothing was changed. To write this, run it again with --yes."); }
+      if (!(await talk.yes(changes.length === 1 ? "Write this change?" : "Write these changes?"))) return console.log("Nothing was changed.");
+      console.log();
+    }
+    // Write.
+    const done: Plan[] = [];
+    for (const plan of changes) {
+      try {
+        if (read(plan.path) !== plan.before) throw new Error("It changed while you were deciding. Run this again.");
+        write(plan.path, (plan.edit as { text: string }).text, where === "user"); done.push(plan);
+        console.log(`${plan.before === null ? "Created" : "Updated"} ${at(plan)}`);
+      } catch (error) { process.exitCode = 1; console.log(`${at(plan)} wasn't changed. ${(error as Error).message}`); }
+    }
+    const ready = [...done, ...plans.filter((plan) => plan.edit.status === "same")];
+    if (!ready.length && !notes.length) return;
+    if (ready.length) console.log(`\nWhat to do next\n${ready.flatMap((plan) => plan.ids).map((id) => `  ${client(id).title}: ${client(id).next[where]}`).join("\n")}`);
+    console.log(`\nThen test it. Ask your agent:\n  Use BlueKit to list available button components.\n\nTo add the visual editor to your app, ask:\n  Set up BlueKit in this project.\n${local ? "" : "\nThe first start downloads BlueKit, so give it a minute."}`);
+  } finally { talk?.close(); }
 }

@@ -17,28 +17,64 @@ You need Node.js 22.6 or newer. In your project's folder, run:
 npx bluekitmcp init
 ```
 
-It finds the agent you use and adds BlueKit to that agent's settings file in the project. It keeps everything else in the file. Add `--dry-run` to see the change first, or `--agent claude,cursor` to choose.
+It asks which agents you use, shows every change, and writes nothing until you say yes. Your other servers, settings and comments stay as they are.
 
-Then tell your agent:
+Open your agent again, then test it:
+
+> Use BlueKit to list available button components.
+
+To add the visual editor to your app, only for development, ask:
 
 > Set up BlueKit in this project.
 
-This adds the visual editor to your app, only for development.
+### Options
+
+| Option | What it does |
+| --- | --- |
+| `--client claude` | Choose the agent: `claude`, `cursor`, `codex`, `vscode` or `other`. Use commas for several |
+| `--scope user` | Set it up for all your projects. Without it, only this project's files change |
+| `--dry-run` | Show what would change, and change nothing |
+| `--yes` | Write without asking, for scripts |
+| `--folder <path>` | Use this folder instead of finding the project |
 
 ### By hand
+
+| Agent | This project | All your projects |
+| --- | --- | --- |
+| Claude Code | `.mcp.json` | `~/.claude.json` |
+| Cursor and Grok Build | `.cursor/mcp.json` | `~/.cursor/mcp.json` |
+| Codex | `.codex/config.toml`, once you trust the project | `~/.codex/config.toml` |
+| VS Code and GitHub Copilot | `.mcp.json` | `~/.copilot/mcp-config.json` |
+
+The JSON files take this. In Copilot's own file, use `"type": "local"` and add `"tools": ["*"]`.
+
+```json
+{
+  "mcpServers": {
+    "bluekit": { "type": "stdio", "command": "npx", "args": ["-y", "bluekitmcp"] }
+  }
+}
+```
+
+Codex takes this:
+
+```toml
+[mcp_servers.bluekit]
+command = "npx"
+args = ["-y", "bluekitmcp"]
+startup_timeout_sec = 60
+```
+
+Claude Code and Codex have commands of their own:
 
 ```bash
 claude mcp add bluekit -- npx -y bluekitmcp
 codex mcp add bluekit -- npx -y bluekitmcp
 ```
 
-For other agents:
-
-```json
-{ "mcpServers": { "bluekit": { "command": "npx", "args": ["-y", "bluekitmcp"] } } }
-```
-
 If an agent on Windows can't start `npx`, use `cmd` as the command and put `"/c", "npx"` before the other arguments.
+
+Your agent decides for itself when to use a tool. Say "BlueKit" when you want to be sure.
 
 ## Things to ask
 
@@ -57,6 +93,6 @@ Set these as environment variables where your agent starts BlueKit.
 | `BLUEKIT_ROOTS` | Folders it may read, separated by `:` (`;` on Windows). Starts as the folder it runs in |
 | `BLUEKIT_MAX_FILES`, `BLUEKIT_MAX_FILE_KB` | Reading limits. They start as 4000 files and 300 KB |
 
-BlueKit only reads your project. It skips `.env` files, keys, builds and anything in `.gitignore`. Your agent makes the changes. The one time BlueKit writes a file itself is when you run `init`.
+BlueKit only reads your project. It skips `.env` files, keys, builds and anything in `.gitignore`. Your agent makes the changes. The one time BlueKit writes a file itself is when you run `init` and say yes.
 
-Guide: https://bluekit.dev/docs/connect
+Guide: https://bluekit.dev/docs/agents

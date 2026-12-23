@@ -101,6 +101,8 @@ const { metafile } = await build({
   entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/dist/cli.mjs`,
   bundle: true, platform: "node", format: "esm", target: "node22", logLevel: "error", metafile: true, legalComments: "none", charset: "utf8",
   define: { __NAME__: JSON.stringify(name), __VERSION__: JSON.stringify(version) },
+  // The other build of this library loads its parts in a way that can't go into one file.
+  alias: { "jsonc-parser": "jsonc-parser/lib/esm/main.js" },
   // Some of the libraries still use require.
   banner: { js: `import { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);` },
   plugins: [virtualPanel],

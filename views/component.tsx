@@ -58,7 +58,7 @@ export function Component({ kind }: { kind: KindId }) {
           <dl className="notes">{k.agent.notes.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
           <h3>Ask for it like this</h3>
           <div className="ask"><p>{k.agent.ask}</p><CopyAction text={k.agent.ask}>Copy</CopyAction></div>
-          <p>New to this? <Link href="/docs/connect">Connect your agent</Link> first.</p>
+          <p>New to this? <Link href="/docs/agents">Connect your agent</Link> first.</p>
         </Section>
         <Section id="see-also" title="See also">
           <ul className="related">{k.related.map(([id, what]) => <li key={id}><Link href={`/components/${id}`}>{kinds[id].title}</Link> {what}</li>)}</ul>

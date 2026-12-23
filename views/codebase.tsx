@@ -19,7 +19,7 @@ export function CodebaseHome() {
         <Step title="Your agent does it"><p>Only what you approved. Then BlueKit checks that nothing is broken and nothing else changed.</p></Step>
       </Steps>
       <h2 id="start-here">Start here</h2>
-      <p><Link href="/docs/connect">Connect BlueKit to your agent</Link>, open it in your project, and ask:</p>
+      <p><Link href="/docs/agents">Connect BlueKit to your agent</Link>, open it in your project, and ask:</p>
       <Ask>Review how my React project is organised. Don't change anything.</Ask>
       <p>Or <Link href="/codebase/analysis">try it on an example</Link> first.</p>
       <h2 id="what-it-finds">What it finds</h2>
@@ -88,7 +88,7 @@ export function Workflows() {
       <h2 id="existing-page">Improve a page</h2>
       <Ask>Improve src/pages/Dashboard.tsx without changing what it does. Tell me what's already good, then show me the plan.</Ask>
       <h2 id="your-agent">Set up your agent</h2>
-      <p>The <Link href="/docs/connect">connect page</Link> has the commands. Start your agent in your project's folder, because that's the only folder BlueKit will read. To use it well without being reminded, <Link href="/design#always-on">add a few lines to your agent's instructions</Link>.</p>
+      <p><Link href="/docs/agents">Connect your agent</Link> has the commands. Start your agent in your project's folder, because that's the only folder BlueKit will read. To use it well without being reminded, <Link href="/design#always-on">add a few lines to your agent's instructions</Link>.</p>
       <p>Some agents also list BlueKit's three ready-made prompts: build a page, improve a page, and organise a project.</p>
     </Intel>
   );
