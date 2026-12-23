@@ -8,8 +8,10 @@
 - Keep green, yellow and red for success, warning and error. Always add words or an icon.
 - Text needs contrast of 4.5 to 1. Large text, icons and the borders of inputs need 3 to 1.
 - Placeholder text counts as text.
-- Use one shadow style, for things that really float, such as menus and dialogs.
-- Corners follow size: small on small things, larger on large ones. Don't put one large radius on everything.
+- Use one shadow style, for things that really float, such as menus and dialogs. Everything else gets a line or nothing.
+- Use three corner sizes at most: small marks, controls and panels, such as 2, 6 and 10px. Keep full circles for faces, switches and radio buttons.
+- Show focus with a clear line, not a soft glow.
+- Fill with flat colour. A gradient is fine where it does a job, such as keeping words readable on a photo.
 
 ## Dark mode
 

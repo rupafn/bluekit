@@ -1,0 +1,12 @@
+.bk-ink-bloom {
+  position: relative;
+}
+
+.bk-ink-bloom > canvas {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+}

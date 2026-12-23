@@ -93,7 +93,7 @@ const included = [
 const grids: Item[] = [
   grid("icon-grid", "Icons", "Even cards, each with an icon.", () => <IconGrid items={included} />,
     `<IconGrid\n  columns={3}\n  items={[\n    { icon: <WheelIcon />, title: "Your own wheel", text: "Eight wheels, so nobody waits for a turn." },\n    { icon: <BrushIcon />, title: "Glazing", text: "Choose from twelve colours on your second visit." },\n    { icon: <FlameIcon />, title: "Two firings", text: "We fire your work twice and tell you when it's ready." },\n  ]}\n/>`),
-  grid("art-grid", "Art", "A picture on a soft glow, with the words below.", () => <ArtGrid items={[
+  grid("art-grid", "Art", "A picture on a flat colour, with the words below.", () => <ArtGrid items={[
     { title: "Pick your day", text: "See every free place.", art: <Week /> }, { title: "Ask a teacher", text: "Get an answer the same day.", art: <Chat /> }, { title: "Keep a record", text: "Photos of all you've made.", art: <Stack photos={pots} /> },
   ]} />,
     `<ArtGrid\n  items={[\n    { title: "Pick your day", text: "See every free place.", tone: "blue", art: <Calendar /> },\n    { title: "Ask a teacher", text: "Get an answer the same day.", tone: "lilac", art: <Messages /> },\n    { title: "Keep a record", text: "Photos of all you've made.", tone: "green", art: <img src="/pots.png" alt="" /> },\n  ]}\n/>`, "Pick the art area, then change color to change the glow."),

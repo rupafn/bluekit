@@ -7,3 +7,7 @@ next-env.d.ts
 packages/bluekit/dist
 # Made by npm pack
 *.tgz
+# Each person's own Claude Code settings
+.claude/settings.local.json
+.DS_Store
+.env*

@@ -324,7 +324,7 @@ export const general = {
       ["items: wide, tall", "1 to 4, 1 to 2", "Bento: how many columns and rows a cell takes. The widths in each row should add up to 4."],
       ["items: content, image", "ReactNode, { src, alt }", "Bento: what goes under the words. A picture fills the rest of the cell."],
       ["items: icon", "ReactNode", "Icons: an svg, about 20px wide."],
-      ["items: art, tone", `ReactNode, "blue" | "lilac" | "green" | "pink"`, "Art: the picture and the colour of its glow. Without a tone, they take turns."],
+      ["items: art, tone", `ReactNode, "blue" | "lilac" | "green" | "pink"`, "Art: the picture and the colour behind it. Without a tone, they take turns."],
       ["items: value", "ReactNode", "Lines: a number or short word to show large."],
       ["items: mark", "ReactNode", "Stretch: an svg or a short word for the top corner."],
       ["photos", "{ src, alt, title, href }[]", "Photos: the pictures. The first is the large one."],

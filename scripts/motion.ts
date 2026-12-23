@@ -1,13 +1,18 @@
-// Turns registry/motion and registry/motion.ts into packages/bluekit/src/motion.json.
+// Turns registry/motion and registry/motion.ts into packages/bluekit/src/motion.json, and registry/bloom and registry/bloom.ts into bloom.json.
+// Both collections go through the same steps, so installing, docs and the MCP server work the same way for each.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { MotionItem, MotionLibrary, MotionProp } from "../packages/bluekit/src/types.ts";
 import { motionCode, motionImport } from "../packages/bluekit/src/motion-code.ts";
+import type { BloomFacts } from "../registry/bloom.ts";
 import type { MotionFacts } from "../registry/motion.ts";
 
-const ROOT = "registry/motion";
+const KIT = "registry/motion/motion-kit.tsx";
+/** Where a collection is, and what it's called. */
+export type Collection = { root: string; facts: string; out: "motion" | "bloom" };
+export const MOTION: Collection = { root: "registry/motion", facts: "registry/motion.ts", out: "motion" }, BLOOM: Collection = { root: "registry/bloom", facts: "registry/bloom.ts", out: "bloom" };
 /** On install, everything lands in one folder. */
-const flat = (code: string) => code.replace(/(["'])\.\.\/\.\.\/(motion-[a-z]+)\1/g, '"./$2"');
-const uses = (code: string) => [...code.matchAll(/from "\.?\.?\/?(?:\.\.\/)?(motion-[a-z]+)"/g)].map((m) => m[1]);
+const flat = (code: string) => code.replace(/(["'])(?:\.\.\/)+(?:motion\/)?((?:motion|bloom)-[a-z]+)\1/g, '"./$2"');
+const uses = (code: string) => [...code.matchAll(/from "(?:\.\.?\/)+(?:motion\/)?((?:motion|bloom)-[a-z]+)"/g)].map((m) => m[1]);
 
 /** Reads "/** words *​/ name?: type;" lines out of a type. */
 function describe(source: string, start: string) {
@@ -29,11 +34,11 @@ function signature(source: string, name: string, id: string) {
   return [...parts, part].map((p) => p.trim()).filter((p) => p && !p.startsWith("...")).map((p) => { const [key, ...rest] = p.split(" = "); return { name: key.split(":")[0].trim(), code: rest.join(" = ") }; });
 }
 
-export async function buildMotion(facts: MotionFacts[], categories: MotionLibrary["categories"], toJavaScript: (tsx: string) => Promise<string>) {
-  const kit = readFileSync(`${ROOT}/motion-kit.tsx`, "utf8"), common = { ...describe(kit, "export type MotionProps"), ...describe(kit, "export type TimingProps") };
+export async function buildMotion({ root: ROOT, facts: FACTS, out }: Collection, facts: (MotionFacts | BloomFacts)[], categories: MotionLibrary["categories"], toJavaScript: (tsx: string) => Promise<string>, /** Shared files of another collection. */ borrowed: MotionLibrary["shared"] = {}) {
+  const kit = readFileSync(KIT, "utf8"), common = { ...describe(kit, "export type MotionProps"), ...describe(kit, "export type TimingProps") };
   const shared: MotionLibrary["shared"] = {};
   for (const file of readdirSync(ROOT).filter((f) => f.endsWith(".tsx"))) { const tsx = readFileSync(`${ROOT}/${file}`, "utf8"); shared[file.replace(".tsx", "")] = { tsx, jsx: await toJavaScript(tsx) }; }
-  const wrong: string[] = [];
+  const every = { ...borrowed, ...shared }, wrong: string[] = [];
   const items: MotionItem[] = await Promise.all(facts.map(async (f) => {
     const source = `${ROOT}/${f.category}/${f.id}/${f.id}`, raw = readFileSync(`${source}.tsx`, "utf8"), name = f.id.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
     const own = describe(raw, "type Props"), names = signature(raw, name, f.id);
@@ -51,19 +56,19 @@ export async function buildMotion(facts: MotionFacts[], categories: MotionLibrar
     for (const p of props) if (p.required && p.name !== "children" && !(p.name in f.demo)) wrong.push(`${f.id}: the demo needs ${p.name}.`);
     if (f.tier !== "free") wrong.push(`${f.id}: only free components can be in this repository.`);
     const tsx = flat(raw), needs = new Set(uses(raw));
-    for (let size = -1; size !== needs.size;) { size = needs.size; for (const n of [...needs]) uses(shared[n].tsx).forEach((x) => needs.add(x)); }
-    const title = f.id[0].toUpperCase() + f.id.slice(1).replaceAll("-", " ");
+    for (let size = -1; size !== needs.size;) { size = needs.size; for (const n of [...needs]) uses(every[n].tsx).forEach((x) => needs.add(x)); }
+    const title = "title" in f ? f.title : f.id[0].toUpperCase() + f.id.slice(1).replaceAll("-", " ");
     return {
-      id: f.id, name, title, type: "motion" as const, category: f.category, also: f.also, about: f.about, rendering: f.rendering, performance: f.performance, triggers: f.triggers, props, controls: f.controls, demo: f.demo, inside: f.inside,
+      id: f.id, name, title, type: out, category: f.category, also: f.also, about: f.about, rendering: f.rendering, performance: f.performance, triggers: f.triggers, props, controls: f.controls, demo: f.demo, inside: f.inside,
       usage: `${motionImport(f.id, name)}\n\n${motionCode({ name, props, inside: f.inside }, f.demo)}`, source: `${source}.tsx`, tsx, jsx: await toJavaScript(tsx), css: existsSync(`${source}.css`) ? readFileSync(`${source}.css`, "utf8") : "",
-      shared: [...needs].sort(), dependencies: ["react"], reduced: f.reduced, mobile: f.mobile, uses: f.uses, avoid: f.avoid, tips: f.tips, access: f.access, speed: f.speed, related: f.related, tags: f.tags.trim().split(/\s+/), featured: Boolean(f.featured), added: f.added, tier: f.tier,
+      shared: [...needs].sort(), dependencies: ["react"], reduced: f.reduced, mobile: f.mobile, uses: f.uses, avoid: f.avoid, tips: f.tips, access: f.access, speed: f.speed, related: f.related, tags: f.tags.trim().split(/\s+/), featured: Boolean(f.featured), added: f.added, tier: f.tier, ...("aesthetics" in f ? { aesthetics: f.aesthetics, keyboard: f.keyboard, states: f.states, ask: f.ask } : {}),
     };
   }));
-  if (wrong.length) throw new Error(`registry/motion.ts:\n${wrong.join("\n")}`);
+  if (wrong.length) throw new Error(`${FACTS}:\n${wrong.join("\n")}`);
   const folders = Object.keys(categories).flatMap((c) => (existsSync(`${ROOT}/${c}`) ? readdirSync(`${ROOT}/${c}`) : []));
-  for (const folder of folders) if (!items.some((i) => i.id === folder)) throw new Error(`registry/motion.ts has nothing for ${folder}.`);
+  for (const folder of folders) if (!items.some((i) => i.id === folder)) throw new Error(`${FACTS} has nothing for ${folder}.`);
   const library: MotionLibrary = { categories, shared, items };
-  writeFileSync("packages/bluekit/src/motion.json", JSON.stringify(library, null, 1) + "\n");
-  writeFileSync("packages/bluekit/src/motion-index.json", JSON.stringify({ categories, items: items.map(({ tsx: _, jsx: __, css: ___, ...fact }) => fact) }) + "\n");
+  writeFileSync(`packages/bluekit/src/${out}.json`, JSON.stringify(library, null, 1) + "\n");
+  writeFileSync(`packages/bluekit/src/${out}-index.json`, JSON.stringify({ categories, items: items.map(({ tsx: _, jsx: __, css: ___, ...fact }) => fact) }) + "\n");
   return library;
 }

@@ -33,7 +33,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 1px solid #8E8E99;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-size: 16px;
   line-height: 22px;
@@ -42,7 +42,7 @@
 .bk-combobox:focus {
   border-color: #18181B;
   outline: 0;
-  box-shadow: 0 0 0 3px #18181B2B;
+  box-shadow: 0 0 0 1px #18181B;
 }
 
 .bk-combobox::placeholder {
@@ -63,7 +63,7 @@
   color: #18181B;
   border: 1px solid #D4D4DA;
   border-radius: 10px;
-  box-shadow: 0 10px 28px #0000001F;
+  box-shadow: 0 4px 16px #18181B1F;
   list-style: none;
 }
 

@@ -7,7 +7,7 @@ export function ShowCurrent() {
   const spot = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const list = spot.current?.parentElement;
-    const link = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    const link = list?.querySelector<HTMLElement>('[aria-current]');
     if (!list || !link) return;
     const box = list.getBoundingClientRect(), at = link.getBoundingClientRect();
     if (at.bottom > box.bottom - 40) list.scrollTop += at.top - box.top - box.height / 2;

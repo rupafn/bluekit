@@ -1,0 +1,158 @@
+.bk-tea-timer {
+  --tea: #B4682A;
+  width: min(100%, 280px);
+  color: var(--bloom-ink, #292329);
+  font-size: 15px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.bk-tea-timer > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.bk-tea-timer-china,
+.bk-tea-timer-rim {
+  fill: color-mix(in srgb, var(--bloom-surface, #FFFDFA) 92%, #D9C8BC);
+  stroke: color-mix(in srgb, var(--bloom-ink, #292329) 30%, var(--bloom-surface, #FFFDFA));
+  stroke-width: 0.9;
+}
+
+.bk-tea-timer-rim {
+  fill: color-mix(in srgb, var(--bloom-surface, #FFFDFA) 78%, #A98C7C);
+}
+
+.bk-tea-timer-line {
+  fill: none;
+  stroke: var(--bloom-petal-deep, #A34F69);
+  stroke-width: 1.3;
+}
+
+.bk-tea-timer-handle,
+.bk-tea-timer-handle-in {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bloom-ink, #292329) 30%, var(--bloom-surface, #FFFDFA));
+  stroke-width: 9.4;
+  stroke-linecap: round;
+}
+
+.bk-tea-timer-handle-in {
+  stroke: color-mix(in srgb, var(--bloom-surface, #FFFDFA) 92%, #D9C8BC);
+  stroke-width: 7.6;
+}
+
+.bk-tea-timer-tea {
+  fill: var(--tea);
+  fill-opacity: 0.8;
+  transition: transform 260ms linear;
+}
+
+.bk-tea-timer-top {
+  fill: color-mix(in srgb, var(--tea) 68%, #FFE9C4);
+}
+
+.bk-tea-timer-pour {
+  fill: none;
+  stroke: var(--tea);
+  stroke-opacity: 0.9;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 13 2;
+  animation: bk-tea-timer-pour 260ms linear infinite;
+}
+
+.bk-tea-timer-steam {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bloom-soft, #6B5A5E) 40%, var(--bloom-paper, #FBF8F4));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 26 90;
+  opacity: 0;
+  animation: bk-tea-timer-steam 3.9s ease-in-out infinite;
+}
+
+.bk-tea-timer > p {
+  margin: 0;
+}
+
+.bk-tea-timer-label {
+  padding-top: 6px;
+  color: var(--bloom-soft, #6B5A5E);
+}
+
+.bk-tea-timer-time {
+  font-family: var(--bloom-display, "Iowan Old Style", Palatino, Georgia, serif);
+  font-size: 44px;
+  font-variant-numeric: tabular-nums;
+  line-height: 54px;
+}
+
+.bk-tea-timer[data-state="done"] .bk-tea-timer-time {
+  font-size: 32px;
+}
+
+.bk-tea-timer-do,
+.bk-tea-timer-choices {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bk-tea-timer button {
+  min-height: 42px;
+  margin: 0;
+  padding: 9px 18px;
+  background: none;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, var(--bloom-ink, #292329) 42%, var(--bloom-surface, #FFFDFA));
+  border-radius: var(--bloom-radius, 4px);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.bk-tea-timer-do > button:first-child {
+  min-width: 118px;
+  background-color: var(--bloom-accent, #702D45);
+  color: var(--bloom-on-accent, #FFF8F4);
+  border-color: var(--bloom-accent, #702D45);
+}
+
+.bk-tea-timer .bk-tea-timer-choices > button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border-color: #0000;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--bloom-line, #DDCFCB);
+  text-underline-offset: 5px;
+}
+
+.bk-tea-timer .bk-tea-timer-choices > [aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration-color: var(--bloom-accent, #702D45);
+  text-decoration-thickness: 2px;
+}
+
+.bk-tea-timer button[aria-disabled="true"] {
+  color: color-mix(in srgb, var(--bloom-soft, #6B5A5E) 80%, var(--bloom-paper, #FBF8F4));
+  cursor: default;
+}
+
+.bk-tea-timer button:focus-visible {
+  outline: 2px solid var(--bloom-accent, #702D45);
+  outline-offset: 2px;
+}
+
+@keyframes bk-tea-timer-pour {
+  to { stroke-dashoffset: -15; }
+}
+
+@keyframes bk-tea-timer-steam {
+  0% { stroke-dashoffset: 26; opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { stroke-dashoffset: -64; opacity: 0; }
+}

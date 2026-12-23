@@ -26,7 +26,7 @@ const toml = (file: string): Place => ({ file, format: "toml", key: "mcp_servers
 const codexHome = () => process.env.CODEX_HOME || home(".codex"), copilotHome = () => process.env.COPILOT_HOME || home(".copilot");
 export const claudeUserFile = () => join(process.env.CLAUDE_CONFIG_DIR || homedir(), ".claude.json");
 
-/** Checked against each agent's own documentation in December 2026. The links are in the README under "Connect your agent". */
+/** Checked against each agent's own documentation in December 2026. The links are in docs/agents.md under "Connect your agent". */
 export const CLIENTS = {
   claude: {
     title: "Claude Code", also: ["claude-code"], signs: [".claude", "CLAUDE.md"], installed: () => [claudeUserFile(), home(".claude")],

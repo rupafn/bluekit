@@ -1,0 +1,96 @@
+.bk-pressed-flowers {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.bk-pressed-flowers-page {
+  position: relative;
+  padding-inline: var(--gutter);
+}
+
+.bk-pressed-flowers-one {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bk-pressed-flowers-one[data-side="left"] {
+  right: calc(100% - var(--gutter) + 8px);
+}
+
+.bk-pressed-flowers-one[data-side="right"] {
+  left: calc(100% - var(--gutter) + 8px);
+}
+
+.bk-pressed-flowers-one > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Dried colours are flatter and a little brown. It lands from just above the paper, and its shadow closes under it. */
+.bk-pressed-flowers-plant {
+  opacity: 0;
+  filter: saturate(0.72) sepia(0.2);
+  transform: translate(-5px, -11px) scale(1.05);
+  transition: opacity calc(var(--time) * 0.5) ease-out, transform var(--time) cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.bk-pressed-flowers-shade {
+  opacity: 0;
+  filter: brightness(0) blur(5px);
+  transform: translate(9px, 14px);
+  transition: opacity calc(var(--time) * 0.5) ease-out, transform var(--time) cubic-bezier(0.2, 0.8, 0.25, 1), filter var(--time) cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.bk-pressed-flowers-one[data-seen] .bk-pressed-flowers-plant {
+  opacity: var(--strong);
+  transform: none;
+}
+
+.bk-pressed-flowers-one[data-seen] .bk-pressed-flowers-shade {
+  opacity: calc(var(--strong) * 0.2);
+  filter: brightness(0) blur(0.8px);
+  transform: translate(1.2px, 1.6px);
+}
+
+.bk-pressed-flowers-one > span {
+  position: absolute;
+  inset: 100% 0 auto;
+  color: var(--bloom-soft, #6B5A5E);
+  font-family: var(--bloom-hand, "Segoe Print", "Bradley Hand", cursive);
+  font-size: 19px;
+  line-height: 1.1;
+  text-align: center;
+  opacity: 0;
+  transition: opacity calc(var(--time) * 0.4) calc(var(--time) * 0.7);
+}
+
+.bk-pressed-flowers-one[data-seen] > span {
+  opacity: 1;
+}
+
+/* Without room at the sides there's nowhere they wouldn't be in the way. Two stay, above and below the words. */
+@container (max-width: 640px) {
+  .bk-pressed-flowers-page {
+    padding: 132px 0 0;
+  }
+
+  .bk-pressed-flowers-one {
+    top: 0 !important;
+    right: auto !important;
+    left: 0 !important;
+    width: 100px !important;
+    height: 124px !important;
+  }
+
+  .bk-pressed-flowers-one:nth-child(2) {
+    left: 84px !important;
+  }
+
+  .bk-pressed-flowers-one:nth-child(n + 3),
+  .bk-pressed-flowers-one > span {
+    display: none;
+  }
+}

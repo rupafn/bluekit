@@ -1,0 +1,15 @@
+name: Ask for something
+description: A component, a style, an animation or something else that's missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you building, and what's missing?
+      description: The real case helps more than the name of a component.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What do you do now instead?

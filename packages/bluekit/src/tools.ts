@@ -5,7 +5,9 @@ import * as code from "./intelligence/architecture/index.ts";
 import { LIMITS } from "./intelligence/design/audit/audit.ts";
 import type { AuditResult } from "./intelligence/design/audit/types.ts";
 import type { IssueType, Plan, ProjectManifest } from "./intelligence/architecture/types.ts";
-import { findMotion, motion, motionCategories } from "./motion.ts";
+import { findPiece } from "./bloom.ts";
+import { aestheticBrief, aesthetics, aestheticTokens, findAesthetic, recommendBloom, searchBloom } from "./intelligence/bloom/index.ts";
+import { motion, motionCategories } from "./motion.ts";
 import { motionBrief } from "./motion-brief.ts";
 import type { Baseline } from "./intelligence/architecture/validate.ts";
 import { readForAudit, readWorkspace, type WorkspaceOptions } from "./workspace.ts";
@@ -75,12 +77,12 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
   }));
 
   mcp.registerTool("get_motion_component", {
-    title: "Get an animation", annotations: readOnly,
-    description: "Get one BlueKit animation: its files, an example with your settings, every option, and its limits. Pass have with shared files the project already has, so they aren't sent again.",
+    title: "Get an animation or a Bloom component", annotations: readOnly,
+    description: "Get one BlueKit animation or Bloom component: its files, an example with your settings, every option, and its limits. Pass have with shared files the project already has, so they aren't sent again.",
     inputSchema: { id: z.string().max(80).describe("Such as water-ripple."), settings: z.record(z.string(), z.unknown()).default({}).describe('Options for the example, such as { "intensity": 0.3 }.'), have: z.array(z.string().max(80)).max(10).default([]).describe("Shared files already in the project, such as motion-kit."), language: z.enum(["ts", "js"]).default("ts").describe("js if the project doesn't use TypeScript.") },
   }, ({ id, settings, have, language }) => safely(() => {
-    const item = findMotion(id);
-    if (!item) { const near = design.searchMotion({ query: id.replace(/-/g, " ") }).slice(0, 3).map(({ item: m }) => m.id); throw new Error(`There's no animation called ${id}.${near.length ? ` Did you mean ${near.join(", ")}?` : " Call search_motion to see them."}`); }
+    const item = findPiece(id);
+    if (!item) { const words = id.replace(/-/g, " "), near = [...design.searchMotion({ query: words }), ...searchBloom({ query: words })].sort((a, b) => b.points - a.points).slice(0, 3).map(({ item: m }) => m.id); throw new Error(`There's no animation called ${id}.${near.length ? ` Did you mean ${near.join(", ")}?` : " Call search_motion or search_bloom to see them."}`); }
     const text = motionBrief(item, { language, values: settings, have });
     return { content: [{ type: "text" as const, text }], structuredContent: { id: item.id, name: item.name, dependencies: item.dependencies, shared: item.shared, performance: item.performance } };
   }));
@@ -90,6 +92,34 @@ export function registerIntelligence(mcp: McpServer, { workspace, maxResponse = 
     description: "Decide whether a page should have animation, and which, from what the person asked for, the product, the page, the audience and the performance budget. It can say that none is needed. Use it before adding any animation.",
     inputSchema: { request: z.string().max(600).default("").describe("What the person asked for, in their words."), productType: z.string().max(200).default("").describe("Such as “Perfume shop” or “Payroll dashboard”."), pageType: z.string().max(200).default(""), audience: z.string().max(200).default(""), tone: z.array(z.string().max(40)).max(6).default([]), brand: z.string().max(300).default("").describe("How the product already looks."), performanceBudget: z.enum(["low", "medium", "high"]).default("medium"), device: z.enum(["any", "phone", "desktop"]).default("any"), alreadyMoving: z.array(z.string().max(100)).max(10).default([]).describe("Animations the page already has."), limit: z.number().int().min(1).max(6).default(3) },
   }, (input) => safely(() => answer(design.recommendMotion(input))));
+
+  /* ---------- Bloom ---------- */
+
+  const look = z.enum(aesthetics.map((a) => a.id) as [string, ...string[]]);
+  mcp.registerTool("search_bloom", {
+    title: "Search Bloom", annotations: readOnly,
+    description: "Find components in BlueKit Bloom, the collection with flowers, ribbons, paper and thread, by plain words, by aesthetic, or by what starts them. Leave everything out to list them all. To plan a page, use recommend_bloom.",
+    inputSchema: { query: z.string().max(300).default(""), aesthetic: look.optional(), kind: z.enum(["motion", "ui"]).optional().describe("motion for effects and reveals, ui for working controls."), trigger: z.enum(["click", "pointer", "touch", "scroll", "view", "hover", "auto", "mount"]).optional(), performance: z.enum(["low", "medium", "high"]).optional() },
+  }, (input) => safely(() => {
+    const found = searchBloom(input);
+    return answer({ total: found.length, components: found.map(({ item: b }) => ({ id: b.id, name: b.name, about: b.about, kind: b.category, triggers: b.triggers, performance: b.performance, aesthetics: b.aesthetics, uses: b.uses })), next: found.length ? "Call get_motion_component with an id for the files." : "Nothing fits those words. Try fewer, or leave them out to see all of them." });
+  }));
+
+  mcp.registerTool("get_bloom_aesthetic", {
+    title: "Get a Bloom aesthetic", annotations: readOnly,
+    description: "Get one of Bloom's eight aesthetics as a full direction: colours, type, spacing, edges, surfaces, illustration, motion, which components fit, what to leave out, and CSS variables to paste. Leave id out to list them.",
+    inputSchema: { id: look.optional(), format: z.enum(["css", "tokens"]).default("css").describe("tokens gives design tokens as JSON as well.") },
+  }, ({ id, format }) => safely(() => {
+    if (!id) return answer({ aesthetics: aesthetics.map((a) => ({ id: a.id, name: a.name, about: a.about, signature: a.signature, modes: a.modes })), next: "Call this again with an id. Let the person choose, and don't guess from who they are." });
+    const a = findAesthetic(id)!;
+    return answer({ ...aestheticBrief(a), ...(format === "tokens" ? { tokens: aestheticTokens(a) } : {}) });
+  }));
+
+  mcp.registerTool("recommend_bloom", {
+    title: "Plan with Bloom", annotations: readOnly,
+    description: "Plan a page or feature with BlueKit Bloom from what the person asked for: whether it suits, which aesthetic, matching CSS variables, which components, and what decoration to leave out. Use it when they name Bloom, one of its aesthetics, or a look like that.",
+    inputSchema: { request: z.string().min(1).max(600).describe("What the person asked for, in their words."), productType: z.string().max(200).default(""), pageType: z.string().max(200).default(""), aesthetic: look.optional().describe("If they chose one, or the project already uses one."), alreadyUsed: z.array(z.string().max(80)).max(20).default([]).describe("Bloom components the project already has."), darkMode: z.boolean().optional().describe("True if the product needs a dark version."), limit: z.number().int().min(1).max(8).default(4) },
+  }, (input) => safely(() => answer(recommendBloom(input))));
 
   const auditInput = {
     files: fileList.optional().describe("The code to check. Add CSS files so colours and tokens are known."),

@@ -61,7 +61,7 @@
 }
 
 .bk-steps li[data-state="now"] > .bk-steps-mark {
-  box-shadow: 0 0 0 3px #18181B24;
+  box-shadow: inset 0 0 0 1px #18181B;
 }
 
 .bk-steps strong {

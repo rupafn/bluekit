@@ -1,0 +1,45 @@
+.bk-pearl-loading {
+  --pearl: var(--bloom-pearl, #EFDDD3);
+  max-width: 100%;
+  color: var(--bloom-soft, #6B5A5E);
+  text-align: center;
+}
+
+.bk-pearl-loading > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.bk-pearl-loading > p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.bk-pearl-loading > p > span {
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-pearl-loading-thread {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bloom-ink, #292329) 34%, var(--bloom-paper, #FBF8F4));
+  stroke-width: 0.9;
+}
+
+.bk-pearl-loading-light {
+  stop-color: color-mix(in srgb, var(--pearl) 60%, #FFFFFF);
+}
+
+.bk-pearl-loading-body {
+  stop-color: var(--pearl);
+}
+
+.bk-pearl-loading-shade {
+  stop-color: color-mix(in srgb, var(--pearl) 62%, #8A6470);
+}
+
+.bk-pearl-loading-rim {
+  stop-color: color-mix(in srgb, var(--pearl) 82%, #E2B4A4);
+}

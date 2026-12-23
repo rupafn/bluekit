@@ -1,0 +1,94 @@
+.bk-embroidery-progress {
+  --thread: var(--bloom-petal-deep, #A34F69);
+  --cloth: var(--bloom-surface, #F8F1E8);
+  width: 100%;
+  color: var(--bloom-ink, #292329);
+}
+
+.bk-embroidery-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 22px;
+}
+
+.bk-embroidery-progress-label > span:last-child:not(:first-child) {
+  flex: none;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-embroidery-progress-cloth {
+  position: relative;
+  height: 28px;
+  background-color: var(--cloth);
+  border-block: 1px solid color-mix(in srgb, var(--cloth) 78%, #5A4038);
+  box-shadow: 0 1px 2px #4A302824;
+}
+
+.bk-embroidery-progress-cloth svg {
+  display: block;
+}
+
+/* Only this strip gets wider, so the stitches stay the same size at any width. */
+.bk-embroidery-progress-sewn {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 calc(100% - var(--part) * 100%) 0 0);
+  transition: clip-path var(--time) var(--ease);
+}
+
+.bk-embroidery-progress-hole {
+  fill: #5A4038;
+  fill-opacity: 0.34;
+}
+
+.bk-embroidery-progress-line,
+.bk-embroidery-progress-tail {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.bk-embroidery-progress-dark {
+  stroke: color-mix(in srgb, var(--thread) 72%, #2A1018);
+}
+
+.bk-embroidery-progress-mid {
+  stroke: var(--thread);
+}
+
+.bk-embroidery-progress-light {
+  stroke: color-mix(in srgb, var(--thread) 48%, #FFFFFF);
+  stroke-linecap: butt;
+}
+
+.bk-embroidery-progress-at {
+  position: absolute;
+  top: -16px;
+  left: calc(var(--part) * 100%);
+  pointer-events: none;
+  transform: translateX(calc(var(--part) * -58px));
+  transition: left var(--time) var(--ease), transform var(--time) var(--ease), opacity 300ms;
+}
+
+.bk-embroidery-progress-at > svg {
+  overflow: visible;
+  transform-origin: 2px 30px;
+}
+
+.bk-embroidery-progress[data-sewing] .bk-embroidery-progress-at > svg {
+  animation: bk-embroidery-progress-dip 0.42s ease-in-out infinite alternate;
+}
+
+.bk-embroidery-progress[data-done]:not([data-sewing]) .bk-embroidery-progress-at {
+  opacity: 0;
+}
+
+@keyframes bk-embroidery-progress-dip {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(8deg) translateY(2px); }
+}

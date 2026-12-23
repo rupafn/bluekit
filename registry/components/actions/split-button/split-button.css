@@ -7,7 +7,7 @@
   display: inline-flex;
   background-color: #18181B;
   color: #FFFFFF;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .bk-split-button > button {
@@ -69,7 +69,7 @@
   color: #18181B;
   border: 1px solid #D4D4DA;
   border-radius: 10px;
-  box-shadow: 0 10px 28px #0000001F;
+  box-shadow: 0 4px 16px #18181B1F;
 }
 
 .bk-split-button-list[hidden] {

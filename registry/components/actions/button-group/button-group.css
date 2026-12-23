@@ -4,7 +4,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 1px solid #C4C4CC;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .bk-button-group > button {
@@ -13,7 +13,7 @@
   background: none;
   color: inherit;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   font: inherit;
   font-weight: 550;
   line-height: 20px;

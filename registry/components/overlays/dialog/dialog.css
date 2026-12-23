@@ -8,8 +8,8 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 0;
-  border-radius: 14px;
-  box-shadow: 0 24px 64px #00000040;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px #18181B2E;
   font-size: 16px;
   text-align: left;
 }
@@ -46,7 +46,7 @@
   background: none;
   color: inherit;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-size: 24px;
   line-height: 1;

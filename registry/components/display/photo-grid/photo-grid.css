@@ -19,7 +19,7 @@
   position: relative;
   margin: 0;
   background-color: #E7E7EC;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
 }
 
@@ -39,7 +39,7 @@
   padding: 4px 10px;
   background-color: #FFFFFF;
   color: #18181B;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 550;
   line-height: 20px;

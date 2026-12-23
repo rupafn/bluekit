@@ -1,0 +1,189 @@
+.bk-postage-notification {
+  --tone: #44688F;
+  --edge: #B4465A;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  /* The striped edge of an airmail envelope, in the colour of the news. */
+  padding: 7px;
+  background-color: var(--bloom-surface, #FFFDFA);
+  background-image: repeating-linear-gradient(-45deg, var(--tone) 0 9px, var(--bloom-surface, #FFFDFA) 9px 18px, var(--edge) 18px 27px, var(--bloom-surface, #FFFDFA) 27px 36px);
+  color: var(--bloom-ink, #292329);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #4A302817, 0 5px 16px #4A302826;
+  font-size: 15px;
+  line-height: 22px;
+  animation: bk-postage-notification-land 520ms cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+}
+
+.bk-postage-notification[data-tone="success"] {
+  --tone: #4F7352;
+  --edge: #A9BD9C;
+}
+
+.bk-postage-notification[data-tone="warning"] {
+  --tone: #96681A;
+  --edge: #E3C273;
+}
+
+.bk-postage-notification[data-tone="error"] {
+  --tone: #9A2B3B;
+  --edge: #D9909A;
+}
+
+.bk-postage-notification-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 14px 14px 13px 16px;
+  background-color: var(--bloom-surface, #FFFDFA);
+}
+
+.bk-postage-notification p {
+  margin: 0;
+}
+
+.bk-postage-notification strong {
+  font-weight: 620;
+}
+
+.bk-postage-notification-words > div {
+  margin-top: 2px;
+  color: var(--bloom-soft, #6B5A5E);
+}
+
+.bk-postage-notification .bk-postage-notification-do {
+  display: flex;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.bk-postage-notification button {
+  margin: 0;
+  padding: 3px 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--tone);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.bk-postage-notification button:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+.bk-postage-notification button:focus-visible {
+  outline: 2px solid var(--bloom-accent, #702D45);
+  outline-offset: 3px;
+}
+
+.bk-postage-notification-post {
+  position: relative;
+  width: 66px;
+}
+
+.bk-postage-notification-post > svg:first-child {
+  display: block;
+  width: 66px;
+  filter: drop-shadow(0 0.5px 1px #4A302852);
+  transform: rotate(1.6deg);
+}
+
+.bk-postage-notification-paper {
+  fill: #FFFEFB;
+}
+
+.bk-postage-notification-ground {
+  fill: color-mix(in srgb, var(--tone) 17%, #FFFEFB);
+}
+
+.bk-postage-notification-frame {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 0.9;
+}
+
+.bk-postage-notification-post text {
+  fill: var(--tone);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.bk-postage-notification-post .bk-postage-notification-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 34%, #FFFEFB);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.bk-postage-notification [data-tone="error"] .bk-postage-notification-line,
+.bk-postage-notification[data-tone="error"] .bk-postage-notification-line {
+  stroke: var(--tone);
+  stroke-width: 0.8;
+}
+
+.bk-postage-notification-fallen {
+  fill: var(--bloom-petal, #D58CA0);
+}
+
+.bk-postage-notification-post > .bk-postage-notification-mark {
+  position: absolute;
+  top: 30px;
+  right: 14px;
+  width: 112px;
+  overflow: visible;
+  opacity: 0.62;
+  transform: rotate(-11deg);
+}
+
+.bk-postage-notification-mark :is(circle, path) {
+  fill: none;
+  stroke: var(--bloom-ink, #292329);
+  stroke-width: 1.5;
+}
+
+.bk-postage-notification-mark defs path {
+  stroke: none;
+}
+
+.bk-postage-notification-mark text {
+  fill: var(--bloom-ink, #292329);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.bk-postage-notification-mark {
+  animation: bk-postage-notification-stamp 240ms cubic-bezier(0.3, 0, 0.6, 1) 360ms backwards;
+}
+
+.bk-postage-notification[data-gone] {
+  animation: bk-postage-notification-leave 300ms cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+
+.bk-postage-notification[data-flat],
+.bk-postage-notification[data-flat] * {
+  animation: none;
+}
+
+@keyframes bk-postage-notification-land {
+  from { opacity: 0; transform: translateY(-26px) rotate(-2.4deg); }
+}
+
+@keyframes bk-postage-notification-stamp {
+  from { opacity: 0; transform: rotate(-17deg) scale(1.5); }
+}
+
+@keyframes bk-postage-notification-leave {
+  to { opacity: 0; transform: translateX(46px) rotate(2deg); }
+}
+
+@media (max-width: 380px) {
+  .bk-postage-notification-post > .bk-postage-notification-mark {
+    display: none;
+  }
+}

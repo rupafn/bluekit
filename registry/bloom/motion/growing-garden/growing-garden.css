@@ -1,0 +1,37 @@
+.bk-growing-garden {
+  width: 100%;
+}
+
+.bk-growing-garden > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bk-growing-garden-soil {
+  fill: color-mix(in srgb, #4E3A31 88%, var(--bloom-wash, #F5DFE3));
+}
+
+.bk-growing-garden-grass {
+  fill: none;
+  stroke: var(--bloom-leaf, #86997A);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.bk-growing-garden-sign path {
+  fill: var(--bloom-surface, #FFFDFA);
+  stroke: color-mix(in srgb, var(--bloom-ink, #292329) 55%, #B08D74);
+  stroke-width: 1.4;
+}
+
+.bk-growing-garden-sign text {
+  fill: var(--bloom-ink, #292329);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.bk-growing-garden-sign[data-reached] path:nth-child(2) {
+  fill: var(--bloom-butter, #F6E9BC);
+}

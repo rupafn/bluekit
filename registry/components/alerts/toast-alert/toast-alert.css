@@ -12,8 +12,8 @@
   padding: 16px 18px;
   background-color: var(--tone-back);
   color: var(--tone-text);
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px #00000012, 0 4px 8px #0000000A, 0 16px 36px #0000001F;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #18181B1F, 0 4px 16px #18181B1F;
   font-size: 15px;
   line-height: 22px;
   overflow: hidden;

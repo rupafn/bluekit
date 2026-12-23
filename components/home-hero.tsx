@@ -6,6 +6,7 @@ import Likely from "next/link";
 import { useStill } from "../registry/motion/motion-kit";
 import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
 import { PACKAGE } from "./config";
+import { QuietLink as Link } from "./link";
 
 // The words are in the page from the start. The water arrives in its own file, so it never holds the page up.
 const WaterRipple = dynamic(() => import("@/registry/motion/liquid/water-ripple/water-ripple").then((m) => m.WaterRipple));
@@ -25,7 +26,10 @@ export function HomeHero() {
           </div>
         </div>
       </WaterRipple>
-      {!still && <button className="banner-pause" type="button" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>}
+      <div className="banner-foot">
+        <p>The water is <Link href="/motion/water-ripple">Water ripple</Link>, one of the animations you can add.</p>
+        {!still && <button type="button" onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>}
+      </div>
     </section>
   );
 }

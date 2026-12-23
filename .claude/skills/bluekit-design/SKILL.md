@@ -1,64 +1,94 @@
 ---
 name: bluekit-design
-description: BlueKit's own design pattern. Use it for any change to how bluekit.dev looks or reads, including pages, sections, components, motion, docs, pictures and wording, even if the request doesn't mention design.
+description: BlueKit's own design pattern. Use it for any change to how bluekit.dev or a BlueKit component looks or reads, including pages, sections, new and existing library components, motion, docs, pictures and wording, even if the request doesn't mention design.
 ---
 
 # BlueKit's design pattern
 
 These are the owner's standing choices, so nobody has to repeat them. If a request says something different, follow the request.
 
-First read `skills/bluekit/SKILL.md` and the parts it points to. Those are the general rules that BlueKit gives everyone. This file adds what's particular to this website, and wins where the two differ.
+First read `skills/bluekit/SKILL.md` and the parts it points to. Those are the general rules that BlueKit gives everyone. This file adds what's particular to BlueKit, and wins where the two differ.
 
-## How it should feel
+## The idea
 
-Sleek and calm, as good as shadcn and uiarc.dev, without copying them. It must not look or read as if AI made it. The site is blue, white and near-black. Colour comes from real things: water, paper, glazed pots and BlueKit's own components.
+The website looks like BlueKit's own editor: crisp edges, exact values, and the small square handle from the logo to mark where you are. The product is the strongest thing on every page. If you could swap the logo and use the page for another company, it isn't finished.
 
-## Never
+It must not look or read as if AI made it.
 
-- Orange and cream together, or the Inter font.
-- A small label above a heading.
-- A thick coloured border on one side of a box.
-- The usual AI page: a centred headline, two buttons, then three equal cards with icons.
-- Gradient text, glowing blobs, glass panels, purple-to-blue gradients, or emoji as icons.
+## Never, on the website or in a component
+
+- Orange and cream together.
+- Inter, Roboto, Arial or a system font for text. Code is the exception.
+- Purple gradients, blue-to-purple gradients, gradient text, glass or background blur.
+- Glowing edges, soft glows on focus, glossy highlights, or shadows that only decorate.
+- Pill shapes, except switches. Large corners.
+- A small label above a heading, or a thick coloured border on one side of a box.
+- A centred headline with two buttons and three equal cards.
+- A box around every section, two sections in a row with the same shape, or empty space that groups nothing.
+- Icons that only decorate, icons in tinted squares, emoji as icons.
+- Floating shapes, dotted or grid backgrounds, and generic illustrations.
 - Sections that fade in as you scroll, or a hover effect on every card.
-- Made-up customers, quotes, numbers or features. If something isn't built, say it's coming.
+- Invented quotes, customers, logos or numbers. If something isn't built, say it's coming.
+- Lines such as "Elevate your workflow", "Unlock your potential" and "Build beautiful experiences".
 - "Pro" labels or locked features. There's nothing to buy yet.
+- Sample buttons or fields where people could take them for real ones. Show them inside a clear example.
 
-## Colours and type
+Motion components may use light, blur and gradients when that is the effect, such as Blur reveal or Aurora. That's one exception.
 
-Use the variables at the top of `app/site.css`. Don't write new colours for text, lines or backgrounds.
+The other is BlueKit Bloom (`registry/bloom`, everything under `/bloom`). It has its own look, set by the `--bloom-` variables, and may use serif headings, paper, ribbon and flowers. The rest still holds there: no glass, glow, pill badges, small label above a heading, emoji, rows of equal cards, thick line on one side, purple gradient or invented quotes. In Bloom:
+
+- A drawing does a job: it shows a state, holds something, or marks progress. One decorative moment in each view.
+- The flowers are the owner's own Procreate drawings, traced into `bloom-flower.tsx` (from the front) and `bloom-plants.tsx` (whole plants). Use these. `components/bloom/paper.tsx` makes them into paper, a stamp and a tart. Never put the owner's original paintings in this repository. Never invent another flower or use an icon set. If something is missing, ask for a drawing.
+- Colours come from `--bloom-` variables with a fallback, so all eight aesthetics work. `packages/bluekit/test/bloom.test.ts` checks contrast.
+- It must work with a keyboard, on a phone, and with reduced motion before it's pretty.
+
+## Website: colours, type and corners
+
+Use the variables at the top of `app/site.css`. Don't write new values in the page styles.
 
 | Variable | For |
 | --- | --- |
 | `--paper`, `--wash`, `--chip` | The page, quiet panels, small fills |
-| `--ink`, `--soft` | Text, and less important text |
+| `--ink`, `--soft` | Text, and less important text. Navy, not black or grey |
 | `--line`, `--edge`, `--edge-2` | Dividing lines, borders, stronger borders |
-| `--pick` | What's selected or focused. Nothing else |
+| `--blue`, `--blue-2`, `--on-blue` | Main actions, what's selected, focus and "you are here". `--blue-2` is for hover, `--on-blue` for text on it. Never decoration |
 | `--bad` | Errors |
+| `--r1`, `--r2`, `--r3` | Corners of 2, 4 and 6px: small marks, controls, panels |
+| `--t1` to `--t8` | Text sizes, from 13px to 46px |
+| `--narrow` | The narrow cut of the font, for large headings |
 
-- The banner's blues are fixed in both themes: `#14508C`, with `#0B2F54` for the code box.
-- The font is Instrument Sans. Headings are weight 600 with tight letter spacing. Body text is 16px, and nothing is below 13px.
+- The font is Instrument Sans. `h1` and `h2` use its narrow cut. Headings under 20px use the normal width.
+- The banner's blues are fixed in both themes: `#14508C`, with `#0A2A4A` for the command box.
 - Every page has a light and a dark theme. Component examples stay on a light surface in both.
+- The square handle marks the current page in every list. The box with four handles is only for something being edited.
+
+## Library components
+
+People put these in their own apps, so they stay neutral: near-black, white and grey, in the app's own font.
+
+- Corners: 4px on small marks, 6px on controls, 10px on panels and pictures. Full circles only for faces, radio buttons, dots, sliders and round arrow buttons.
+- Shadows only on things that float. Menus, popovers and toasts: `0 4px 16px #18181B1F`. Dialogs: `0 12px 32px #18181B2E`.
+- Fields show focus with a darker border and `0 0 0 1px` in the same colour. Buttons and links use a 2px outline, 2px away.
+- Flat colours. A gradient is fine only to keep words readable on a photo, or to draw a control such as a slider.
+- Each style of a component has to differ in how it works or what it's for, not only in decoration.
 
 ## Layout
 
 - Pages are 1280px wide at most, with 32px at the sides and 20px on phones.
-- Line things up on the left. Put the heading on one side and the detail on the other, instead of centring everything.
+- Line things up on the left. Put the heading on one side and the detail on the other.
 - Separate sections with space and one thin line. Use a box only for something with its own actions.
-- Don't give two sections in a row the same shape.
-- Corners follow size: 8 or 9px on buttons and fields, 12px on panels, 14px on the largest.
+- Lists of components are one ruled sheet, from A to Z.
 
 ## Use BlueKit to build BlueKit
 
-- Look in `registry/components` and `registry/motion` before you write a button, field, carousel or effect. The home page uses `BasicInput`, `SolidButton`, `CopyAction`, `FanCarousel` and `WaterRipple`.
+- Look in `registry/components` and `registry/motion` before you write a button, field, carousel or effect.
 - If one nearly fits, add a small option to it, so everyone gets it. Don't copy it.
-- Show real components in pictures. The Explore cards are in `public/examples/explore-*.webp`.
-- The selection box with four square handles is BlueKit's own sign. Use it only for something being edited.
+- Show working components, not drawings of them. Name the motion you use and link to it, as the banner does.
+- The Explore cards are pictures of real parts, in `public/examples/explore-*.webp`. Make them again if those parts change.
 
 ## Motion
 
-- One large effect on a page. On the home page it's the water behind the banner, with nothing else moving in front of it.
-- Don't put sample buttons or fields where people could take them for real ones. Show them inside a clear example.
+- One large effect on a page. On the home page it's the water behind the banner.
 - Movement has to explain something. If you can't say what, leave it out.
 - Anything that moves by itself needs a Pause button. It stops off screen, and for people who ask for less movement.
 - Load WebGL separately with `next/dynamic`, so the words never wait for it.
@@ -79,19 +109,17 @@ Use the variables at the top of `app/site.css`. Don't write new colours for text
 | Pages | `views/`, shown by a one-line file in `app/` |
 | Parts of the website | `components/` |
 | Header and footer | `components/shell.tsx`. Both use the same menu |
-| Website styles | `app/site.css`. Motion pages use `app/motion/motion.css` |
+| Website styles | `app/site.css`. Motion pages use `app/motion/motion.css`, and Bloom pages add `app/bloom/bloom.css` |
 | Components people install | `registry/components/<type>/<name>/` |
 | Animations people install | `registry/motion/<type>/<name>/` |
-
-Lists of components run from A to Z.
+| Bloom components people install | `registry/bloom/<motion or ui>/<name>/`, with their words in `registry/bloom.ts` |
 
 ## Before you finish
 
 1. Look at the page at 1280, 820, 390 and 320px wide, in light and dark. Nothing may scroll sideways.
-2. Use it with only the keyboard.
-3. Turn on reduced motion and look again.
-4. Try the empty, wrong, waiting and finished states of every form.
-5. Run `npm test` and `npm run build`.
-6. Read the "Never" list once more against what you made.
+2. Use it with only the keyboard, and with reduced motion on.
+3. Try the empty, wrong, waiting and finished states of every form.
+4. Run `npm test` and `npm run build`. The tests check library components for glass, glows, pills and stray corner sizes.
+5. Ask: would this work for another product with a new logo? Does each section help someone? Is the product the strongest thing here? If not, keep going.
 
 Don't commit, push, deploy or publish. The owner does that.

@@ -28,7 +28,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 1px solid #8E8E99;
-  border-radius: 8px;
+  border-radius: 6px;
   box-shadow: none;
   font: inherit;
   font-size: 16px;
@@ -48,7 +48,7 @@
 .bk-basic-input:focus {
   border-color: #18181B;
   outline: 0;
-  box-shadow: 0 0 0 3px #18181B2B;
+  box-shadow: 0 0 0 1px #18181B;
 }
 
 .bk-basic-input[aria-invalid="true"] {
@@ -56,7 +56,7 @@
 }
 
 .bk-basic-input[aria-invalid="true"]:focus {
-  box-shadow: 0 0 0 3px #B4231A33;
+  box-shadow: 0 0 0 1px #B4231A;
 }
 
 .bk-basic-input:disabled {

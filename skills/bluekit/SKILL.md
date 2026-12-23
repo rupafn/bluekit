@@ -32,16 +32,23 @@ For a whole page, read layout, type, color and words.
 - A small label above a heading, such as "OUR FEATURES". Write a better heading.
 - A thick coloured border down the left of a card.
 - A centred headline, a line of grey text, two buttons, then three equal cards with icons.
-- Purple or blue gradients, gradient text, glowing blobs or glass panels.
-- An orange and cream palette, or the Inter font, unless the app already uses them.
-- Emoji as icons.
-- Every section fading in as you scroll.
+- Purple or blue gradients, gradient text, glowing edges, glass panels, or shapes floating in the background.
+- An orange and cream palette, or Inter, Roboto, Arial or the system font as the main typeface, unless the app already uses them.
+- Pill shapes on everything, or one large corner size on every box.
+- A card around every section, or an icon in a tinted square above every heading. An icon has to help someone find or do something.
+- Two sections in a row with the same layout, or large empty gaps that group nothing.
+- Emoji as icons, or generic made-up illustrations. Show the real product.
+- Every section fading in as you scroll, or a movement nobody asked for.
+- Invented quotes, customer logos or numbers, or lines such as "Elevate your workflow" and "Unlock your potential".
+
+These rules are for the page and for each component in it. If the person asks for one of these styles, do what they ask.
 
 ## If BlueKit is connected
 
 - New page: call `get_design_direction` and `recommend_components` first.
 - Page that exists: call `audit_ui` and `suggest_ui_improvements`. Show the plan, and change only what the person chooses.
 - Animation or effects: call `recommend_motion` first, and say why it fits. Add one only if the person wants it.
+- BlueKit Bloom, or a look such as botanical, coquette, porcelain or quiet luxury: call `recommend_bloom`. Set the variables it gives you once, build the page, and add one decorative piece last. Never choose this look because of someone's gender.
 - Finished: call `audit_ui` on the files you changed, and fix confirmed issues.
 - Moving files: always show `preview_restructuring` and wait for a clear yes.
 

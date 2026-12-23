@@ -1,0 +1,129 @@
+.bk-ribbon-toggle {
+  --ribbon: var(--bloom-petal-deep, #A34F69);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--bloom-ink, #292329);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.bk-ribbon-toggle[data-side="after"] {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.bk-ribbon-toggle > label {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.bk-ribbon-toggle > label > span {
+  display: block;
+  color: var(--bloom-soft, #6B5A5E);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.bk-ribbon-toggle-slot {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 32px;
+  margin-top: -4px;
+}
+
+.bk-ribbon-toggle input {
+  position: absolute;
+  inset: -6px 0;
+  z-index: 1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bk-ribbon-toggle svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.bk-ribbon-toggle-cloth {
+  fill: color-mix(in srgb, var(--bloom-line, #DDCFCB) 46%, var(--bloom-surface, #FFFDFA));
+  stroke: color-mix(in srgb, var(--bloom-ink, #292329) 58%, var(--bloom-surface, #FFFDFA));
+}
+
+.bk-ribbon-toggle-seam {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bloom-ink, #292329) 30%, var(--bloom-surface, #FFFDFA));
+  stroke-width: 0.7;
+  stroke-dasharray: 2 1.6;
+}
+
+.bk-ribbon-toggle-seam[data-light] {
+  stroke: #FFFFFF;
+  stroke-opacity: 0.55;
+  stroke-width: 0.6;
+}
+
+/* Off, the ribbon loses its colour as well as its length. */
+.bk-ribbon-toggle:not([data-on]) .bk-ribbon-toggle-slot {
+  --ribbon: color-mix(in srgb, var(--bloom-soft, #6B5A5E) 58%, var(--bloom-surface, #FFFDFA));
+}
+
+.bk-ribbon-toggle-dark {
+  stop-color: color-mix(in srgb, var(--ribbon) 78%, #2A0C18);
+  transition: stop-color 200ms;
+}
+
+.bk-ribbon-toggle-mid {
+  stop-color: var(--ribbon);
+  transition: stop-color 200ms;
+}
+
+.bk-ribbon-toggle-light {
+  stop-color: color-mix(in srgb, var(--ribbon) 70%, #FFFFFF);
+  transition: stop-color 200ms;
+}
+
+.bk-ribbon-toggle-gold {
+  fill: #C9A25F;
+  stroke: #7D5A28;
+  stroke-width: 0.7;
+}
+
+.bk-ribbon-toggle-shine {
+  fill: none;
+  stroke: #FFF1CC;
+  stroke-width: 1;
+}
+
+.bk-ribbon-toggle-tick {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bk-ribbon-toggle input:focus-visible + svg {
+  outline: 2px solid var(--bloom-accent, #702D45);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.bk-ribbon-toggle[data-off] {
+  color: color-mix(in srgb, var(--bloom-soft, #6B5A5E) 84%, var(--bloom-paper, #FBF8F4));
+}
+
+.bk-ribbon-toggle[data-off] :is(input, label) {
+  cursor: not-allowed;
+}
+
+.bk-ribbon-toggle[data-off] svg {
+  filter: grayscale(0.8);
+  opacity: 0.6;
+}

@@ -9,7 +9,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 0;
-  box-shadow: 0 0 48px #00000033;
+  box-shadow: 0 0 24px #18181B29;
   font-size: 16px;
   text-align: left;
 }
@@ -34,7 +34,7 @@
   height: auto;
   max-height: 85dvh;
   margin: auto 0 0;
-  border-radius: 16px 16px 0 0;
+  border-radius: 10px 10px 0 0;
 }
 
 .bk-drawer-box {
@@ -67,7 +67,7 @@
   background: none;
   color: inherit;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-size: 24px;
   line-height: 1;

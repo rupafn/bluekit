@@ -25,7 +25,7 @@
   margin: 0;
   background-color: #F4F5F7;
   color: inherit;
-  border-radius: 18px;
+  border-radius: 10px;
   overflow: hidden;
 }
 
@@ -34,21 +34,19 @@
   display: grid;
   place-items: center;
   height: 210px;
-  color: #A9C1FF;
-  background-image: radial-gradient(#FFFFFF 1px, transparent 1.4px), radial-gradient(110% 100% at 50% 0%, currentColor, transparent 78%);
-  background-size: 14px 14px, 100% 100%;
+  background-color: #CBD9F2;
 }
 
 .bk-art-grid > ul > li[data-tone="lilac"] > .bk-art-grid-art {
-  color: #D3BCF2;
+  background-color: #D9D3EA;
 }
 
 .bk-art-grid > ul > li[data-tone="green"] > .bk-art-grid-art {
-  color: #A6DEC6;
+  background-color: #C6DDD0;
 }
 
 .bk-art-grid > ul > li[data-tone="pink"] > .bk-art-grid-art {
-  color: #F5B9CF;
+  background-color: #EBD0D6;
 }
 
 .bk-art-grid-art > * {
@@ -59,7 +57,7 @@
 
 .bk-art-grid-words {
   margin-top: auto;
-  padding: 4px 20px 20px;
+  padding: 18px 20px 20px;
 }
 
 .bk-art-grid-words > :is(h2, h3, h4) {

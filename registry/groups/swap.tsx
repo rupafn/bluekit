@@ -80,6 +80,6 @@ export const items: Item[] = [
   input("basic-input", "Basic", "A label with a plain field under it. Works anywhere.", "BasicInput", BasicInput, { label: "Email address", body: "you@example.com" }, { type: "email" }),
   input("floating-input", "Floating", "The label sits inside, and moves up when you type.", "FloatingInput", FloatingInput as InputLike, { label: "Full name", body: "" }, {}, false),
   input("reveal-input", "Reveal", "An icon slides in when you click it.", "RevealInput", RevealInput, { label: "Search", body: "Find a class" }, { type: "search" }),
-  input("line-input", "Line", "A pill that opens into a line when you point at it.", "LineInput", LineInput, { label: "City", body: "Where do you live?" }),
+  input("line-input", "Line", "A box that opens into a line when you point at it.", "LineInput", LineInput, { label: "City", body: "Where do you live?" }),
   input("prefix-input", "Prefix", "Fixed text before or after what people type.", "PrefixInput", PrefixInput as InputLike, { label: "Website", body: "yoursite.com" }, { before: "https://" }),
 ];

@@ -1,0 +1,329 @@
+.bk-wax-seal-reveal {
+  --wax: var(--bloom-accent, #8A2F49);
+  --envelope: var(--bloom-wash, #F0DCDD);
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: min(100%, 400px);
+  min-height: 370px;
+  padding: 20px;
+  color: var(--bloom-ink, #292329);
+  perspective: 1100px;
+}
+
+/* The envelope stays in the middle. The letter decides how tall everything is, so nothing on the page moves when it opens. */
+.bk-wax-seal-reveal-back,
+.bk-wax-seal-reveal-shadow,
+.bk-wax-seal-reveal-front,
+.bk-wax-seal-reveal-flap {
+  position: absolute;
+  top: calc(50% - 83px);
+  left: 20px;
+  width: calc(100% - 40px);
+  height: 226px;
+}
+
+.bk-wax-seal-reveal-back {
+  filter: drop-shadow(0 2px 3px #4A28301F) drop-shadow(0 10px 18px #4A28301A);
+}
+
+.bk-wax-seal-reveal-inside {
+  fill: color-mix(in srgb, var(--envelope) 78%, #6A4048);
+}
+
+.bk-wax-seal-reveal-lining {
+  fill: color-mix(in srgb, var(--wax) 22%, var(--envelope));
+}
+
+.bk-wax-seal-reveal-letter {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 28px);
+  min-height: 184px;
+  padding: 26px 24px;
+  display: grid;
+  align-content: center;
+  background-color: var(--bloom-surface, #FFFDFA);
+  border-radius: 2px;
+  outline: 0;
+  box-shadow: 0 0 0 1px #6A40481A, 0 3px 10px #4A28301F;
+  opacity: 0;
+}
+
+.bk-wax-seal-reveal-front {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bk-wax-seal-reveal-sides {
+  fill: color-mix(in srgb, var(--envelope) 94%, #6A4048);
+}
+
+.bk-wax-seal-reveal-pocket {
+  fill: var(--envelope);
+}
+
+.bk-wax-seal-reveal-to {
+  position: absolute;
+  bottom: calc(50% - 128px);
+  z-index: 3;
+  margin: 0;
+  font-family: var(--bloom-hand, "Segoe Print", "Bradley Hand", cursive);
+  font-size: 23px;
+  line-height: 1.1;
+  transition: opacity calc(var(--time) * 0.1);
+}
+
+.bk-wax-seal-reveal-flap {
+  z-index: 4;
+  height: 140px;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.bk-wax-seal-reveal-flap > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  backface-visibility: hidden;
+}
+
+.bk-wax-seal-reveal-flap > svg:nth-child(2) {
+  transform: rotateX(180deg) scaleY(-1);
+}
+
+.bk-wax-seal-reveal-top {
+  fill: color-mix(in srgb, var(--envelope) 88%, #FFFFFF);
+  filter: drop-shadow(0 1.5px 2px #4A283038);
+}
+
+.bk-wax-seal-reveal-seal {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: calc(50% - 50px);
+  z-index: 5;
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.bk-wax-seal-reveal-seal:focus-visible {
+  outline: 2px solid var(--bloom-accent, #702D45);
+  outline-offset: 2px;
+}
+
+.bk-wax-seal-reveal-seal > svg {
+  display: block;
+  overflow: visible;
+  transition: transform 160ms;
+}
+
+.bk-wax-seal-reveal:has(.bk-wax-seal-reveal-seal:enabled:active) :is(.bk-wax-seal-reveal-seal > svg, .bk-wax-seal-reveal-stuck) {
+  transform: scale(0.965);
+}
+
+.bk-wax-seal-reveal text {
+  font-family: var(--bloom-display, "Iowan Old Style", Palatino, Georgia, serif);
+  font-weight: 500;
+}
+
+/* The upper part of the wax holds on to the flap, and goes with it. */
+.bk-wax-seal-reveal-flap > .bk-wax-seal-reveal-stuck {
+  inset: 79px auto auto calc(50% - 50px);
+  width: 100px;
+  height: 100px;
+  transition: transform 160ms;
+}
+
+.bk-wax-seal-reveal-print {
+  opacity: 0.5;
+}
+
+.bk-wax-seal-reveal-shadow {
+  z-index: 3;
+  height: 140px;
+  fill: #4A2830;
+  opacity: 0;
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.bk-wax-seal-reveal-cracks {
+  fill: none;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.bk-wax-seal-reveal-cracks path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1.01;
+}
+
+.bk-wax-seal-reveal-chip {
+  fill: var(--wax);
+  stroke: color-mix(in srgb, var(--wax) 60%, #FFFFFF);
+  stroke-width: 0.7;
+  opacity: 0;
+}
+
+.bk-wax-seal-reveal-chip > path {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* The back of the letter, folded down over its lower half. */
+.bk-wax-seal-reveal-fold {
+  position: absolute;
+  inset: 50% 0 0;
+  background-color: color-mix(in srgb, var(--bloom-surface, #FFFDFA) 95%, #6A4048);
+  background-image: linear-gradient(#6A40482B, #0000 10px);
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 0 0 1px #6A40481F, 0 3px 8px #4A283026;
+  transform-origin: 50% 0;
+}
+
+.bk-wax-seal-reveal[data-open] .bk-wax-seal-reveal-seal {
+  pointer-events: none;
+}
+
+.bk-wax-seal-reveal[data-open] .bk-wax-seal-reveal-to {
+  opacity: 0;
+}
+
+.bk-wax-seal-reveal[data-open] .bk-wax-seal-reveal-flap {
+  z-index: 0;
+  transform: rotateX(180deg) scaleY(0.62);
+}
+
+.bk-wax-seal-reveal[data-open] .bk-wax-seal-reveal-letter {
+  z-index: 6;
+  opacity: 1;
+}
+
+/* Opening, in order: cracks run through the wax, it snaps, the flap lifts with its part of the seal, the folded letter rises, comes down in front, and unfolds. */
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-cracks path {
+  animation: bk-wax-seal-crack calc(var(--time) * 0.07) cubic-bezier(0.3, 0, 0.2, 1) calc(var(--time) * (0.005 + var(--late, 0) * 0.07)) both;
+}
+
+/* This one is the break itself. Once it's open, there's no line left. */
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-cracks > [data-goes] {
+  opacity: 0;
+  transition: opacity calc(var(--time) * 0.02) calc(var(--time) * 0.125);
+}
+
+.bk-wax-seal-reveal[data-play] :is(.bk-wax-seal-reveal-seal > svg, .bk-wax-seal-reveal-stuck) {
+  transition: none;
+  animation: bk-wax-seal-snap calc(var(--time) * 0.17) linear both;
+}
+
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-chip {
+  animation: bk-wax-seal-chip calc(var(--time) * 0.2) linear calc(var(--time) * (0.128 + var(--late))) forwards;
+}
+
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-chip > path {
+  animation: bk-wax-seal-turn calc(var(--time) * 0.2) linear calc(var(--time) * (0.128 + var(--late))) forwards;
+}
+
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-flap {
+  animation: bk-wax-seal-flap calc(var(--time) * 0.34) linear calc(var(--time) * 0.125) both;
+}
+
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-flap > svg:nth-child(-n + 2) {
+  animation: bk-wax-seal-light calc(var(--time) * 0.34) linear calc(var(--time) * 0.125) both;
+}
+
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-shadow {
+  animation: bk-wax-seal-shadow calc(var(--time) * 0.17) linear calc(var(--time) * 0.125) both;
+}
+
+.bk-wax-seal-reveal[data-play] .bk-wax-seal-reveal-letter {
+  animation: bk-wax-seal-letter calc(var(--time) * 0.58) linear calc(var(--time) * 0.4) backwards;
+}
+
+.bk-wax-seal-reveal-fold {
+  animation: bk-wax-seal-unfold calc(var(--time) * 0.18) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--time) * 0.79) both;
+}
+
+.bk-wax-seal-reveal[data-open]:not([data-play]) .bk-wax-seal-reveal-seal {
+  visibility: hidden;
+}
+
+@keyframes bk-wax-seal-crack {
+  to { stroke-dashoffset: 0; }
+}
+
+/* It gives a little under the thumb, then lets go. */
+@keyframes bk-wax-seal-snap {
+  0% { transform: scale(0.965); }
+  70% { transform: scale(0.955) rotate(-0.8deg); }
+  78% { transform: translateY(1.6px) scale(1.01) rotate(0.6deg); }
+  90% { transform: translateY(-0.4px); }
+  100% { transform: none; }
+}
+
+/* Straight out, but up and then down, as anything thrown does. */
+@keyframes bk-wax-seal-chip {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.2, 0.65, 0.5, 1); }
+  28% { transform: translate(calc(var(--out) * 0.34), var(--up)); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--out), 150px); }
+}
+
+@keyframes bk-wax-seal-turn {
+  to { transform: rotate(var(--turn)); }
+}
+
+/* It springs up a little when the wax lets go, waits, and then turns right over and settles. */
+@keyframes bk-wax-seal-flap {
+  0% { z-index: 4; transform: rotateX(0) scaleY(1); animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }
+  12% { transform: rotateX(17deg) scaleY(1); animation-timing-function: ease-in-out; }
+  24% { transform: rotateX(12deg) scaleY(1); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.6); }
+  54% { z-index: 4; transform: rotateX(90deg) scaleY(0.92); animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1); }
+  54.1% { z-index: 0; }
+  82% { transform: rotateX(188deg) scaleY(0.64); animation-timing-function: ease-in-out; }
+  100% { z-index: 0; transform: rotateX(180deg) scaleY(0.62); }
+}
+
+@keyframes bk-wax-seal-light {
+  0%, 24%, 100% { filter: none; }
+  12% { filter: brightness(1.03); }
+  53% { filter: brightness(0.92) saturate(1.25); }
+  60% { filter: brightness(0.93) saturate(1.2); }
+}
+
+@keyframes bk-wax-seal-shadow {
+  0% { opacity: 0; transform: none; }
+  24% { opacity: 0.2; transform: translateY(5px) scale(1.01); }
+  48% { opacity: 0.17; transform: translateY(4px) scale(1.01); }
+  100% { opacity: 0; transform: translateY(16px) scaleY(0.4); }
+}
+
+@keyframes bk-wax-seal-letter {
+  0% { z-index: 1; opacity: 1; transform: translateY(-64px) scale(var(--small)); clip-path: inset(50% -8px -12px); animation-timing-function: cubic-bezier(0.4, 0, 0.25, 1); }
+  38% { z-index: 1; transform: translateY(var(--rise)) scale(var(--small)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  38.1% { z-index: 6; }
+  65% { z-index: 6; transform: translateY(0) scale(0.98); clip-path: inset(50% -8px -12px); animation-timing-function: ease-in-out; }
+  68% { clip-path: inset(50% -8px -12px); }
+  82% { transform: translateY(-1px) scale(1.012); clip-path: inset(48% -8px -12px); }
+  98% { clip-path: inset(-12px -8px); }
+  100% { z-index: 6; transform: none; clip-path: inset(-12px -8px); }
+}
+
+/* Folded down, standing up, then flat behind what's written. */
+@keyframes bk-wax-seal-unfold {
+  0% { transform: perspective(900px) rotateX(0); }
+  50% { filter: brightness(0.9); opacity: 1; }
+  51% { opacity: 0; }
+  100% { transform: perspective(900px) rotateX(180deg); opacity: 0; }
+}

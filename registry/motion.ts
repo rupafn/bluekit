@@ -16,7 +16,7 @@ export type MotionCategory = keyof typeof motionCategories;
 export type Control =
   | { prop: string; label: string; kind: "range"; min: number; max: number; step: number; unit?: string }
   | { prop: string; label: string; kind: "choice"; options: string[] }
-  | { prop: string; label: string; kind: "color" | "switch" | "text" | "image" }
+  | { prop: string; label: string; kind: "color" | "switch" | "text" | "image"; /** Which --bloom- variable a colour follows until it's set. */ from?: string }
   | { prop: string; label: string; kind: "colors"; count: number };
 export type MotionFacts = {
   id: string;
@@ -50,15 +50,15 @@ export type MotionFacts = {
   tier: "free" | "pro";
 };
 
-const range = (prop: string, label: string, min: number, max: number, step: number, unit?: string): Control => ({ prop, label, kind: "range", min, max, step, unit });
-const choice = (prop: string, label: string, ...options: string[]): Control => ({ prop, label, kind: "choice", options });
-const only = (kind: "color" | "switch" | "text" | "image") => (prop: string, label: string): Control => ({ prop, label, kind });
-const color = only("color"), toggle = only("switch"), words = only("text"), image = only("image");
-const colors = (prop: string, label: string, count: number): Control => ({ prop, label, kind: "colors", count });
-const easing = choice("easing", "Easing", "smooth", "gentle", "sharp", "overshoot", "linear");
+export const range = (prop: string, label: string, min: number, max: number, step: number, unit?: string): Control => ({ prop, label, kind: "range", min, max, step, unit });
+export const choice = (prop: string, label: string, ...options: string[]): Control => ({ prop, label, kind: "choice", options });
+export const only = (kind: "color" | "switch" | "text" | "image") => (prop: string, label: string): Control => ({ prop, label, kind });
+export const color = only("color"), toggle = only("switch"), words = only("text"), image = only("image");
+export const colors = (prop: string, label: string, count: number): Control => ({ prop, label, kind: "colors", count });
+export const easing = choice("easing", "Easing", "smooth", "gentle", "sharp", "overshoot", "linear");
 const trigger = choice("trigger", "Starts when", "view", "mount", "hover", "click");
-const duration = (max = 3) => range("duration", "Duration", 0.2, max, 0.05, "s"), delay = range("delay", "Delay", 0, 2, 0.05, "s");
-const fontSize = (min: number, max: number) => range("fontSize", "Font size", min, max, 1, "px");
+export const duration = (max = 3) => range("duration", "Duration", 0.2, max, 0.05, "s"), delay = range("delay", "Delay", 0, 2, 0.05, "s");
+export const fontSize = (min: number, max: number) => range("fontSize", "Font size", min, max, 1, "px");
 const springy = [range("stiffness", "Spring stiffness", 40, 500, 5), range("damping", "Spring damping", 4, 50, 1)];
 
 const REAL = "Screen readers get the whole text at once. The moving copy is hidden from them.";

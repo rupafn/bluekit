@@ -1,0 +1,153 @@
+.bk-habit-garden {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  background-color: var(--bloom-surface, #FFFDFA);
+  color: var(--bloom-ink, #292329);
+  border: 1px solid var(--bloom-line, #DDCFCB);
+  border-radius: var(--bloom-radius, 4px);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.bk-habit-garden-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: color-mix(in srgb, var(--bloom-wash, #F5DFE3) 46%, var(--bloom-surface, #FFFDFA));
+  border-radius: var(--bloom-radius, 4px) var(--bloom-radius, 4px) 0 0;
+}
+
+.bk-habit-garden-soil {
+  fill: color-mix(in srgb, #4E3A31 88%, var(--bloom-wash, #F5DFE3));
+}
+
+.bk-habit-garden-grass {
+  fill: none;
+  stroke: var(--bloom-leaf, #86997A);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.bk-habit-garden > ul {
+  display: grid;
+  margin: 0;
+  padding: 4px 20px;
+  list-style: none;
+}
+
+.bk-habit-garden > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 12px 0;
+}
+
+.bk-habit-garden > ul > li + li {
+  border-top: 1px solid var(--bloom-line, #DDCFCB);
+}
+
+.bk-habit-garden > ul p {
+  margin: 0;
+}
+
+.bk-habit-garden strong {
+  display: block;
+  font-weight: 600;
+}
+
+.bk-habit-garden > ul p > span {
+  color: var(--bloom-soft, #6B5A5E);
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-habit-garden > ul > li > div {
+  display: flex;
+  gap: 4px;
+}
+
+.bk-habit-garden button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  width: 36px;
+  height: 48px;
+  margin: 0;
+  padding: 3px 0 0;
+  background: none;
+  color: var(--bloom-soft, #6B5A5E);
+  border: 1px solid var(--bloom-line, #DDCFCB);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 17px;
+  cursor: pointer;
+}
+
+.bk-habit-garden button:hover:not([aria-disabled]) {
+  border-color: var(--bloom-soft, #6B5A5E);
+}
+
+.bk-habit-garden button[data-today] {
+  color: var(--bloom-ink, #292329);
+  border-color: var(--bloom-ink, #292329);
+  font-weight: 600;
+}
+
+.bk-habit-garden button[aria-disabled] {
+  border-style: dashed;
+  cursor: default;
+}
+
+.bk-habit-garden button:focus-visible {
+  outline: 2px solid var(--bloom-accent, #702D45);
+  outline-offset: 2px;
+}
+
+.bk-habit-garden button[aria-pressed="true"] {
+  background-color: color-mix(in srgb, var(--bloom-leaf, #86997A) 24%, var(--bloom-surface, #FFFDFA));
+  color: color-mix(in srgb, var(--bloom-stem, #51694F) 45%, var(--bloom-ink, #292329));
+}
+
+/* The tick is drawn like a pen stroke. */
+.bk-habit-garden button > svg {
+  position: absolute;
+  inset: auto 3px 3px auto;
+  width: 28px;
+  height: 27px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--bloom-accent, #702D45);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1.02;
+  opacity: 0;
+  pointer-events: none;
+  transition: stroke-dashoffset 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 60ms;
+}
+
+.bk-habit-garden button[aria-pressed="true"] > svg {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+.bk-habit-garden[data-still] * {
+  transition: none !important;
+}
+
+@container (max-width: 460px) {
+  .bk-habit-garden > ul {
+    padding-inline: 14px;
+  }
+
+  .bk-habit-garden > ul > li > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

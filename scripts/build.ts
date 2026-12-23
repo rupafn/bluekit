@@ -7,10 +7,10 @@ import { transform } from "sucrase";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { KindId } from "../registry/kinds.ts";
-import { buildMotion } from "./motion.ts";
+import { BLOOM, buildMotion, MOTION } from "./motion.ts";
 import type { Library, LibraryComponent, PanelData } from "../packages/bluekit/src/types.ts";
 
-type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & typeof import("../registry/design") & typeof import("../registry/motion") & typeof import("../packages/bluekit/src/intelligence/design/principles") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
+type Registry = typeof import("../registry/index") & typeof import("../registry/kinds") & typeof import("../registry/design") & typeof import("../registry/motion") & typeof import("../registry/bloom") & typeof import("../packages/bluekit/src/intelligence/design/principles") & { renderToStaticMarkup: typeof import("react-dom/server").renderToStaticMarkup };
 
 const PACKAGE = "packages/bluekit";
 const CACHE = "node_modules/.cache/bluekit-registry.mjs";
@@ -23,11 +23,11 @@ const words: typeof import("../registry/kinds") = await import(pathToFileURL(NAM
 writeFileSync("registry/names.json", JSON.stringify(Object.fromEntries(Object.entries(words.kinds).map(([id, { title, one, group }]) => [id, { title, one, group }])), null, 1) + "\n");
 
 await build({
-  stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { design } from "./registry/design"; export { motion, motionCategories } from "./registry/motion"; export { principles, principleById } from "./packages/bluekit/src/intelligence/design/principles"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
+  stdin: { contents: `export { items } from "./registry/index"; export { kinds, groups, isSwap, swapKinds } from "./registry/kinds"; export { design } from "./registry/design"; export { motion, motionCategories } from "./registry/motion"; export { bloom, bloomCategories } from "./registry/bloom"; export { principles, principleById } from "./packages/bluekit/src/intelligence/design/principles"; export { renderToStaticMarkup } from "react-dom/server";`, resolveDir: process.cwd() },
   bundle: true, platform: "node", format: "esm", outfile: CACHE, jsx: "automatic", loader: { ".css": "empty" }, logLevel: "error",
   banner: { js: `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` },
 });
-const { items, kinds, groups, isSwap, swapKinds, design, motion, motionCategories, principles, principleById, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
+const { items, kinds, groups, isSwap, swapKinds, design, motion, motionCategories, bloom, bloomCategories, principles, principleById, renderToStaticMarkup }: Registry = await import(pathToFileURL(CACHE).href);
 
 const read = (kind: KindId, id: string, type: "css" | "tsx") => readFileSync(`registry/components/${kinds[kind].folder}/${id}/${id}.${type}`, "utf8");
 
@@ -76,7 +76,8 @@ const markup = Object.values(previews).map((p) => p.html).join("");
 const styled = items.filter(({ id }) => new RegExp(`bk-${id}(?![a-z])`).test(markup)).map(({ id, kind }) => `import "./components/${kinds[kind].folder}/${id}/${id}.css";`);
 writeFileSync("registry/preview-styles.ts", `// Made by scripts/build.ts. The CSS of the examples on the Components page.\n${styled.join("\n")}\n`);
 
-const moving = await buildMotion(motion, motionCategories, toJavaScript);
+const moving = await buildMotion(MOTION, motion, motionCategories, toJavaScript);
+const blooming = await buildMotion(BLOOM, bloom, bloomCategories, toJavaScript, moving.shared);
 
 const data: PanelData = {
   components: components.filter((c) => c.html).map(({ id, name, kind, note, className, css, html }) => ({ id, name, kind: kind as PanelData["components"][number]["kind"], note, className, css, html })),
@@ -103,6 +104,8 @@ const { metafile } = await build({
   define: { __NAME__: JSON.stringify(name), __VERSION__: JSON.stringify(version), __NODE__: JSON.stringify(engines.node) },
   // The other build of this library loads its parts in a way that can't go into one file.
   alias: { "jsonc-parser": "jsonc-parser/lib/esm/main.js" },
+  // Component source is kept as plain strings, so an import written inside one never looks like an import of the program.
+  supported: { "template-literal": false },
   // Some of the libraries still use require.
   banner: { js: `import { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);` },
   plugins: [virtualPanel],
@@ -114,4 +117,4 @@ writeFileSync(`${PACKAGE}/dist/THIRD_PARTY_LICENSES.txt`, `This program includes
   if (!file) throw new Error(`${about.name} has no licence file.`);
   return `${"-".repeat(60)}\n${about.name} ${about.version} (${about.license})\n\n${readFileSync(`${folder}/${file}`, "utf8").trim()}\n`;
 }).join("\n")}`);
-console.log(`Built ${components.length} components, ${moving.items.length} animations, the skills, the panel and the MCP server.`);
+console.log(`Built ${components.length} components, ${moving.items.length} animations, ${blooming.items.length} Bloom components, the skills, the panel and the MCP server.`);

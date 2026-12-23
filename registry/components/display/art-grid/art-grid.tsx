@@ -6,7 +6,7 @@ type Item = {
   text?: ReactNode;
   /** What shows in the coloured part: a picture, or a small piece of your app. */
   art: ReactNode;
-  /** The colour of the glow. Leave out to take turns. */
+  /** The colour behind the art. Leave out to take turns. */
   tone?: "blue" | "lilac" | "green" | "pink";
   /** Makes the whole cell a link. */
   href?: string;

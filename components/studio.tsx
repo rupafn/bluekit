@@ -16,16 +16,19 @@ export const isSwapKind = (id: KindId): id is SwapId => ["button", "action-butto
 const TONES: [Tone, string][] = [["info", "Info"], ["success", "Success"], ["warning", "Warning"], ["error", "Error"]];
 const STATES: [Words["state"], string][] = [[undefined, "Normal"], ["error", "Error"], ["off", "Turned off"]];
 const classOf = (id: string) => `bk-${id}`;
-export type StudioProps = { /** What it can show. */ items: Item[]; kind?: KindId; /** CSS files it already has. The others load when someone changes that component. */ css?: Record<string, string>; children?: ReactNode };
+export type StudioProps = { /** What it can show. */ items: Item[]; kind?: KindId; /** CSS files it already has. The others load when someone changes that component. */ css?: Record<string, string>; children?: ReactNode; /** Shows the edits as text under the panel, the way an agent gets them. */ report?: (edits: Edit[]) => ReactNode };
+/** One thing someone changed. */
+export type Edit = { what: string; text: string; swap: string | null; styles: Record<string, string>; parts: PartStyles; words: string | null };
 
 /** The live preview with the side panel. Shows one kind of component, or a small app with all three. */
-export function Studio({ items, kind, css: given, children }: StudioProps) {
+export function Studio({ items, kind, css: given, children, report }: StudioProps) {
   const itemsOf = (id: KindId) => items.filter((i) => i.kind === id), itemById = (id: string) => items.find((i) => i.id === id)!;
-  const start = (id: string, words?: Words): Slot => ({ id, styles: {}, words: words ?? itemById(id).sample });
+  const start = (id: string, words?: Words, styles: Record<string, string> = {}): Slot => ({ id, styles, words: words ?? itemById(id).sample });
   /** General components have one style, so there's nothing to choose between. */
   const single = Boolean(kind && !isSwapKind(kind));
   const [slots, setSlots] = useState<Partial<Record<KindId, Slot>>>(kind && single ? { [kind]: start(itemsOf(kind)[0].id) } : {
-    button: start(STARTS.button!, kind ? undefined : { label: "Invite a friend" }),
+    // The small app opens with one edit already made, so the text under it has something to show.
+    button: start(STARTS.button!, kind ? undefined : { label: "Invite a friend" }, kind ? undefined : { "border-radius": "20px" }),
     "action-button": start(STARTS["action-button"]!, kind ? undefined : { label: "Book a place" }),
     alert: start(STARTS.alert!),
     input: start(STARTS.input!, kind ? undefined : { label: "Email for your ticket", body: "you@example.com" }),
@@ -47,6 +50,12 @@ export function Studio({ items, kind, css: given, children }: StudioProps) {
     node?.addEventListener("pointerdown", stay);
     return () => { node?.removeEventListener("focusin", stay); node?.removeEventListener("pointerdown", stay); };
   }, []);
+
+  const first = useRef(slots).current;
+  const edits = report ? Object.entries(slots).flatMap(([id, now]): Edit[] => {
+    const from = first[id as KindId]!, parts = now.parts ?? {}, swap = now.id === from.id ? null : now.id, words = now.words.label === from.words.label ? null : now.words.label;
+    return swap || words !== null || Object.keys(now.styles).length || Object.keys(parts).length ? [{ what: nameOf[id as KindId].one, text: from.words.label, swap, styles: now.styles, parts, words }] : [];
+  }) : [];
 
   const slot = slots[picked]!;
   const item = itemById(slot.id);
@@ -73,7 +82,7 @@ export function Studio({ items, kind, css: given, children }: StudioProps) {
   const present = usePresent(stage, slot.id);
   /** True for looks and parts you can't see in the preview now. */
   const away = (name: string | null) => Boolean(name && (isMoment(name) || (present && !present.includes(name))));
-  const marked = part && pane === "adjust" && !isMoment(part) ? selectorsOf(pieces[part]).filter((s) => !/::(?!before|after)/.test(s)).map((s) => `:where(.stage) ${s} {outline: 1.5px dashed #1769E0; outline-offset: -1px;}`).join("\n") : "";
+  const marked = part && pane === "adjust" && !isMoment(part) ? selectorsOf(pieces[part]).filter((s) => !/::(?!before|after)/.test(s)).map((s) => `:where(.stage) ${s} {outline: 1.5px dashed var(--blue); outline-offset: -1px;}`).join("\n") : "";
 
   /** Clicking a piece in the preview picks it. The smallest one wins. */
   const pickPart = (target: EventTarget, id: string) => {
@@ -176,6 +185,7 @@ export function Studio({ items, kind, css: given, children }: StudioProps) {
           </div>
         </aside>
       </div>
+      {report?.(edits)}
       {children}
       {kind && (
         <>

@@ -11,7 +11,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 1px solid #C4C4CC;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-weight: 550;
   line-height: 20px;
@@ -50,7 +50,7 @@
   color: #18181B;
   border: 1px solid #D4D4DA;
   border-radius: 10px;
-  box-shadow: 0 10px 28px #0000001F;
+  box-shadow: 0 4px 16px #18181B1F;
   font-size: 15px;
 }
 

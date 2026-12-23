@@ -1,0 +1,60 @@
+.bk-handwritten-underline {
+  --line: var(--bloom-petal-deep, #A34F69);
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.bk-handwritten-underline > svg {
+  position: absolute;
+  top: calc(100% - 0.36em);
+  left: -1%;
+  z-index: -1;
+  width: 102%;
+  height: 0.62em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bk-handwritten-underline > svg > g > path {
+  fill: var(--line);
+}
+
+.bk-handwritten-underline[data-tool="pencil"] {
+  --line: var(--bloom-soft, #5F5357);
+}
+
+.bk-handwritten-underline[data-tool="highlighter"] {
+  --line: var(--bloom-butter, #F3DF8E);
+}
+
+/* A highlighter goes over the words, so here it goes behind them. */
+.bk-handwritten-underline[data-tool="highlighter"] > svg {
+  top: 0.42em;
+  height: 1em;
+}
+
+.bk-handwritten-underline-draw {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-dasharray: 1.002;
+  stroke-dashoffset: 1.002;
+}
+
+.bk-handwritten-underline[data-stage="playing"] .bk-handwritten-underline-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--time) var(--ease) calc(var(--wait) + var(--time) * var(--n));
+}
+
+.bk-handwritten-underline:is([data-stage="done"], [data-stage="idle"]) .bk-handwritten-underline-draw {
+  stroke-dashoffset: 0;
+}
+
+.bk-handwritten-underline[data-stage="hover"] .bk-handwritten-underline-draw {
+  transition: stroke-dashoffset calc(var(--time) * 0.5) var(--ease);
+}
+
+:is(.bk-handwritten-underline[data-stage="hover"]:hover, :is(a, button):is(:hover, :focus-visible) .bk-handwritten-underline[data-stage="hover"], .bk-handwritten-underline[data-stage="hover"]:focus-within) .bk-handwritten-underline-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--time) var(--ease) calc(var(--wait) + var(--time) * var(--n));
+}

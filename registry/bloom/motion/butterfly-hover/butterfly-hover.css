@@ -1,0 +1,42 @@
+.bk-butterfly-hover {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.bk-butterfly-hover-perch {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -62%;
+  pointer-events: none;
+}
+
+.bk-butterfly-hover-perch span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bk-butterfly-hover-perch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bk-butterfly-hover-vein {
+  fill: none;
+  stroke: #3A2B30;
+  stroke-opacity: 0.5;
+  stroke-width: 0.9;
+}
+
+.bk-butterfly-hover-edge {
+  stroke: color-mix(in srgb, var(--bloom-petal-deep, #A34F69) 34%, #2B1C22);
+}
+
+.bk-butterfly-hover-mark {
+  fill: #3A2B30;
+  stroke: #3A2B30;
+  stroke-linecap: round;
+}

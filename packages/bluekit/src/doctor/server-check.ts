@@ -12,7 +12,7 @@ export function within<T>(work: Promise<T>, ms: number, what: string): Promise<T
 export const freePort = () => new Promise<number>((resolve, reject) => { const s = createServer(); s.once("error", reject); s.listen(0, "127.0.0.1", () => { const { port } = s.address() as { port: number }; s.close(() => resolve(port)); }); });
 
 /** The tools people rely on. If one is missing, that copy of BlueKit is incomplete. */
-const TOOLS = ["search_components", "get_component", "get_setup", "get_guidelines", "get_changes", "finish_change", "search_motion", "get_motion_component", "get_design_guidelines", "audit_ui", "analyze_project_structure", "detect_structure_issues"];
+const TOOLS = ["search_components", "get_component", "get_setup", "get_guidelines", "get_changes", "finish_change", "search_motion", "get_motion_component", "search_bloom", "get_bloom_aesthetic", "recommend_bloom", "get_design_guidelines", "audit_ui", "analyze_project_structure", "detect_structure_issues"];
 type Call = (tool: string, args: Record<string, unknown>) => Promise<any>;
 
 /** Asks each part of BlueKit for something real. An empty answer counts as missing. */

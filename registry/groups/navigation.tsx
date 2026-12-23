@@ -77,7 +77,7 @@ const demos: Partial<Record<GeneralId, Demo>> = {
 
 const styles: Item[] = [
   sliding("dots-carousel", "Dots", "A dot for each slide. The long one is where you are.", "DotsCarousel", DotsCarousel),
-  sliding("arrows-carousel", "Arrows", "See-through arrows sit on the picture.", "ArrowsCarousel", ArrowsCarousel),
+  sliding("arrows-carousel", "Arrows", "Round arrows sit on the picture.", "ArrowsCarousel", ArrowsCarousel),
   pictures("strip-carousel", "Strip", "Every picture shows. The one you point at opens wide.", "StripCarousel", StripCarousel),
   pictures("fan-carousel", "Fan", "Cards on a wheel. Drag it round.", "FanCarousel", FanCarousel),
   pictures("curved-carousel", "Curved", "A wall of pictures that bends around you.", "CurvedCarousel", CurvedCarousel),

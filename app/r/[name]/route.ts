@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { HOME } from "@/components/config";
 import library from "@/packages/bluekit/src/library.json";
-import { motion, motionShared } from "@/packages/bluekit/src/motion.ts";
+import { bloom, bloomOwn, sharedFiles } from "@/packages/bluekit/src/bloom.ts";
+import { motion } from "@/packages/bluekit/src/motion.ts";
 import type { MotionItem } from "@/packages/bluekit/src/types.ts";
 import { applyStyles, checkLine } from "@/packages/bluekit/src/styles.ts";
 import { applyParts, partsOf, type PartStyles } from "@/registry/parts";
@@ -15,13 +16,13 @@ const files = ({ id, kind }: { id: string; kind: string }) => ["css", "tsx"].map
   path: `registry/components/${kinds[kind as KindId].folder}/${id}/${id}.${ext}`, type: ext === "tsx" ? "registry:component" : "registry:file", target: `components/bluekit/${id}.${ext}`,
 }));
 
-/** An animation, with the small files it shares. */
+/** An animation or a Bloom component, with the small files it shares. */
 const motionItem = (m: MotionItem, content: boolean) => ({
-  name: m.id, type: "registry:component", title: `${m.title} animation`, description: m.about, categories: ["motion", m.category], meta: { performance: m.performance, rendering: m.rendering, triggers: m.triggers },
+  name: m.id, type: "registry:component", title: m.type === "bloom" ? `Bloom ${m.title.replace(/^Bloom /, "")}` : `${m.title} animation`, description: m.about, categories: [m.type, m.category], meta: { ...(m.aesthetics ? { aesthetics: m.aesthetics } : {}), performance: m.performance, rendering: m.rendering, triggers: m.triggers },
   files: [
-    ...m.shared.map((s) => ({ path: `registry/motion/${s}.tsx`, type: "registry:component", target: `components/bluekit/${s}.tsx`, ...(content ? { content: motionShared[s].tsx } : {}) })),
-    { path: `registry/motion/${m.category}/${m.id}/${m.id}.css`, type: "registry:file", target: `components/bluekit/${m.id}.css`, ...(content ? { content: m.css } : {}) },
-    { path: `registry/motion/${m.category}/${m.id}/${m.id}.tsx`, type: "registry:component", target: `components/bluekit/${m.id}.tsx`, ...(content ? { content: m.tsx } : {}) },
+    ...m.shared.map((s) => ({ path: `registry/${s in bloomOwn ? "bloom" : "motion"}/${s}.tsx`, type: "registry:component", target: `components/bluekit/${s}.tsx`, ...(content ? { content: sharedFiles[s].tsx } : {}) })),
+    { path: m.source.replace(/tsx$/, "css"), type: "registry:file", target: `components/bluekit/${m.id}.css`, ...(content ? { content: m.css } : {}) },
+    { path: m.source, type: "registry:component", target: `components/bluekit/${m.id}.tsx`, ...(content ? { content: m.tsx } : {}) },
   ],
   ...(content ? { docs: m.usage } : {}),
 });
@@ -48,12 +49,12 @@ function publicJson(request: Request, body: object) {
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "registry.json")
-    return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...motion.map((m) => motionItem(m, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
+    return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry.json", name: "bluekit", homepage: HOME, items: [...library.components.map((c) => ({ ...describe(c), files: files(c) })), ...[...motion, ...bloom].map((m) => motionItem(m, false)), ...Object.keys(SKILL_FOLDERS).map((id) => skillItem(id, false))] });
 
   const skill = name.replace(/\.json$/, "");
   if (Object.hasOwn(SKILL_FOLDERS, skill)) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...skillItem(skill, true) });
 
-  const moving = motion.find((m) => `${m.id}.json` === name);
+  const moving = [...motion, ...bloom].find((m) => `${m.id}.json` === name);
   if (moving) return publicJson(request, { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...motionItem(moving, true) });
   const component = library.components.find((c) => `${c.id}.json` === name);
   if (!component) return Response.json({ error: `There is no "${name}" here.` }, { status: 404 });

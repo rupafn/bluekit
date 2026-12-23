@@ -92,7 +92,8 @@ export type MotionItem = {
   /** The component's name in code, such as WaveText. */
   name: string;
   title: string;
-  type: "motion";
+  /** Which collection it belongs to. */
+  type: "motion" | "bloom";
   category: string;
   also?: string;
   about: string;
@@ -125,6 +126,11 @@ export type MotionItem = {
   featured: boolean;
   added: string;
   tier: "free" | "pro";
+  /** Bloom only: the aesthetics it suits, its keys, its states and a request to try. */
+  aesthetics?: string[];
+  keyboard?: [keys: string, what: string][];
+  states?: string[];
+  ask?: string;
 };
 /** The same without its source. */
 export type MotionFact = Omit<MotionItem, "tsx" | "jsx" | "css">;

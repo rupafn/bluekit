@@ -6,7 +6,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 1px solid #E0E0E5;
-  border-radius: 12px;
+  border-radius: 10px;
   font-size: 15px;
 }
 
@@ -29,7 +29,7 @@
   background: none;
   color: inherit;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-size: 22px;
   line-height: 1;
@@ -62,7 +62,7 @@
   background: none;
   color: inherit;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-variant-numeric: tabular-nums;
   cursor: pointer;

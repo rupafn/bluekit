@@ -32,7 +32,7 @@
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 3 / 2;
-  border-radius: 12px;
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -50,11 +50,10 @@
   height: 44px;
   padding: 0;
   translate: 0 -50%;
-  background-color: #FFFFFF99;
+  background-color: #FFFFFF;
   color: #18181B;
-  border: 1px solid #FFFFFF66;
+  border: 0;
   border-radius: 50%;
-  backdrop-filter: blur(12px) saturate(1.5);
   cursor: pointer;
   transition: background-color 0.18s, opacity 0.18s;
 }
@@ -65,7 +64,7 @@
 }
 
 .bk-arrows-carousel > button:hover {
-  background-color: #FFFFFFD9;
+  background-color: #E9E9ED;
 }
 
 .bk-arrows-carousel > button[aria-disabled="true"] {
@@ -87,9 +86,8 @@
   right: 12px;
   bottom: 12px;
   padding: 3px 10px;
-  background-color: #FFFFFF99;
-  border-radius: 12px;
-  backdrop-filter: blur(12px) saturate(1.5);
+  background-color: #FFFFFF;
+  border-radius: 4px;
   font-variant-numeric: tabular-nums;
   line-height: 18px;
   pointer-events: none;

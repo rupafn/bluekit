@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/instrument-sans";
-import font from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2";
+import "@fontsource-variable/instrument-sans/wdth.css";
+import font from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2";
 import { HOME } from "@/components/config";
 import { THEME_SCRIPT } from "@/components/theme-script";
 import "./site.css";

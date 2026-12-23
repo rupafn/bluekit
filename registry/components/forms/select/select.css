@@ -48,7 +48,7 @@
   background-color: #FFFFFF;
   color: #18181B;
   border: 1px solid #8E8E99;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-size: 16px;
   line-height: 22px;
@@ -63,7 +63,7 @@
 .bk-select:focus-visible {
   border-color: #18181B;
   outline: 0;
-  box-shadow: 0 0 0 3px #18181B2B;
+  box-shadow: 0 0 0 1px #18181B;
 }
 
 .bk-select[aria-invalid="true"] {

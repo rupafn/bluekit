@@ -13,7 +13,7 @@ export function Browse() {
       <Library>
         <h1>Components</h1>
         <p className="lead">{Object.keys(kinds).length} components in {components.length} styles. They use your app's own font, and every one can be changed before you add it.</p>
-        <div className="grid">
+        <div className="grid sheet">
           {kindsByName.map((id) => {
             const styles = facts[id].variants.length, { width, html } = pictures[id];
             return (

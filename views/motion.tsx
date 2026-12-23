@@ -62,7 +62,7 @@ export function MotionDetail({ item }: { item: MotionItem }) {
       <Frame label="Motion" side={<Side here={id} />} aside={<OnThisPage key={id} sections={[["preview", "Preview"], ["code", "Code"], ["installation", "Installation"], ["options", "Options"], ["design-guidance", "Design guidance"], ["for-everyone", "For everyone"], ["small-screens", "Small screens"], ["speed", "Speed"], ["for-your-agent", "For your agent"], ["see-also", "See also"]]} />}>
         <h1>{title}</h1>
         <p className="lead">{item.about}</p>
-        <nav className="mo-tabs" aria-label="On this page">{TABS.map(([to, label]) => <a key={to} href={`#${to}`}>{label}</a>)}</nav>
+        <nav className="mo-tabs" aria-label="Main parts of this page">{TABS.map(([to, label]) => <a key={to} href={`#${to}`}>{label}</a>)}</nav>
         <div id="preview" className="mo-anchor"><Playground key={id} item={{ id, name, title, category, props, controls, demo, inside, triggers }} /></div>
         <Part id="code" title="Code">
           <p>The whole component. It&apos;s yours to change.</p>

@@ -27,7 +27,7 @@
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 3 / 2;
-  border-radius: 12px;
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -48,7 +48,7 @@
   background-color: #FFFFFF;
   color: inherit;
   border: 1px solid #C4C4CC;
-  border-radius: 8px;
+  border-radius: 6px;
   font: inherit;
   font-weight: 550;
   line-height: 20px;
