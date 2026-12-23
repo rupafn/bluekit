@@ -9,10 +9,10 @@ type Choice = ClientId | "other";
 export type InitOptions = { name: string; cwd: string; run: Run; clients?: Choice[]; scope?: Scope; folder?: string; dryRun?: boolean; yes?: boolean };
 type Plan = { ids: ClientId[]; path: string; place: Place; before: string | null; edit: Edit };
 
-const isInside = (path: string, folder: string) => path === folder || path.startsWith(folder.endsWith(sep) ? folder : folder + sep);
-const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : null);
-const real = (path: string): string => (existsSync(path) ? realpathSync(path) : join(dirname(path) === path ? path : real(dirname(path)), basename(path)));
-const isHome = (folder: string) => folder === parse(folder).root || folder === real(homedir());
+export const isInside = (path: string, folder: string) => path === folder || path.startsWith(folder.endsWith(sep) ? folder : folder + sep);
+export const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : null);
+export const real = (path: string): string => (existsSync(path) ? realpathSync(path) : join(dirname(path) === path ? path : real(dirname(path)), basename(path)));
+export const isHome = (folder: string) => folder === parse(folder).root || folder === real(homedir());
 
 /** Finds the project someone is in: the repository, or the nearest folder with a package.json. Agents look in the same place. */
 export function findProject(cwd: string): { folder: string; /** The package they stood in, if the project is bigger than that. */ part?: string } | null {
@@ -27,7 +27,7 @@ export function findProject(cwd: string): { folder: string; /** The package they
 
 export class Stopped extends Error {}
 /** Asks in the terminal. Ctrl+C stops everything before anything is written. */
-function terminal() {
+export function terminal() {
   const lines = createInterface({ input: process.stdin, output: process.stdout });
   const closed = new Promise<never>((_, stop) => lines.once("close", () => stop(new Stopped("Stopped. Nothing was changed."))));
   closed.catch(() => {});
@@ -49,7 +49,7 @@ function terminal() {
 }
 
 /** Swaps the whole file in one step, so a crash can't leave half of it. It keeps the file's permissions. */
-function write(path: string, text: string, isPrivate: boolean) {
+export function write(path: string, text: string, isPrivate: boolean) {
   mkdirSync(dirname(path), { recursive: true });
   const target = real(path), temporary = join(dirname(target), `.${basename(target)}.bluekit-${process.pid}`);
   try {

@@ -27,6 +27,16 @@ To add the visual editor to your app, only for development, ask:
 
 > Set up BlueKit in this project.
 
+### Check it
+
+If something doesn't work, run this in your project:
+
+```bash
+npx bluekitmcp doctor
+```
+
+It checks Node.js, your project, your agents, the server and the visual editor, and says how to fix what's wrong. It changes nothing and sends nothing anywhere. Add `--fix` to choose repairs one by one, `--verbose` for details, or `--json` for scripts. The exit code is 0 if everything needed works, 1 if something doesn't, and 2 if the check couldn't finish.
+
 ### Options
 
 | Option | What it does |
@@ -94,6 +104,6 @@ Set these as environment variables where your agent starts BlueKit.
 | `BLUEKIT_ROOTS` | Folders it may read, separated by `:` (`;` on Windows). Starts as the folder it runs in |
 | `BLUEKIT_MAX_FILES`, `BLUEKIT_MAX_FILE_KB` | Reading limits. They start as 4000 files and 300 KB |
 
-BlueKit only reads your project. It skips `.env` files, keys, builds and anything in `.gitignore`. Your agent makes the changes. The one time BlueKit writes a file itself is when you run `init` and say yes.
+BlueKit only reads your project. It skips `.env` files, keys, builds and anything in `.gitignore`. Your agent makes the changes. BlueKit writes a file itself only when you run `init` or `doctor --fix` and say yes.
 
 Guide: https://bluekit.dev/docs/agents

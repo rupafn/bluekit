@@ -14,14 +14,14 @@ export type Edit =
 
 const NAME = "bluekit";
 /** Windows sometimes needs "cmd /c" in front. That's the same command. */
-const words = (entry: Entry) => { const all = [entry.command, ...(Array.isArray(entry.args) ? entry.args : [])].map(String); return /^cmd(\.exe)?$/i.test(all[0]) && /^\/c$/i.test(all[1] ?? "") ? all.slice(2) : all; };
+export const words = (entry: Entry) => { const all = [entry.command, ...(Array.isArray(entry.args) ? entry.args : [])].map(String); return /^cmd(\.exe)?$/i.test(all[0]) && /^\/c$/i.test(all[1] ?? "") ? all.slice(2) : all; };
 /** Whether an entry starts BlueKit, in this version or an older one, so it's safe to update. */
 export const startsBlueKit = (entry: unknown, name: string): entry is Entry => typeof entry === "object" && entry !== null && words(entry as Entry).some((w) => w === name || w.startsWith(`${name}@`) || /[\\/]bluekit[\\/]bin[\\/]bluekit\.mjs$/.test(w));
 const sameCommand = (entry: Entry, run: Run, name: string) => isDeepStrictEqual(words(entry).map((w) => (w === `${name}@latest` ? name : w)), [run.command, ...run.args]);
 /** The order people expect: type, then the command, then the rest. */
 const ordered = ({ type, ...rest }: Entry, run: Run): Entry => ({ ...(type === undefined ? {} : { type }), ...run, ...rest });
-const isOff = (entry: Entry) => entry.enabled === false || entry.disabled === true;
-const isObject = (value: unknown): value is Data => typeof value === "object" && value !== null && !Array.isArray(value);
+export const isOff = (entry: Entry) => entry.enabled === false || entry.disabled === true;
+export const isObject = (value: unknown): value is Data => typeof value === "object" && value !== null && !Array.isArray(value);
 
 function read(text: string, format: Place["format"]): Data {
   if (format === "toml") {
@@ -112,3 +112,54 @@ function editToml(text: string, now: Entry | undefined, set: Entry, eol: string)
 
 /** What to paste by hand. */
 export const snippet = ({ format, key, extra }: Pick<Place, "format" | "key" | "extra">, run: Run) => (format === "json" ? editJson("", key, undefined, ordered(extra, run), "\n") : editToml("", undefined, ordered(extra, run), "\n")).trimEnd();
+
+/** Everything a settings file says about MCP servers. Throws, in plain words, if the file is broken. */
+export function readServers(text: string, { format, key }: Pick<Place, "format" | "key">): { data: Data; servers: Data; /** BlueKit is written twice under the same name. Only the last one counts. */ twice: boolean } {
+  const plain = text.replace(/^\uFEFF/, ""), data = read(plain, format), servers = data[key];
+  if (servers !== undefined && !isObject(servers)) throw new Error(`Its ${key} isn't a list of named servers.`);
+  const tree = format === "json" ? parseTree(plain, [], { allowTrailingComma: true }) : undefined, list = tree && findNodeAtLocation(tree, [key]);
+  return { data, servers: servers ?? {}, twice: (list?.children ?? []).filter((c) => c.children?.[0].value === NAME).length > 1 };
+}
+
+/** Takes one setting out of an object's text, with its comma. */
+function cut(text: string, setting: Node) {
+  let from = setting.offset, to = from + setting.length;
+  const after = text.slice(to).match(/^\s*,/);
+  if (after) to += after[0].length;
+  else { const before = text.slice(0, from).match(/,(\s*)$/); if (before) { const at = from - before[0].length; text = text.slice(0, at) + text.slice(at + 1); from--; to--; } }
+  // Take the whole line too, if nothing else is on it.
+  const start = text.lastIndexOf("\n", from - 1) + 1, rest = text.slice(to).match(/^[ \t]*(?:\/\/[^\n]*)?(?:\r?\n)/);
+  if (rest && !text.slice(start, from).trim()) return text.slice(0, start) + text.slice(to + rest[0].length);
+  return text.slice(0, from) + text.slice(to).replace(after ? /^[ \t]+/ : /^/, "");
+}
+/**
+ * Removes entries that BlueKit doesn't need, given as the path to each one. A path to an entry that's written twice removes all but the last.
+ * Like editConfig, it reads the result again and gives up unless those entries are the only things that went. Null means it gave up.
+ */
+export function removeEntries(before: string, format: Place["format"], paths: string[][]): string | null {
+  const mark = before.startsWith("\uFEFF") ? "\uFEFF" : "";
+  let text = before.slice(mark.length);
+  try {
+    const wanted = structuredClone(read(text, format));
+    for (const path of paths) {
+      const name = path.at(-1)!;
+      if (format === "toml") {
+        const key = (part: string) => `(?:${part}|"${part}"|'${part}')`.replace(/[.*+^$]/g, "\\$&"), head = new RegExp(`^[ \\t]*\\[[ \\t]*mcp_servers[ \\t]*\\.[ \\t]*${key(name)}[ \\t]*(?:\\.[^\\]]*)?\\]`);
+        let inside = false; const kept: string[] = [], held: string[] = [];
+        for (const line of text.split(/(?<=\n)/)) {
+          if (/^[ \t]*\[/.test(line)) { inside = head.test(line); if (!inside) kept.push(...held); held.length = 0; }
+          // Comments just above the next part belong to that part.
+          if (!inside) kept.push(line); else if (/^\s*(#.*)?\s*$/.test(line)) held.push(line); else held.length = 0;
+        }
+        text = kept.join("");
+        delete wanted.mcp_servers[name];
+      } else {
+        const list = findNodeAtLocation(parseTree(text, [], { allowTrailingComma: true })!, path.slice(0, -1))!;
+        const all = list.children!.filter((c) => c.children?.[0].value === name), twins = all.length > 1;
+        for (const setting of (twins ? all.slice(0, -1) : all).reverse()) text = cut(text, setting);
+        if (!twins) delete path.slice(0, -1).reduce((at: Data, part) => at[part], wanted)[name];
+      }
+    }
+    return isDeepStrictEqual(read(text, format), wanted) ? mark + text : null;
+  } catch { return null; }
+}

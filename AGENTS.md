@@ -1,3 +1,7 @@
+# BlueKit
+
+Before you change how anything looks or reads, follow `.claude/skills/bluekit-design/SKILL.md`. It holds the owner's design choices, so don't ask for them again.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

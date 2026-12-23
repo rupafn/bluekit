@@ -1,28 +1,36 @@
-import Likely from "next/link";
 import { QuietLink as Link } from "../components/link";
 import { Shell } from "../components/shell";
-import { HomeStudio, Styles } from "../components/home-parts";
-import { PACKAGE } from "../components/config";
-import { CopyAction } from "../registry/components/action_buttons/copy-action/copy-action";
-import { groupIds, groups, isSwap, kinds, kindsIn, swapKinds, type SwapId } from "../registry/kinds";
+import { HomeHero } from "../components/home-hero";
+import { EarlyBirds } from "../components/early-birds";
+import { Explore, type Feature } from "../components/explore";
+import { HomeStudio } from "../components/home-parts";
+import { motion } from "../packages/bluekit/src/motion.ts";
+import { kinds } from "../registry/kinds";
+
+const features: Feature[] = [
+  { id: "components", name: "Components", short: `${Object.keys(kinds).length} to choose from`, alt: "A segmented control, a star rating and a progress bar on blue", title: "Components that become your code", about: "Buttons, forms, tables, menus and the rest. The files go into your project, use your font and stay yours to change.", href: "/components", go: "Browse components" },
+  { id: "motion", name: "Motion", short: `${motion.length} animations`, alt: "Layers of blue paper hills and pine trees under a pale sun", title: "Motion you can tune", about: "Water, paper, light and type that move well. Set the speed and strength on the page, then copy it. Your agent also knows when a page is better without.", href: "/motion", go: "See the animations" },
+  { id: "editor", name: "Visual editor", short: "Click it, change it", alt: "A selected button with its corners, background and padding listed below", title: "Edit the app you already have", about: "Click a button in your running app and change its size, colour, corners or words. Your agent gets the exact edit and the file it belongs in.", href: "/docs/connect", go: "Make a visual edit" },
+  { id: "design", name: "Design intelligence", short: "Advice with reasons", alt: "The same letters in faint and dark green, with their contrast, and a note that the text on line 14 is too faint", title: "A second pair of eyes", about: "Your agent picks a direction that suits the product before it builds. Afterwards it checks the page, and names the line, the reason and the fix.", href: "/design", go: "See how it decides" },
+  { id: "codebase", name: "Codebase intelligence", short: "Nothing moves without you", alt: "A folder list where total.ts moves from utils to checkout", title: "Tidy up without the rewrite", about: "It reads how your project is organised and suggests the smallest change that would help. You approve every move first.", href: "/codebase", go: "See an analysis" },
+  { id: "agents", name: "Your agent", short: "One command", alt: "A terminal running npx bluekitmcp init, which asks which coding agents to connect", title: "Works with the agent you use", about: "Claude Code, Cursor, Codex and VS Code. One command connects them. It shows you every change before it writes, and it needs no account or key.", href: "/docs/agents", go: "Connect your agent" },
+];
 
 export function Home() {
   return (
     <Shell>
-      <section className="hero">
-        <h1>Frontend intelligence for AI coding agents</h1>
+      <HomeHero />
+      <section className="early">
         <div>
-          <p>React components your agent can use, design guidance it can check its work against, and a careful way to tidy the code you already have.</p>
-          <p className="links"><Likely className="go" href="/docs">Read the docs</Likely><Link className="bk-bare-button" href="/components"><span data-label>Browse components</span></Link></p>
-          <div className="ask start"><p><code>npx {PACKAGE} init</code></p><CopyAction text={`npx ${PACKAGE} init`}>Copy</CopyAction></div>
-          <p className="start-note">Run this in your project to connect Claude Code, Cursor, Codex or VS Code. <Link href="/docs/agents">See the steps</Link>.</p>
+          <h2>Blocks are next. Early birds hear first.</h2>
+          <p>We're building whole sections you can add to a page and adjust by clicking, the way you do with a button today. Leave your email and you'll know the day the first ones are ready, along with new components and motion.</p>
+        </div>
+        <div>
+          <EarlyBirds />
+          <p className="early-note">We only write when there's something new to use. You can leave the list at any time.</p>
         </div>
       </section>
-      <div className="wide">
-        <HomeStudio />
-        <p className="under">This works in your own running app too. Click a button, the alert or the email field on the left, then change it on the right.</p>
-      </div>
-
+      <Explore features={features} />
       <section className="how">
         <h2>From click to code</h2>
         <ol>
@@ -31,48 +39,10 @@ export function Home() {
           <li><h3>Send</h3><p>Claude, Codex or another agent with MCP support gets the exact files and edits your source.</p></li>
         </ol>
       </section>
-
-      <section className="shelf">
-        <div><h2><Link href="/motion">Motion</Link></h2><p>40 animations to adjust and copy. Your agent also knows when a page is better without one.</p></div>
-        <ul className="ways">
-          <li><h3><Link href="/motion/water-ripple">Water that behaves like water</Link></h3><p>Ripples spread, cross and fade over your logo or photo.</p></li>
-          <li><h3><Link href="/motion/cursor-portrait">A portrait that looks at you</Link></h3><p>Nine pictures of your own, and it follows the pointer.</p></li>
-          <li><h3><Link href="/motion/pop-reveal">A small sign that it worked</Link></h3><p>For the moment something is paid, saved or sent.</p></li>
-        </ul>
-      </section>
-      <section className="shelf">
-        <div><h2><Link href="/design">Design intelligence</Link></h2><p>Helps your agent choose a direction before it builds, and check the result after.</p></div>
-        <ul className="ways">
-          <li><h3><Link href="/design/directions">A direction that fits the product</Link></h3><p>A clinic, a shop and a code tool shouldn't look the same.</p></li>
-          <li><h3><Link href="/design/audit">An audit with evidence</Link></h3><p>The line, the reason and a fix. Taste is kept apart from accessibility.</p></li>
-          <li><h3><Link href="/design/principles">Principles with their limits</Link></h3><p>25 ideas, how well each is supported, and when to ignore it.</p></li>
-        </ul>
-      </section>
-      <section className="shelf">
-        <div><h2><Link href="/codebase">Codebase intelligence</Link></h2><p>Reads how your project is organised and suggests the least that would help. Often that's nothing.</p></div>
-        <ul className="ways">
-          <li><h3><Link href="/codebase/analysis">See how a project fits together</Link></h3><p>Its pattern, names, imports and circles.</p></li>
-          <li><h3><Link href="/codebase/restructuring">Approve each move</Link></h3><p>Folders before and after, with every import that would change. Nothing moves without your yes.</p></li>
-        </ul>
-      </section>
-
-      {(Object.keys(swapKinds) as SwapId[]).map((id) => (
-        <section className="shelf" key={id}>
-          <div><h2><Link href={`/components/${id}`}>{kinds[id].title}s</Link></h2><p>{kinds[id].about}</p></div>
-          <Styles kind={id} />
-        </section>
-      ))}
-      <section className="shelf">
-        <div><h2><Link href="/components">More components</Link></h2><p>The parts most apps need. Add them with one command, or ask your agent for one.</p></div>
-        <div className="more">
-          {groupIds.map((group) => (
-            <div key={group}>
-              <h3>{groups[group].title}</h3>
-              <ul>{kindsIn(group).filter((id) => !isSwap(id)).map((id) => <li key={id}><Link href={`/components/${id}`}>{kinds[id].title}</Link></li>)}</ul>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="wide last">
+        <HomeStudio />
+        <p className="under">Try it here. Click a button, the alert or the email field on the left, then change it on the right. <Link href="/docs/connect">Do this in your own app</Link>.</p>
+      </div>
     </Shell>
   );
 }

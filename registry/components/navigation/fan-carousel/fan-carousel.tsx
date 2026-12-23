@@ -9,13 +9,15 @@ type Props = {
   label: string;
   /** With five or more, it goes round and round. With fewer, it stops at each end. */
   slides: Slide[];
+  /** Runs when another slide comes to the middle. The first is 0. */
+  onSlide?: (index: number) => void;
   className?: string;
 };
 
 /** How much of the width you drag to move one slide. */
 const DRAG = 0.33;
 
-export function FanCarousel({ label, slides, className = "" }: Props) {
+export function FanCarousel({ label, slides, onSlide, className = "" }: Props) {
   const count = slides.length;
   const round = count >= 5;
   const track = useRef<HTMLUListElement>(null);
@@ -41,7 +43,9 @@ export function FanCarousel({ label, slides, className = "" }: Props) {
   const go = (to: number) => {
     const now = wheel.current;
     now.to = round ? to : Math.max(0, Math.min(count - 1, to));
-    setAt(((now.to % count) + count) % count);
+    const middle = ((now.to % count) + count) % count;
+    if (middle !== at) onSlide?.(middle);
+    setAt(middle);
     cancelAnimationFrame(now.frame);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return place(now.to);
     now.last = performance.now();

@@ -20,6 +20,8 @@ You need Node.js 22.6 or newer. You don't need to download this repository.
 3. Start your app, choose BlueKit at the bottom right, pick something and choose **Send to agent**.
 4. Tell your agent "Watch BlueKit" once, and it applies each change as you send it. Or say "Apply my BlueKit changes" to do it one time.
 
+If something doesn't work, run `npx bluekitmcp doctor` in your app's folder. It says what's wrong and how to fix it, and `--fix` offers repairs. The [guide](https://bluekit.dev/docs/troubleshooting) has more.
+
 It works with React apps in a browser, such as Next.js, Vite, React Router and Astro.
 
 **You don't need TypeScript.** BlueKit is written in TypeScript, but every component also comes as plain JavaScript. If your project has no `tsconfig.json`, your agent gets `.jsx` files. The shadcn CLI does the same when `components.json` has `"tsx": false`.
@@ -134,9 +136,12 @@ The website opens at http://localhost:3000. `npm install` also compiles the MCP 
 | `next.config.ts` | How long browsers and Firebase's CDN keep each kind of file |
 | `registry/kinds.ts` | The words on each component page |
 | `views/`, `components/`, `app/` | The website |
+| `.claude/skills/bluekit-design/` | The website's design pattern, for coding agents |
+| `app/early/route.ts` | Saves early bird sign-ups in Cloud Firestore, in `earlyBirds`. It needs a Firestore database in the Firebase project, and works only on the live site |
 | `packages/bluekit/src/cli.ts`, `init.ts` | The commands, and the one that connects a project to an agent |
 | `packages/bluekit/src/clients.ts` | Each agent's files and what they look like |
 | `packages/bluekit/src/config-edit.ts` | Adds BlueKit to a settings file without touching the rest |
+| `packages/bluekit/src/doctor/` | The `doctor` command: the checks, the repairs and the report. It never runs a command from someone's settings |
 | `packages/bluekit/src/server.ts` | The MCP server |
 | `packages/bluekit/src/tools.ts` | The design and project tools |
 | `packages/bluekit/src/workspace.ts` | The only code that reads project files |

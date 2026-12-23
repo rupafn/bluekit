@@ -105,3 +105,20 @@ test("server: a taken port is reported on stderr, and the other tools still work
   const client = await start(4883);
   try { assert.equal((await client.listTools()).tools.length, 19); assert.match(((await client.callTool({ name: "get_changes", arguments: {} })) as any).content[0].text, /4883 is taken/); } finally { await client.close(); other.close(); }
 });
+test("doctor: the installed copy checks React, Next.js and Vite projects", () => {
+  const home = join(root, "home"), entry = { type: "stdio", command: "npx", args: ["-y", about.name] };
+  const projects: Record<string, [string, object, Record<string, string>]> = {
+    react: ["editor-entry", {}, { "src/index.jsx": "export {};" }],
+    next: ["Next.js, App Router", { next: "16" }, { "app/page.tsx": "export default () => <main />;", "app/layout.tsx": `export default ({ children }) => <html><body>{children}{process.env.NODE_ENV === "development" && <script src="http://localhost:4884/bluekit.js" async />}</body></html>;` }],
+    vite: ["Vite", { vite: "8" }, { "index.html": `<div id="root"></div><script type="module" src="/src/main.jsx"></script>`, "src/main.jsx": `if (import.meta.env.DEV) {\n  const script = document.createElement("script");\n  script.src = "http://localhost:4884/bluekit.js";\n  document.head.append(script);\n}` }],
+  };
+  for (const [name, [framework, deps, files]] of Object.entries(projects)) {
+    const folder = join(root, `project ${name}`), all: Record<string, string> = { "package.json": JSON.stringify({ dependencies: { react: "19", "react-dom": "19", ...deps } }), ".mcp.json": JSON.stringify({ mcpServers: { bluekit: entry } }), ...files };
+    for (const [path, content] of Object.entries(all)) { mkdirSync(join(folder, path, ".."), { recursive: true }); writeFileSync(join(folder, path), content); }
+    const r = spawnSync(process.execPath, [bin, "doctor", "--json"], { cwd: folder, env: { ...env, HOME: home, USERPROFILE: home, BLUEKIT_PORT: "4884" }, encoding: "utf8" }), data = JSON.parse(r.stdout), get = (id: string) => data.checks.find((c: any) => c.id === id);
+    assert.equal(r.status, 0, r.stdout); assert.equal(get("handshake").status, "PASS"); assert.equal(get("agent-claude").status, "PASS");
+    if (name !== "react") { assert.equal(get("framework").title, `${framework} detected`); for (const id of ["editor", "editor-entry", "editor-production"]) assert.equal(get(id).status, "PASS", `${name} ${id}`); }
+    assert.deepEqual(readdirSync(folder).sort(), [...new Set(Object.keys(all).map((p) => p.split("/")[0]))].sort());
+  }
+  assert.match(run(["--help"]).stdout, /doctor/);
+});

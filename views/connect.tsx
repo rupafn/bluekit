@@ -1,6 +1,6 @@
 import { Code } from "../components/code";
 import { Ask, Docs, Step, Steps } from "./docs";
-import { PANEL_URL } from "../components/config";
+import { PACKAGE, PANEL_URL } from "../components/config";
 import { QuietLink as Link } from "../components/link";
 
 export function Connect() {
@@ -75,6 +75,7 @@ export function Connect() {
         <p>BlueKit works with React apps that run in a browser, including Next.js, Vite, React Router and Astro. Your project can use TypeScript or plain JavaScript, and your agent gets the files that match. The components use HTML and CSS, so they don't work in React Native screens.</p>
 
       <h2 id="connect-help">If something goes wrong</h2>
+      <p>Run <code>npx {PACKAGE} doctor</code> in your project, or see <Link href="/docs/troubleshooting#no-editor">what to do if the editor isn't there</Link>.</p>
       <dl className="notes">
         <div><dt>A change stays on “Waiting”</dt><dd>Your agent isn't watching. Say “Watch BlueKit” and it picks up what's waiting.</dd></div>
         <div><dt>There's no BlueKit button in your app</dt><dd>Check that your agent is running, then reload the page. If it still isn't there, <Link href="/docs/agents#agent-help">check the connection</Link>.</dd></div>

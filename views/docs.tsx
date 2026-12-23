@@ -12,6 +12,7 @@ const pages = [
   ["/docs/skills", "Teach your agent"],
   ["/docs/agents", "Connect your agent"],
   ["/docs/connect", "Make visual edits"],
+  ["/docs/troubleshooting", "Troubleshooting"],
 ] as const;
 
 export function Docs({ here, title, lead, sections, children }: { here: (typeof pages)[number][0]; title: string; lead: string; sections?: Sections; children: ReactNode }) {
@@ -105,6 +106,8 @@ export function DocsInstall() {
           <p>Type this in your agent's chat, not in the terminal's command line:</p>
           <Ask>Use BlueKit to list available button components.</Ask>
           <p>You should get a list with Solid button, Outline button and others. If your agent asks to use a BlueKit tool, allow it.</p>
+          <p>If you like, check the whole set-up as well. This changes nothing:</p>
+          <SiteCode tabs={[{ name: "Terminal", code: `npx ${PACKAGE} doctor` }]} />
         </Step>
         <Step title="Add your first component">
           <p>Say what you want and where:</p>
@@ -185,6 +188,7 @@ export function DocsInstall() {
       <p>With npm, your agent gets <code>.jsx</code> files if your project has no <code>tsconfig.json</code>. With shadcn, set <code>{`"tsx": false`}</code> in <code>components.json</code>, and the same command gives you <code>.jsx</code> files.</p>
 
       <h2 id="install-help">If something goes wrong</h2>
+      <p>Run <code>npx {PACKAGE} doctor</code> in your project. It finds most problems and says how to fix them. <Link href="/docs/troubleshooting">Troubleshooting</Link> has the rest.</p>
       <dl className="notes">
         <div><dt>npx says “could not determine executable to run”</dt><dd>npx is using an old or empty copy of BlueKit. Run <code>npx {PACKAGE}@latest init</code>.</dd></div>
         <div><dt>BlueKit says there's no project here</dt><dd>Go to the folder that has your app's <code>package.json</code>, and run the command again.</dd></div>

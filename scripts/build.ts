@@ -95,12 +95,12 @@ const virtualPanel: Plugin = {
 };
 // Everything the program needs goes into one file: its libraries, the components, the design knowledge and the panel.
 // So it never looks for a file next to it, and npx has nothing else to download.
-const { name, version } = JSON.parse(readFileSync(`${PACKAGE}/package.json`, "utf8"));
+const { name, version, engines } = JSON.parse(readFileSync(`${PACKAGE}/package.json`, "utf8"));
 rmSync(`${PACKAGE}/dist`, { recursive: true, force: true });
 const { metafile } = await build({
   entryPoints: [`${PACKAGE}/src/cli.ts`], outfile: `${PACKAGE}/dist/cli.mjs`,
   bundle: true, platform: "node", format: "esm", target: "node22", logLevel: "error", metafile: true, legalComments: "none", charset: "utf8",
-  define: { __NAME__: JSON.stringify(name), __VERSION__: JSON.stringify(version) },
+  define: { __NAME__: JSON.stringify(name), __VERSION__: JSON.stringify(version), __NODE__: JSON.stringify(engines.node) },
   // The other build of this library loads its parts in a way that can't go into one file.
   alias: { "jsonc-parser": "jsonc-parser/lib/esm/main.js" },
   // Some of the libraries still use require.

@@ -16,7 +16,7 @@ import panel from "virtual:panel";
 
 declare const __VERSION__: string;
 
-const port = Number(process.env.BLUEKIT_PORT) || 4747;
+export const port = Number(process.env.BLUEKIT_PORT) || 4747;
 /** Agents usually start the server in the project folder, so look there. */
 const detected: Language = existsSync("package.json") && !existsSync("tsconfig.json") ? "js" : "ts";
 const language = z.enum(["ts", "js"]).default(detected).describe("js if the project doesn't use TypeScript.");

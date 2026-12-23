@@ -8,7 +8,7 @@ import "./site.css";
 export const metadata: Metadata = {
   metadataBase: new URL(HOME),
   title: { default: "BlueKit", template: "%s | BlueKit" },
-  description: "Frontend intelligence for AI coding agents. React components, design guidance and project analysis that your agent can use.",
+  description: "Pick a React component, adjust it on the page, and send the exact changes to Claude Code, Cursor or Codex.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

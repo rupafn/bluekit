@@ -142,8 +142,8 @@ export function Agents() {
       <Code tabs={[{ name: "Claude Code", code: "claude mcp remove bluekit" }, { name: "Codex, all projects", code: "codex mcp remove bluekit" }]} />
 
       <h2 id="agent-help">If something goes wrong</h2>
-      <p>First, start BlueKit yourself. If it says it's waiting for an agent, BlueKit is fine and the problem is in the agent's settings. Press <code>Ctrl+C</code> to stop it.</p>
-      <Code tabs={[{ name: "Terminal", code: RUN_MCP }]} />
+      <p>Run this in your project. It checks BlueKit and your agent's settings, and says how to fix what's wrong. <Link href="/docs/troubleshooting">Troubleshooting</Link> has more help.</p>
+      <Code tabs={[{ name: "Terminal", code: `${ON_NPM ? `npx ${PACKAGE}` : RUN_MCP} doctor` }]} />
       <dl className="notes">
         <div><dt>It says it needs a newer Node.js</dt><dd>Check yours with <code>node -v</code>. BlueKit needs 22.6 or newer.</dd></div>
         <div><dt>The set-up command says a file isn't valid</dt><dd>BlueKit won't change a file it can't read. It tells you the line. Fix it, then run the command again.</dd></div>

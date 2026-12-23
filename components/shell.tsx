@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { kinds as facts } from "../packages/bluekit/src/catalog-index.ts";
+import { PACKAGE, REPO } from "./config";
 import { QuietLink } from "./link";
 import { RepoButton } from "./repo-button";
 import { ThemeButton } from "./theme";
@@ -10,6 +11,9 @@ import { kinds, kindsByName, type KindId } from "../registry/kinds";
 export function Mark() {
   return <span className="mark" aria-hidden="true" />;
 }
+/** The same names in the header and the footer. */
+const MENU = [["/components", "Components"], ["/motion", "Motion"], ["/design", "Design intelligence"], ["/codebase", "Codebase intelligence"], ["/docs", "Docs"]] as const;
+const HELP = [["/docs/install", "Install"], ["/docs/agents", "Connect your agent"], ["/docs/connect", "Make visual edits"], ["/docs/skills", "Skills"], ["/docs/troubleshooting", "Troubleshooting"]] as const;
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -17,16 +21,22 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="nav">
         <QuietLink href="/" className="brand"><Mark /> BlueKit</QuietLink>
         <nav aria-label="Main">
-          <QuietLink href="/components">Components</QuietLink>
-          <QuietLink href="/motion">Motion</QuietLink>
-          <QuietLink href="/design">Design intelligence</QuietLink>
-          <QuietLink href="/codebase">Codebase intelligence</QuietLink>
-          <QuietLink href="/docs">Docs</QuietLink>
+          {MENU.map(([to, name]) => <QuietLink key={to} href={to}>{name}</QuietLink>)}
         </nav>
         <div className="nav-end"><RepoButton /><ThemeButton /></div>
       </header>
       <main id="main">{children}</main>
-      <footer className="foot"><span className="brand"><Mark /> © BlueKit 2026</span><span>Components you can change in the app you already have.</span></footer>
+      <footer className="foot">
+        <div className="foot-top">
+          <p>Design in your app. <span>Let your agent code.</span></p>
+          <nav aria-label="Footer">
+            <ul>{MENU.map(([to, name]) => <li key={to}><QuietLink href={to}>{name}</QuietLink></li>)}</ul>
+            <ul>{HELP.map(([to, name]) => <li key={to}><QuietLink href={to}>{name}</QuietLink></li>)}</ul>
+            <ul><li><a href={REPO}>GitHub</a></li><li><a href={`https://www.npmjs.com/package/${PACKAGE}`}>npm</a></li><li><a href={`${REPO}/issues`}>Report a problem</a></li></ul>
+          </nav>
+        </div>
+        <div className="foot-end"><span className="brand"><Mark /> © BlueKit 2026</span></div>
+      </footer>
     </>
   );
 }
